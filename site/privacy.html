@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Unbloat</title>
+  <meta name="description" content="How Unbloat protects your privacy: 100% local macOS disk scanning, zero telemetry or analytics, no tracking cookies, and transparent open-source behavior." />
+  <link rel="icon" type="image/png" href="./assets/app-icon.png" />
+
+  <!-- Open Graph / Social Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Privacy Policy — Unbloat" />
+  <meta property="og:description" content="100% local disk scanning, zero telemetry, no tracking cookies. Read Unbloat's complete Privacy Policy." />
+  <meta property="og:image" content="https://ljinkai.github.io/unbloat/assets/social-preview.png" />
+  <meta property="og:url" content="https://ljinkai.github.io/unbloat/privacy.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="stylesheet" href="./legal.css" />
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/app-icon.png" alt="Unbloat" />
+        <span>Unbloat</span>
+      </a>
+      <div class="nav-links">
+        <a href="./index.html" data-i18n="navHome">Home</a>
+        <a href="./index.html#features" data-i18n="navFeatures">Features</a>
+        <a href="./privacy.html" class="active" aria-current="page" data-i18n="privacyPolicy">Privacy Policy</a>
+        <a href="./terms.html" data-i18n="termsOfService">Terms of Service</a>
+      </div>
+      <div class="nav-actions">
+        <label class="btn-ghost" aria-label="Language">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--muted); flex-shrink: 0;">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+            <path d="M2 12h20"/>
+          </svg>
+          <select id="lang-select" class="lang-select">
+            <option value="en">English</option>
+            <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+          </select>
+        </label>
+        <a href="https://github.com/ljinkai/unbloat" target="_blank" rel="noopener" class="btn-ghost">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color: var(--muted); flex-shrink: 0;">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="legal-hero">
+    <div class="hero-glow"></div>
+    <div class="container">
+      <div class="hero-top-row">
+        <a href="./index.html" class="back-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+          <span data-i18n="backHome">Back to Home</span>
+        </a>
+        <div class="doc-switcher" role="navigation" aria-label="Legal documents">
+          <a href="./privacy.html" class="active" aria-current="page" data-i18n="privacyPolicy">Privacy Policy</a>
+          <a href="./terms.html" data-i18n="termsOfService">Terms of Service</a>
+        </div>
+      </div>
+
+      <div class="pill">
+        <span class="pill-dot"></span>
+        <span id="legal-badge">Privacy Policy · Last updated December 23, 2026</span>
+      </div>
+
+      <h1 id="legal-title">Privacy Policy</h1>
+      <p id="legal-lead" class="legal-lead">
+        Unbloat is a local-first, open-source macOS disk cleaner. Your file paths, disk usage, and cleanup actions stay on your computer — we do not collect personal data, run analytics, or operate backend servers.
+      </p>
+
+      <div id="summary-grid" class="summary-grid">
+        <div class="summary-card">
+          <div class="summary-card-head">
+            <span class="summary-dot dot-emerald"></span>
+            <h2>100% Local Processing</h2>
+          </div>
+          <p>All APFS scans, Code Workspace inspections, and Trash operations run strictly on your Mac.</p>
+        </div>
+        <div class="summary-card">
+          <div class="summary-card-head">
+            <span class="summary-dot dot-emerald"></span>
+            <h2>Zero Telemetry &amp; No Cookies</h2>
+          </div>
+          <p>No user accounts, no usage analytics, no crash trackers, and no tracking cookies in the app or on this website.</p>
+        </div>
+        <div class="summary-card">
+          <div class="summary-card-head">
+            <span class="summary-dot dot-violet"></span>
+            <h2>Read-Only GitHub Release Check</h2>
+          </div>
+          <p>The only outbound network call checks GitHub's public Releases API for the latest version tag and download links.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal-main">
+    <div class="container legal-layout">
+      <aside class="toc" aria-label="Table of contents">
+        <div class="toc-title" data-i18n="tocTitle">On This Page</div>
+        <ol id="toc-list" class="toc-list">
+          <li><a href="#scope">01. Scope &amp; Overview</a></li>
+          <li><a href="#desktop-local">02. Desktop App: Local-First Processing</a></li>
+          <li><a href="#local-storage">03. Local Preferences Storage</a></li>
+          <li><a href="#network-services">04. Network Requests &amp; Third-Party Services</a></li>
+          <li><a href="#transparency">05. Data Security &amp; Open-Source Auditability</a></li>
+          <li><a href="#rights">06. Your Rights &amp; Controls</a></li>
+          <li><a href="#children">07. Children's Privacy</a></li>
+          <li><a href="#changes">08. Changes to This Policy</a></li>
+          <li><a href="#contact">09. Contact</a></li>
+        </ol>
+      </aside>
+
+      <article id="legal-article" class="legal-article">
+        <section class="legal-section" id="scope">
+          <h2><span class="section-num">01</span>Scope &amp; Overview</h2>
+          <p>This Privacy Policy describes how the <strong>Unbloat</strong> open-source desktop application and its official static website (<code>https://ljinkai.github.io/unbloat/</code>) handle information. Unbloat is an independent open-source project maintained by <strong>ljinkai</strong> under the MIT License.</p>
+          <p>Unbloat is engineered to operate without collecting personal data, without user accounts, and without any developer-operated backend servers.</p>
+        </section>
+
+        <section class="legal-section" id="desktop-local">
+          <h2><span class="section-num">02</span>Desktop App: Local-First Processing</h2>
+          <p>All scanning and cleanup logic inside the Unbloat macOS desktop application executes locally on your device using Rust and Tauri 2. Unbloat does <strong>not</strong> collect, transmit, store remotely, or sell any personal information, file contents, directory trees, usage telemetry, crash logs, or device identifiers.</p>
+          <ul>
+            <li><strong>Filesystem metadata scanning:</strong> Unbloat inspects local directory sizes, APFS physical block counts (<code>st_blocks</code>), inode numbers (for hard-link deduplication), and file modification timestamps solely to display storage usage in the app UI.</li>
+            <li><strong>Code Workspaces &amp; process checks:</strong> When scanning Code Workspaces, Unbloat checks local artifact folders (such as <code>node_modules</code>, <code>.venv</code>, Rust <code>target</code>, and Git worktrees), reads local <code>.git</code> pointer files, and runs <code>git status --porcelain</code> locally to warn about uncommitted changes. It also runs <code>ps -eo comm</code> locally to warn if a target application is currently running. None of this output leaves your Mac.</li>
+            <li><strong>Protected zones &amp; Trash-first safety:</strong> Chat histories and sensitive state folders (such as Cursor <code>state.vscdb</code>, <code>~/.claude</code>, <code>~/.codex</code>, and <code>~/.gemini/antigravity/brain</code>) are displayed strictly read-only and blocked in backend code from auto-trashing. Selected cleanups move items to macOS Finder Trash rather than running <code>rm -rf</code>.</li>
+            <li><strong>Optional macOS Full Disk Access:</strong> To check whether Full Disk Access has been granted so it can guide you to System Settings, Unbloat only probes directory readability on <code>~/Library/Safari</code>, <code>~/Library/Mail</code>, and <code>~/Library/Messages</code>. It never reads, indexes, copies, uploads, or deletes personal data inside those folders.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="local-storage">
+          <h2><span class="section-num">03</span>Local Preferences Storage</h2>
+          <p>Neither the desktop application nor this website uses advertising cookies or cross-site tracking cookies. Only minimal user preferences are saved locally on your device:</p>
+          <ul>
+            <li><strong>Desktop app (Tauri WebView <code>localStorage</code>):</strong> Saves your selected interface language, appearance theme (System / Light / Dark), and the Code Workspace root directories you choose to scan.</li>
+            <li><strong>Website (browser <code>localStorage</code>):</strong> Uses a single key (<code>unbloat.site.locale</code>) strictly to remember your chosen display language across pages.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="network-services">
+          <h2><span class="section-num">04</span>Network Requests &amp; Third-Party Services</h2>
+          <p>Unbloat minimizes all network activity to transparent, read-only interactions with GitHub:</p>
+          <ul>
+            <li><strong>Desktop app update check:</strong> On startup, Unbloat performs a single read-only HTTPS GET request to <code>https://api.github.com/repos/ljinkai/unbloat/releases/latest</code> to compare your installed version with the latest public release. No user identifiers, hardware identifiers, or scan results are included. If you are offline or block network access, the check fails silently and Unbloat continues to work completely offline.</li>
+            <li><strong>Website hosting (GitHub Pages):</strong> This website is hosted on GitHub Pages. When you visit it, GitHub may automatically process standard HTTP connection logs (such as IP address, timestamp, requested URL, and browser user agent) for security and infrastructure reliability under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.</li>
+            <li><strong>Website download helper:</strong> The homepage fetches <code>https://api.github.com/repos/ljinkai/unbloat/releases/latest</code> in your browser to display up-to-date release versions, file sizes, and download links. Where supported by Chromium-based browsers, it also reads <code>navigator.userAgentData</code> locally in your browser solely to pre-select Apple Silicon vs. Intel Mac downloads; that value is never transmitted.</li>
+            <li><strong>External links:</strong> Links opened from the desktop app (restricted in backend code to <code>https://github.com/ljinkai/unbloat</code> URLs) or from this website to GitHub or Homebrew are governed by those third parties' privacy policies.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="transparency">
+          <h2><span class="section-num">05</span>Data Security &amp; Open-Source Auditability</h2>
+          <p>Because Unbloat operates no servers and collects no user data, your disk scan data is never exposed to remote breaches. The entire source code of both the desktop application and this website is publicly auditable in the <a href="https://github.com/ljinkai/unbloat" target="_blank" rel="noopener">GitHub repository</a>.</p>
+        </section>
+
+        <section class="legal-section" id="rights">
+          <h2><span class="section-num">06</span>Your Rights &amp; Controls</h2>
+          <p>Because we do not collect or hold personal data about you, you retain direct, local control over everything on your device:</p>
+          <ul>
+            <li><strong>Use fully offline:</strong> You may block outbound network access for Unbloat via macOS firewall tools at any time; all scanning and cleanup features work offline.</li>
+            <li><strong>Revoke macOS permissions:</strong> You can revoke Full Disk Access at any time in macOS <strong>System Settings → Privacy &amp; Security → Full Disk Access</strong>.</li>
+            <li><strong>Clear local preferences:</strong> You can clear website <code>localStorage</code> in your browser settings, or remove the Unbloat app and its local WebView storage from your Mac.</li>
+            <li><strong>GitHub infrastructure logs:</strong> For requests regarding standard server logs processed by GitHub Pages or the GitHub API, please refer to GitHub's privacy controls and privacy statement.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="children">
+          <h2><span class="section-num">07</span>Children's Privacy</h2>
+          <p>Unbloat is a developer and system utility not directed to children under the age of 13 (or the equivalent minimum age in your jurisdiction), and it does not knowingly collect personal information from anyone.</p>
+        </section>
+
+        <section class="legal-section" id="changes">
+          <h2><span class="section-num">08</span>Changes to This Policy</h2>
+          <p>If Unbloat's data practices change in future versions, we will update this Privacy Policy, revise the "Last updated" date above, and publish the full change history in our public <a href="https://github.com/ljinkai/unbloat" target="_blank" rel="noopener">GitHub repository</a>.</p>
+        </section>
+
+        <section class="legal-section" id="contact">
+          <h2><span class="section-num">09</span>Contact</h2>
+          <p>If you have questions, security reports, or feedback about this Privacy Policy, please open an issue on <a href="https://github.com/ljinkai/unbloat/issues" target="_blank" rel="noopener">GitHub Issues</a>.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Unbloat · MIT License</div>
+      <div class="footer-links">
+        <a href="https://github.com/ljinkai/unbloat" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/ljinkai/unbloat/releases" target="_blank" rel="noopener" data-i18n="navReleases">Releases</a>
+        <a href="https://github.com/ljinkai/unbloat/issues/new?template=bug_report.yml" target="_blank" rel="noopener" data-i18n="reportBug">Report Bug</a>
+        <a href="https://github.com/ljinkai/unbloat/issues/new?template=rule_request.yml" target="_blank" rel="noopener" data-i18n="requestRule">Request Rule</a>
+        <a href="./privacy.html" class="active" aria-current="page" data-i18n="privacyPolicy">Privacy Policy</a>
+        <a href="./terms.html" data-i18n="termsOfService">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./legal.js"></script>
+  <script>
+    window.initUnbloatLegalPage({
+      locales: {
+        en: {
+          metaTitle: "Privacy Policy — Unbloat",
+          metaDescription: "How Unbloat protects your privacy: 100% local macOS disk scanning, zero telemetry or analytics, no tracking cookies, and transparent open-source behavior.",
+          badge: "Privacy Policy · Last updated December 23, 2026",
+          title: "Privacy Policy",
+          lead: "Unbloat is a local-first, open-source macOS disk cleaner. Your file paths, disk usage, and cleanup actions stay on your computer — we do not collect personal data, run analytics, or operate backend servers.",
+          highlights: [
+            {
+              dot: "dot-emerald",
+              title: "100% Local Processing",
+              desc: "All APFS scans, Code Workspace inspections, and Trash operations run strictly on your Mac."
+            },
+            {
+              dot: "dot-emerald",
+              title: "Zero Telemetry & No Cookies",
+              desc: "No user accounts, no usage analytics, no crash trackers, and no tracking cookies in the app or on this website."
+            },
+            {
+              dot: "dot-violet",
+              title: "Read-Only GitHub Release Check",
+              desc: "The only outbound network call checks GitHub's public Releases API for the latest version tag and download links."
+            }
+          ],
+          sections: [
+            {
+              id: "scope",
+              title: "Scope & Overview",
+              paragraphs: [
+                "This Privacy Policy describes how the **Unbloat** open-source desktop application and its official static website (`https://ljinkai.github.io/unbloat/`) handle information. Unbloat is an independent open-source project maintained by **ljinkai** under the [MIT License](https://github.com/ljinkai/unbloat/blob/main/LICENSE).",
+                "Unbloat is engineered to operate without collecting personal data, without user accounts, and without any developer-operated backend servers. For software license and usage terms, see our [Terms of Service](./terms.html)."
+              ]
+            },
+            {
+              id: "desktop-local",
+              title: "Desktop App: Local-First Processing",
+              paragraphs: [
+                "All scanning and cleanup logic inside the Unbloat macOS desktop application executes locally on your device using Rust and Tauri 2. Unbloat does **not** collect, transmit, store remotely, or sell any personal information, file contents, directory trees, usage telemetry, crash logs, or device identifiers."
+              ],
+              bullets: [
+                "**Filesystem metadata scanning:** Unbloat inspects local directory sizes, APFS physical block counts (`st_blocks`), inode numbers (for hard-link deduplication), and file modification timestamps solely to display storage usage in the app UI.",
+                "**Code Workspaces & process checks:** When scanning Code Workspaces, Unbloat checks local artifact folders (such as `node_modules`, `.venv`, Rust `target`, and Git worktrees), reads local `.git` pointer files, and runs `git status --porcelain` locally to warn about uncommitted changes. It also runs `ps -eo comm` locally to warn if a target application is currently running. None of this output leaves your Mac.",
+                "**Protected zones & Trash-first safety:** Chat histories and sensitive state folders (such as Cursor `state.vscdb`, `~/.claude`, `~/.codex`, and `~/.gemini/antigravity/brain`) are displayed strictly read-only and blocked in backend code from auto-trashing. Selected cleanups move items to macOS Finder Trash rather than running `rm -rf`.",
+                "**Optional macOS Full Disk Access:** To check whether Full Disk Access has been granted so it can guide you to System Settings, Unbloat only probes directory readability on `~/Library/Safari`, `~/Library/Mail`, and `~/Library/Messages`. It never reads, indexes, copies, uploads, or deletes personal data inside those folders."
+              ]
+            },
+            {
+              id: "local-storage",
+              title: "Local Preferences Storage",
+              paragraphs: [
+                "Neither the desktop application nor this website uses advertising cookies or cross-site tracking cookies. Only minimal user preferences are saved locally on your device:"
+              ],
+              bullets: [
+                "**Desktop app (Tauri WebView `localStorage`):** Saves your selected interface language, appearance theme (System / Light / Dark), and the Code Workspace root directories you choose to scan.",
+                "**Website (browser `localStorage`):** Uses a single key (`unbloat.site.locale`) strictly to remember your chosen display language across pages."
+              ]
+            },
+            {
+              id: "network-services",
+              title: "Network Requests & Third-Party Services",
+              paragraphs: [
+                "Unbloat minimizes all network activity to transparent, read-only interactions with GitHub:"
+              ],
+              bullets: [
+                "**Desktop app update check:** On startup, Unbloat performs a single read-only HTTPS GET request to `https://api.github.com/repos/ljinkai/unbloat/releases/latest` to compare your installed version with the latest public release. No user identifiers, hardware identifiers, or scan results are included. If you are offline or block network access, the check fails silently and Unbloat continues to work completely offline.",
+                "**Website hosting (GitHub Pages):** This website is hosted on GitHub Pages. When you visit it, GitHub may automatically process standard HTTP connection logs (such as IP address, timestamp, requested URL, and browser user agent) for security and infrastructure reliability under the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).",
+                "**Website download helper:** The homepage fetches `https://api.github.com/repos/ljinkai/unbloat/releases/latest` in your browser to display up-to-date release versions, file sizes, and download links. Where supported by Chromium-based browsers, it also reads `navigator.userAgentData` locally in your browser solely to pre-select Apple Silicon vs. Intel Mac downloads; that value is never transmitted.",
+                "**External links:** Links opened from the desktop app (restricted in backend code to `https://github.com/ljinkai/unbloat` URLs) or from this website to GitHub or Homebrew are governed by those third parties' privacy policies."
+              ]
+            },
+            {
+              id: "transparency",
+              title: "Data Security & Open-Source Auditability",
+              paragraphs: [
+                "Because Unbloat operates no servers and collects no user data, your disk scan data is never exposed to remote breaches. Every filesystem scan, Trash call, and network request in both the desktop app and this website can be independently verified in the public [GitHub repository](https://github.com/ljinkai/unbloat)."
+              ],
+              callout: "**Verifiable in source code:** You can inspect `src/hooks/useUpdateChecker.ts`, `src-tauri/src/scanner.rs`, `src-tauri/src/cleaner.rs`, and `site/index.html` directly on GitHub to verify every behavior described above."
+            },
+            {
+              id: "rights",
+              title: "Your Rights & Controls",
+              paragraphs: [
+                "Because we do not collect or hold personal data about you, you retain direct, local control over everything on your device:"
+              ],
+              bullets: [
+                "**Use fully offline:** You may block outbound network access for Unbloat via macOS firewall tools at any time; all scanning and cleanup features work offline.",
+                "**Revoke macOS permissions:** You can revoke Full Disk Access at any time in macOS **System Settings → Privacy & Security → Full Disk Access**.",
+                "**Clear local preferences:** You can clear website `localStorage` in your browser settings, or remove the Unbloat app and its local WebView storage from your Mac.",
+                "**GitHub infrastructure logs:** For requests regarding standard server logs processed by GitHub Pages or the GitHub API, please refer to the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)."
+              ]
+            },
+            {
+              id: "children",
+              title: "Children's Privacy",
+              paragraphs: [
+                "Unbloat is a developer and system utility not directed to children under the age of 13 (or the equivalent minimum age in your jurisdiction), and it does not knowingly collect personal information from anyone."
+              ]
+            },
+            {
+              id: "changes",
+              title: "Changes to This Policy",
+              paragraphs: [
+                "If Unbloat's data practices change in future versions, we will update this Privacy Policy, revise the \"Last updated\" date at the top of this page, and publish the full change history in our public [GitHub repository](https://github.com/ljinkai/unbloat)."
+              ]
+            },
+            {
+              id: "contact",
+              title: "Contact",
+              paragraphs: [
+                "Unbloat is an open-source project without a dedicated email helpdesk. If you have privacy questions, security concerns, or feedback regarding this policy, please open an issue on [GitHub Issues](https://github.com/ljinkai/unbloat/issues)."
+              ]
+            }
+          ]
+        },
+
+        "zh-CN": {
+          metaTitle: "隐私政策 — Unbloat",
+          metaDescription: "了解 Unbloat 如何保护你的隐私：100% 本地 macOS 磁盘扫描、零遥测与统计、无追踪 Cookie、全部代码开源可审计。",
+          badge: "隐私政策 · 最后更新：2026 年 12 月 23 日",
+          title: "隐私政策",
+          lead: "Unbloat 是一款本地优先的开源 macOS 磁盘清理工具。你的文件路径、磁盘占用和清理操作始终留在你的电脑本地——我们不收集个人数据、不接入任何数据分析，也不运营后端服务器。",
+          highlights: [
+            {
+              dot: "dot-emerald",
+              title: "100% 本地处理",
+              desc: "所有 APFS 磁盘扫描、代码工作区扫描与移入废纸篓操作均完全在你的 Mac 本地完成。"
+            },
+            {
+              dot: "dot-emerald",
+              title: "零遥测、无追踪 Cookie",
+              desc: "应用与官网均无账号体系、无行为埋点、无崩溃上报 SDK，也不使用任何追踪 Cookie。"
+            },
+            {
+              dot: "dot-violet",
+              title: "仅只读检查 GitHub 新版本",
+              desc: "唯一的主动网络请求仅用于访问 GitHub 公开 Releases API，以获取最新版本号与下载链接。"
+            }
+          ],
+          sections: [
+            {
+              id: "scope",
+              title: "适用范围与概述",
+              paragraphs: [
+                "本隐私政策适用于 **Unbloat** 开源桌面应用程序及其官方网站（`https://ljinkai.github.io/unbloat/`）。Unbloat 是由 **ljinkai** 基于 [MIT 许可证](https://github.com/ljinkai/unbloat/blob/main/LICENSE) 维护的独立开源项目。",
+                "Unbloat 在设计上不收集个人身份信息、不要求注册账号，也不运营任何开发者自有服务器。有关软件许可与使用约束，请同时参阅[服务条款](./terms.html)。"
+              ]
+            },
+            {
+              id: "desktop-local",
+              title: "桌面端应用：本地优先处理与不收集的数据",
+              paragraphs: [
+                "Unbloat macOS 桌面应用的所有扫描与清理逻辑均基于 Rust 与 Tauri 2 在你的设备本地执行。Unbloat **不会**收集、上传、远程存储或出售任何个人信息、文件内容、目录结构、使用统计、崩溃日志或设备标识符。"
+              ],
+              bullets: [
+                "**文件系统元数据扫描：** Unbloat 仅在本地读取目标目录的大小、APFS 真实物理块（`st_blocks`）、inode 编号（用于硬链接去重）及文件修改时间，用于在界面中展示磁盘空间占用情况。",
+                "**代码工作区与运行进程检测：** 扫描代码工作区（如 `node_modules`、`.venv`、Rust `target` 与 Git worktree）时，Unbloat 仅在本地读取 `.git` 指针文件并运行 `git status --porcelain` 以提示未提交更改；同时在本地调用 `ps -eo comm` 检测目标客户端是否正在运行。上述信息绝不离开你的设备。",
+                "**受保护区域与废纸篓优先机制：** 对话历史与敏感状态库（如 Cursor `state.vscdb`、`~/.claude`、`~/.codex`、`~/.gemini/antigravity/brain`）仅作只读展示，后端代码严格禁止自动清理。用户确认清理的项目均移入 macOS 原生废纸篓，不执行 `rm -rf`。",
+                "**可选的 macOS 完全磁盘访问权限：** 为判断系统是否已授予「完全磁盘访问权限」并引导你前往系统设置，Unbloat 仅探测 `~/Library/Safari`、`~/Library/Mail` 和 `~/Library/Messages` 目录是否可读，绝不读取、索引、复制、上传或删除其中的任何个人数据。"
+              ]
+            },
+            {
+              id: "local-storage",
+              title: "本地偏好存储",
+              paragraphs: [
+                "桌面应用与官网均不使用广告 Cookie 或跨站追踪 Cookie，仅在你的设备本地保存极少量界面偏好设置："
+              ],
+              bullets: [
+                "**桌面端应用（Tauri WebView `localStorage`）：** 仅保存你选择的界面语言、外观主题（跟随系统 / 浅色 / 深色）以及自定义添加的代码工作区扫描根目录。",
+                "**官方网站（浏览器 `localStorage`）：** 仅使用单个键（`unbloat.site.locale`）记住你选择的页面显示语言，便于在首页、隐私政策与服务条款之间切换时保持一致。"
+              ]
+            },
+            {
+              id: "network-services",
+              title: "网络请求与第三方服务说明",
+              paragraphs: [
+                "Unbloat 将网络活动严格限制在与 GitHub 的只读交互范围内："
+              ],
+              bullets: [
+                "**桌面端版本更新检查：** 应用启动时会向 `https://api.github.com/repos/ljinkai/unbloat/releases/latest` 发起一次只读 HTTPS GET 请求，仅用于比对当前安装版本与最新公开版本。请求不包含任何用户标识、设备信息或扫描结果；若处于离线状态或被防火墙拦截，应用会静默忽略并在完全离线模式下正常运行。",
+                "**官网托管（GitHub Pages）：** 本网站作为静态站点托管于 GitHub Pages。访问本网站时，GitHub 可能会出于安全与基础设施运维需要记录常规 HTTP 访问日志（例如 IP 地址、访问时间、请求路径与浏览器 User-Agent），具体遵循 [GitHub 隐私声明](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)。",
+                "**官网下载辅助：** 官网首页会在浏览器中请求 `https://api.github.com/repos/ljinkai/unbloat/releases/latest` 以展示最新版本号、安装包体积与下载链接；在支持 `navigator.userAgentData` 的 Chromium 内核浏览器中，仅在本地判断芯片架构以预选 Apple Silicon 或 Intel 下载按钮，不会对外发送该信息。",
+                "**外部链接：** 从应用内（后端代码已将允许打开的外链白名单限制在 `https://github.com/ljinkai/unbloat` 路径下）或从本网站跳转至 GitHub、Homebrew 等第三方站点时，适用对应第三方的隐私政策。"
+              ]
+            },
+            {
+              id: "transparency",
+              title: "数据安全与开源可审计性",
+              paragraphs: [
+                "由于 Unbloat 不运营任何远程服务器且不采集用户数据，你的磁盘扫描结果不存在云端泄露风险。桌面端与官网的全部源代码均已在公开的 [GitHub 仓库](https://github.com/ljinkai/unbloat) 中完整开源，欢迎随时审计。"
+              ],
+              callout: "**代码级公开验证：** 你可以直接在 GitHub 查看 `src/hooks/useUpdateChecker.ts`、`src-tauri/src/scanner.rs`、`src-tauri/src/cleaner.rs` 与 `site/index.html`，核实上述每一项本地处理与网络行为。"
+            },
+            {
+              id: "rights",
+              title: "你的权利与控制方式",
+              paragraphs: [
+                "由于我们不收集也不持有你的个人数据，你对设备上的全部信息拥有直接控制权："
+              ],
+              bullets: [
+                "**完全离线使用：** 你可以随时使用 macOS 防火墙阻止 Unbloat 的外网访问，所有扫描与清理功能均可离线正常使用。",
+                "**随时撤回系统权限：** 你可随时在 macOS「**系统设置 → 隐私与安全性 → 完全磁盘访问权限**」中关闭对 Unbloat 的授权。",
+                "**清除本地偏好：** 你可在浏览器设置中清除本网站的 `localStorage`，或直接卸载 Unbloat 并清除其本地 WebView 存储。",
+                "**GitHub 基础服务日志：** 如涉及 GitHub Pages 或 GitHub API 处理的标准网络访问日志，请参阅 [GitHub 隐私声明](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)。"
+              ]
+            },
+            {
+              id: "children",
+              title: "未成年人隐私",
+              paragraphs: [
+                "Unbloat 是面向开发者的桌面磁盘工具，并非面向 13 周岁以下儿童（或适用法律规定的最低数字同意年龄以下未成年人）设计，且不会主动收集任何人的个人信息。"
+              ]
+            },
+            {
+              id: "changes",
+              title: "本政策的更新",
+              paragraphs: [
+                "如果未来版本调整了 Unbloat 的数据处理或网络行为，我们将同步更新本页面内容与顶部的「最后更新」日期，并在公开的 [GitHub 仓库](https://github.com/ljinkai/unbloat) 提交记录中保留完整的变更历史。"
+              ]
+            },
+            {
+              id: "contact",
+              title: "联系渠道",
+              paragraphs: [
+                "Unbloat 为开源项目，暂未设立专门的客服邮箱。如果你对本隐私政策有任何疑问、安全建议或反馈，请通过 [GitHub Issues](https://github.com/ljinkai/unbloat/issues) 联系我们。"
+              ]
+            }
+          ]
+        },
+
+        "zh-TW": {
+          metaTitle: "隱私權政策 — Unbloat",
+          metaDescription: "了解 Unbloat 如何保護你的隱私：100% 本機 macOS 磁碟掃描、零遙測與追蹤、無 Cookie，完整開源可供審計。",
+          badge: "隱私權政策 · 最後更新：2026 年 12 月 23 日",
+          title: "隱私權政策",
+          lead: "Unbloat 是一款本機優先的開源 macOS 磁碟清理工具。你的檔案路徑、磁碟佔用與清理操作始終留在本機——我們不收集個人資料、不植入分析追蹤，也不營運任何後端伺服器。",
+          highlights: [
+            {
+              dot: "dot-emerald",
+              title: "100% 本機處理",
+              desc: "所有 APFS 磁碟掃描、程式碼工作區檢查與移至垃圾桶操作均完全在你的 Mac 本機執行。"
+            },
+            {
+              dot: "dot-emerald",
+              title: "零遙測、無追蹤 Cookie",
+              desc: "應用程式與官網均無帳號系統、無行為分析、無當機回報追蹤器，亦不使用追蹤 Cookie。"
+            },
+            {
+              dot: "dot-violet",
+              title: "僅唯讀檢查 GitHub 新版本",
+              desc: "唯一的主動網路請求僅用於查詢 GitHub 公開 Releases API，以取得最新版本與下載連結。"
+            }
+          ],
+          sections: [
+            {
+              id: "scope",
+              title: "適用範圍與概述",
+              paragraphs: [
+                "本隱私權政策說明 **Unbloat** 開源桌面應用程式及其官方靜態網站（`https://ljinkai.github.io/unbloat/`）處理資訊的方式。Unbloat 是由 **ljinkai** 依 [MIT 授權條款](https://github.com/ljinkai/unbloat/blob/main/LICENSE) 維護的獨立開源專案。",
+                "Unbloat 的設計宗旨是不收集個人資料、無需建立帳號，亦不營運開發者自建伺服器。關於軟體授權與使用規範，請參閱[服務條款](./terms.html)。"
+              ]
+            },
+            {
+              id: "desktop-local",
+              title: "桌面應用程式：本機優先處理",
+              paragraphs: [
+                "Unbloat macOS 桌面應用程式的所有掃描與清理流程皆透過 Rust 與 Tauri 2 在你的裝置本機運行。Unbloat **不會**收集、傳輸、遠端儲存或出售任何個人資訊、檔案內容、目錄結構、使用遙測、當機日誌或裝置識別碼。"
+              ],
+              bullets: [
+                "**檔案系統中繼資料掃描：** Unbloat 僅於本機讀取目標目錄大小、APFS 實體區塊（`st_blocks`）、inode 編號（供硬連結去重）與修改時間，以於介面顯示空間佔用。",
+                "**程式碼工作區與執行程序檢查：** 掃描程式碼工作區（如 `node_modules`、`.venv`、Rust `target` 與 Git worktree）時，僅於本機讀取 `.git` 指標檔並執行 `git status --porcelain` 提醒未提交變更，同時於本機呼叫 `ps -eo comm` 檢查目標應用程式是否執行中。所有資訊皆不離開本機。",
+                "**受保護區域與垃圾桶優先：** 對話紀錄與敏感狀態資料庫（如 Cursor `state.vscdb`、`~/.claude`、`~/.codex`、`~/.gemini/antigravity/brain`）僅供唯讀檢視，後端程式碼嚴格禁止自動清理；其餘使用者確認清理的項目均移至 macOS 原生垃圾桶，絕不執行 `rm -rf`。",
+                "**選用 macOS 完全磁碟取用權限：** 為了判斷系統是否已授予完全磁碟取用權限並引導開啟系統設定，Unbloat 僅探測 `~/Library/Safari`、`~/Library/Mail` 與 `~/Library/Messages` 是否可讀，絕不讀取、索引、複製、上傳或刪除其中的個人資料。"
+              ]
+            },
+            {
+              id: "local-storage",
+              title: "本機偏好設定儲存",
+              paragraphs: [
+                "桌面應用程式與本網站均不使用廣告或跨站追蹤 Cookie，僅於本機儲存極少數偏好設定："
+              ],
+              bullets: [
+                "**桌面應用程式（Tauri WebView `localStorage`）：** 僅儲存你選擇的介面語言、外觀主題（跟隨系統／淺色／深色）與自訂的程式碼工作區根目錄。",
+                "**官方網站（瀏覽器 `localStorage`）：** 僅使用單一鍵值（`unbloat.site.locale`）記住你的顯示語言。"
+              ]
+            },
+            {
+              id: "network-services",
+              title: "網路請求與第三方服務",
+              paragraphs: [
+                "Unbloat 將所有網路互動限制在與 GitHub 的透明唯讀請求："
+              ],
+              bullets: [
+                "**桌面端版本更新檢查：** 啟動時向 `https://api.github.com/repos/ljinkai/unbloat/releases/latest` 發出一次唯讀 HTTPS GET 請求，僅用於比對最新版本。請求不包含任何個人、硬體或掃描資訊；離線或遭阻擋時會靜默略過，不影響完全離線使用。",
+                "**網站託管（GitHub Pages）：** 本網站託管於 GitHub Pages。造訪網站時，GitHub 可能為安全與基礎設施運作處理標準 HTTP 連線日誌（如 IP 位址、時間戳記、請求路徑與 User-Agent），詳見 [GitHub 隱私聲明](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)。",
+                "**官網下載輔助：** 首頁於瀏覽器向 `https://api.github.com/repos/ljinkai/unbloat/releases/latest` 取得最新安裝檔資訊；在支援 `navigator.userAgentData` 的瀏覽器中僅於本機判斷處理器架構以預選 Apple Silicon 或 Intel 下載項目，不對外傳送該值。",
+                "**外部連結：** 從應用程式內（後端已將外連白名單限定為 `https://github.com/ljinkai/unbloat`）或從本網站前往 GitHub、Homebrew 等第三方網站時，受各該第三方隱私權政策規範。"
+              ]
+            },
+            {
+              id: "transparency",
+              title: "資料安全與開源可審計性",
+              paragraphs: [
+                "因 Unbloat 不營運遠端伺服器且不蒐集使用者資料，你的磁碟掃描資訊不會暴露於雲端外洩風險。應用程式與網站完整原始碼皆公開於 [GitHub 儲存庫](https://github.com/ljinkai/unbloat) 供各界檢視。"
+              ],
+              callout: "**原始碼可直接查核：** 你可於 GitHub 檢視 `src/hooks/useUpdateChecker.ts`、`src-tauri/src/scanner.rs`、`src-tauri/src/cleaner.rs` 與 `site/index.html`，驗證上述所有本機與網路行為。"
+            },
+            {
+              id: "rights",
+              title: "你的權利與控制",
+              paragraphs: [
+                "由於我們不收集也不持有你的個人資料，你對裝置上的所有資訊保有直接控制權："
+              ],
+              bullets: [
+                "**完全離線使用：** 你可隨時透過 macOS 防火牆阻擋 Unbloat 的對外連線，所有掃描與清理功能均可離線使用。",
+                "**隨時撤回系統權限：** 你可隨時於 macOS「**系統設定 → 隱私權與安全性 → 完全磁碟取用權限**」取消授權。",
+                "**清除本機設定：** 你可於瀏覽器清除本網站的 `localStorage`，或直接移除 Unbloat 應用程式及其本機 WebView 儲存資料。",
+                "**GitHub 基礎設施日誌：** 如涉及 GitHub Pages 或 GitHub API 處理的標準伺服器日誌，請參閱 [GitHub 隱私聲明](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)。"
+              ]
+            },
+            {
+              id: "children",
+              title: "兒童隱私",
+              paragraphs: [
+                "Unbloat 屬於開發者與系統工具，並非針對未滿 13 歲兒童（或當地法律所定最低同意年齡以下者）設計，亦不會刻意收集任何人的個人資料。"
+              ]
+            },
+            {
+              id: "changes",
+              title: "政策變更",
+              paragraphs: [
+                "若未來版本調整資料處理方式，我們將更新本頁面與「最後更新」日期，並於公開的 [GitHub 儲存庫](https://github.com/ljinkai/unbloat) 保留完整修訂紀錄。"
+              ]
+            },
+            {
+              id: "contact",
+              title: "聯絡管道",
+              paragraphs: [
+                "Unbloat 為開源專案，未另設客服電子郵件信箱。若你對本隱私權政策有任何疑問、安全性回報或建議，請至 [GitHub Issues](https://github.com/ljinkai/unbloat/issues) 提出。"
+              ]
+            }
+          ]
+        },
+
+        ja: {
+          metaTitle: "プライバシーポリシー — Unbloat",
+          metaDescription: "Unbloat のプライバシー保護方針：100% ローカルでの macOS ディスクスキャン、テレメトリ・分析ゼロ、トラッキング Cookie 不使用、完全オープンソース。",
+          badge: "プライバシーポリシー · 最終更新：2026年12月23日",
+          title: "プライバシーポリシー",
+          lead: "Unbloat はローカルファーストのオープンソース macOS ディスククリーナーです。ファイルパス、ディスク使用量、クリーンアップ操作はすべてあなたの Mac 内で完結し、個人データの収集や分析、独自サーバーでの保存は一切行いません。",
+          highlights: [
+            {
+              dot: "dot-emerald",
+              title: "100% ローカル処理",
+              desc: "APFS スキャン、コードワークスペース検査、ゴミ箱への移動はすべてお使いの Mac 上で実行されます。"
+            },
+            {
+              dot: "dot-emerald",
+              title: "テレメトリ・Cookie ゼロ",
+              desc: "アカウント登録、利用分析、クラッシュ追跡 SDK、トラッキング Cookie はアプリにも本サイトにも一切ありません。"
+            },
+            {
+              dot: "dot-violet",
+              title: "GitHub リリース確認のみ",
+              desc: "唯一の外部通信は、最新バージョンとダウンロードリンクを取得するための GitHub 公開 Releases API への読み取り専用リクエストです。"
+            }
+          ],
+          sections: [
+            {
+              id: "scope",
+              title: "適用範囲と概要",
+              paragraphs: [
+                "本プライバシーポリシーは、オープンソースのデスクトップアプリ **Unbloat** および公式静的ウェブサイト（`https://ljinkai.github.io/unbloat/`）における情報の取り扱いについて説明します。Unbloat は **ljinkai** が [MIT ライセンス](https://github.com/ljinkai/unbloat/blob/main/LICENSE) のもとでメンテナンスしている独立オープンソースプロジェクトです。",
+                "Unbloat は個人情報の収集、ユーザーアカウント、開発者運営のバックエンドサーバーを一切必要としない設計となっています。ソフトウェアのライセンスや利用条件については[利用規約](./terms.html)をご確認ください。"
+              ]
+            },
+            {
+              id: "desktop-local",
+              title: "デスクトップアプリ：ローカルファースト処理",
+              paragraphs: [
+                "Unbloat macOS デスクトップアプリのすべてのスキャンおよびクリーンアップ処理は、Rust と Tauri 2 を用いてお使いのデバイス上でローカル実行されます。Unbloat が個人情報、ファイル内容、ディレクトリ構造、利用統計、クラッシュログ、デバイス識別子を収集・送信・外部保存・販売することは**一切ありません**。"
+              ],
+              bullets: [
+                "**ファイルシステムメタデータのスキャン：** ストレージ使用量を表示する目的のみで、ローカルディレクトリのサイズ、APFS 物理ブロック数（`st_blocks`）、ハードリンク重複排除用の inode 番号、更新日時を読み取ります。",
+                "**コードワークスペースとプロセス確認：** `node_modules`、`.venv`、Rust `target`、Git worktree などの検出時にはローカルの `.git` ポインタを読み取り、未コミット変更を警告するためにローカルで `git status --porcelain` を実行します。また実行中アプリへの警告のためローカルで `ps -eo comm` を呼び出します。これらの情報が Mac の外に送信されることはありません。",
+                "**保護領域とゴミ箱優先の安全設計：** チャット履歴や重要な状態ファイル（Cursor `state.vscdb`、`~/.claude`、`~/.codex`、`~/.gemini/antigravity/brain` など）は読み取り専用で表示され、バックエンドコードで自動削除が厳格にブロックされています。選択された削除対象は `rm -rf` ではなく macOS のゴミ箱へ移動されます。",
+                "**任意の macOS フルディスクアクセス：** フルディスクアクセスが付与されているかを判定してシステム設定へ案内するため、`~/Library/Safari`、`~/Library/Mail`、`~/Library/Messages` の読み取り可否のみを確認します。これらフォルダ内の個人データを閲覧・索引化・コピー・送信・削除することは一切ありません。"
+              ]
+            },
+            {
+              id: "local-storage",
+              title: "ローカル設定の保存",
+              paragraphs: [
+                "デスクトップアプリおよび本ウェブサイトはいずれも広告用 Cookie やクロスサイト追跡 Cookie を使用しません。最小限の設定のみがお使いのデバイス上にローカル保存されます。"
+              ],
+              bullets: [
+                "**デスクトップアプリ（Tauri WebView `localStorage`）：** 選択した表示言語、外観テーマ（システム／ライト／ダーク）、およびコードワークスペースのルートフォルダ設定のみを保存します。",
+                "**ウェブサイト（ブラウザ `localStorage`）：** ページ間で表示言語を保持する目的のみで単一のキー（`unbloat.site.locale`）を使用します。"
+              ]
+            },
+            {
+              id: "network-services",
+              title: "ネットワーク通信とサードパーティサービス",
+              paragraphs: [
+                "Unbloat のネットワーク通信は GitHub との透明な読み取り専用通信に限定されています。"
+              ],
+              bullets: [
+                "**デスクトップアプリの更新確認：** 起動時に `https://api.github.com/repos/ljinkai/unbloat/releases/latest` へ 1 回のみ読み取り専用の HTTPS GET リクエストを送り、最新バージョンを確認します。個人識別子やスキャン結果は一切送信されません。オフライン時や通信遮断時は静かにスキップされ、完全にオフラインで動作します。",
+                "**ウェブサイトホスティング（GitHub Pages）：** 本サイトは GitHub Pages でホストされています。アクセス時に GitHub がセキュリティおよびインフラ運用のため標準的な HTTP アクセスログ（IP アドレス、日時、リクエスト URL、User-Agent 等）を処理する場合があります。詳細は [GitHub プライバシーステートメント](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) をご確認ください。",
+                "**ウェブサイトのダウンロード補助：** トップページはブラウザから `https://api.github.com/repos/ljinkai/unbloat/releases/latest` を取得して最新のダウンロードリンクと容量を表示します。Chromium 系ブラウザでは Apple Silicon / Intel 判定のため `navigator.userAgentData` をブラウザ内でローカル参照しますが、外部へ送信することはありません。",
+                "**外部リンク：** アプリ内（バックエンドで `https://github.com/ljinkai/unbloat` 配下に厳格制限）や本サイトから GitHub・Homebrew 等の外部サイトへ移動した場合、各サードパーティのプライバシーポリシーが適用されます。"
+              ]
+            },
+            {
+              id: "transparency",
+              title: "データセキュリティとオープンソースの透明性",
+              paragraphs: [
+                "Unbloat は独自サーバーを持たずユーザーデータを収集しないため、スキャン結果が外部サーバーから漏洩するリスクはありません。デスクトップアプリと本サイトの全ソースコードは [GitHub リポジトリ](https://github.com/ljinkai/unbloat) で公開されており、どなたでも検証可能です。"
+              ],
+              callout: "**ソースコードで直接確認可能：** GitHub 上の `src/hooks/useUpdateChecker.ts`、`src-tauri/src/scanner.rs`、`src-tauri/src/cleaner.rs`、`site/index.html` をご覧いただくことで、上記の動作を直接監査できます。"
+            },
+            {
+              id: "rights",
+              title: "ユーザーの権利と管理",
+              paragraphs: [
+                "当社・開発者が個人データを収集または保有していないため、すべてのデータはお客様のデバイス上で直接管理できます。"
+              ],
+              bullets: [
+                "**完全オフラインでの利用：** macOS のファイアウォール等で Unbloat の外部通信を遮断しても、すべてのスキャンおよびクリーンアップ機能はそのまま動作します。",
+                "**macOS 権限の取り消し：** フルディスクアクセスは macOS の **システム設定 → プライバシーとセキュリティ → フルディスクアクセス** からいつでも解除できます。",
+                "**ローカル設定の削除：** ブラウザ設定から本サイトの `localStorage` を削除でき、Unbloat アプリおよびそのローカル WebView ストレージもいつでも削除できます。",
+                "**GitHub インフラログ：** GitHub Pages や GitHub API によって処理される標準ログについては、[GitHub プライバシーステートメント](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) をご参照ください。"
+              ]
+            },
+            {
+              id: "children",
+              title: "子どものプライバシー",
+              paragraphs: [
+                "Unbloat は開発者向けのシステムユーティリティであり、13 歳未満の子ども（またはお住まいの地域の法令で定める最低同意年齢未満の方）を対象としておらず、いかなる個人データも意図的に収集しません。"
+              ]
+            },
+            {
+              id: "changes",
+              title: "本ポリシーの変更",
+              paragraphs: [
+                "今後のバージョンでデータの取り扱いに変更が生じる場合は、本ページと上部の最終更新日を更新し、[GitHub リポジトリ](https://github.com/ljinkai/unbloat) の変更履歴にて透明に公開します。"
+              ]
+            },
+            {
+              id: "contact",
+              title: "お問い合わせ",
+              paragraphs: [
+                "Unbloat はオープンソースプロジェクトであり、専用のメールサポート窓口は設けておりません。本ポリシーに関するご質問、セキュリティ報告、ご意見は [GitHub Issues](https://github.com/ljinkai/unbloat/issues) よりご連絡ください。"
+              ]
+            }
+          ]
+        },
+
+        ko: {
+          metaTitle: "개인정보 처리방침 — Unbloat",
+          metaDescription: "Unbloat의 개인정보 보호 원칙: 100% 로컬 macOS 디스크 스캔, 텔레메트리 및 분석 없음, 추적 쿠키 없음, 투명한 오픈소스 코드.",
+          badge: "개인정보 처리방침 · 최종 업데이트: 2026년 12월 23일",
+          title: "개인정보 처리방침",
+          lead: "Unbloat는 로컬 우선(Local-first) 오픈소스 macOS 디스크 정리 도구입니다. 파일 경로, 디스크 사용량, 정리 작업은 모두 사용자의 Mac 내부에서만 처리되며 개인정보를 수집하거나 백엔드 서버를 운영하지 않습니다.",
+          highlights: [
+            {
+              dot: "dot-emerald",
+              title: "100% 로컬 처리",
+              desc: "모든 APFS 스캔, 코드 워크스페이스 검사, 휴지통 이동 작업은 사용자의 Mac에서만 실행됩니다."
+            },
+            {
+              dot: "dot-emerald",
+              title: "텔레메트리 및 쿠키 없음",
+              desc: "앱과 웹사이트 모두 계정 시스템, 사용 분석, 크래시 추적 SDK, 추적 쿠키를 전혀 사용하지 않습니다."
+            },
+            {
+              dot: "dot-violet",
+              title: "읽기 전용 GitHub 릴리스 확인",
+              desc: "유일한 외부 네트워크 요청은 최신 버전과 다운로드 링크를 확인하기 위한 GitHub 공개 Releases API 조회뿐입니다."
+            }
+          ],
+          sections: [
+            {
+              id: "scope",
+              title: "적용 범위 및 개요",
+              paragraphs: [
+                "본 개인정보 처리방침은 오픈소스 데스크톱 애플리케이션 **Unbloat**와 공식 정적 웹사이트(`https://ljinkai.github.io/unbloat/`)의 정보 처리 방식을 설명합니다. Unbloat는 **ljinkai**가 [MIT 라이선스](https://github.com/ljinkai/unbloat/blob/main/LICENSE) 하에 유지 관리하는 독립 오픈소스 프로젝트입니다.",
+                "Unbloat는 개인정보 수집, 사용자 계정, 개발자 운영 백엔드 서버 없이 동작하도록 설계되었습니다. 소프트웨어 라이선스 및 이용 조건은 [이용약관](./terms.html)을 참고하세요."
+              ]
+            },
+            {
+              id: "desktop-local",
+              title: "데스크톱 앱: 로컬 우선 처리",
+              paragraphs: [
+                "Unbloat macOS 데스크톱 앱의 모든 스캔 및 정리 로직은 Rust와 Tauri 2를 통해 사용자의 기기에서 로컬로 실행됩니다. Unbloat는 개인정보, 파일 내용, 디렉터리 구조, 사용 텔레메트리, 크래시 로그 또는 기기 식별자를 수집·전송·원격 저장·판매하지 **않습니다**."
+              ],
+              bullets: [
+                "**파일시스템 메타데이터 스캔:** 저장 공간 사용량을 UI에 표시하기 위해서만 로컬 디렉터리 크기, APFS 물리 블록 수(`st_blocks`), 하드링크 중복 제거용 inode 번호, 수정 시각을 확인합니다.",
+                "**코드 워크스페이스 및 프로세스 확인:** 코드 워크스페이스(`node_modules`, `.venv`, Rust `target`, Git worktree) 스캔 시 로컬 `.git` 포인터 파일을 읽고 커밋되지 않은 변경 사항 경고를 위해 로컬에서 `git status --porcelain`을 실행합니다. 또한 실행 중인 앱 경고를 위해 로컬에서 `ps -eo comm`을 실행합니다. 이 출력은 절대 Mac 외부로 전송되지 않습니다.",
+                "**보호 영역 및 휴지통 우선 안전 설계:** 대화 기록 및 중요 상태 폴더(Cursor `state.vscdb`, `~/.claude`, `~/.codex`, `~/.gemini/antigravity/brain` 등)는 읽기 전용으로만 표시되며 백엔드 코드에서 자동 삭제가 엄격히 차단됩니다. 선택한 정리 항목은 `rm -rf` 대신 macOS 휴지통으로 이동됩니다.",
+                "**선택적 macOS 전체 디스크 접근 권한:** 전체 디스크 접근 권한이 부여되었는지 확인해 시스템 설정 안내를 제공하기 위해 `~/Library/Safari`, `~/Library/Mail`, `~/Library/Messages`의 읽기 가능 여부만 점검합니다. 해당 폴더 내 개인 데이터를 읽거나 인덱싱·복사·업로드·삭제하지 않습니다."
+              ]
+            },
+            {
+              id: "local-storage",
+              title: "로컬 환경설정 저장",
+              paragraphs: [
+                "데스크톱 앱과 웹사이트 모두 광고 쿠키나 크로스 사이트 추적 쿠키를 사용하지 않으며, 최소한의 사용자 설정만 기기에 로컬 저장합니다:"
+              ],
+              bullets: [
+                "**데스크톱 앱(Tauri WebView `localStorage`):** 선택한 인터페이스 언어, 화면 테마(시스템 / 라이트 / 다크), 사용자가 지정한 코드 워크스페이스 루트 폴더 경로만 저장합니다.",
+                "**웹사이트(브라우저 `localStorage`):** 페이지 간 표시 언어를 유지하기 위해 단일 키(`unbloat.site.locale`)만 사용합니다."
+              ]
+            },
+            {
+              id: "network-services",
+              title: "네트워크 요청 및 제3자 서비스",
+              paragraphs: [
+                "Unbloat는 모든 네트워크 활동을 GitHub와의 투명한 읽기 전용 통신으로 최소화합니다:"
+              ],
+              bullets: [
+                "**데스크톱 앱 업데이트 확인:** 앱 실행 시 `https://api.github.com/repos/ljinkai/unbloat/releases/latest`에 읽기 전용 HTTPS GET 요청을 1회 전송해 최신 공개 버전과 비교합니다. 개인 식별자, 기기 정보 또는 스캔 데이터는 포함되지 않습니다. 오프라인이거나 네트워크가 차단된 경우 조용히 건너뛰며 완전히 오프라인으로 동작합니다.",
+                "**웹사이트 호스팅(GitHub Pages):** 본 웹사이트는 GitHub Pages에서 호스팅됩니다. 방문 시 GitHub가 보안 및 인프라 운영을 위해 표준 HTTP 접속 로그(IP 주소, 타임스탬프, 요청 URL, 브라우저 User-Agent 등)를 처리할 수 있으며, 이는 [GitHub 개인정보 보호정책](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)의 적용을 받습니다.",
+                "**웹사이트 다운로드 도우미:** 홈페이지는 브라우저에서 `https://api.github.com/repos/ljinkai/unbloat/releases/latest`를 조회해 최신 버전과 파일 크기, 다운로드 링크를 표시합니다. Chromium 기반 브라우저에서는 Apple Silicon / Intel 다운로드 자동 선택을 위해 `navigator.userAgentData`를 브라우저 로컬에서만 참조하며 외부로 전송하지 않습니다.",
+                "**외부 링크:** 앱 내부(백엔드에서 `https://github.com/ljinkai/unbloat` 경로로 엄격히 제한) 또는 본 웹사이트에서 GitHub, Homebrew 등 외부 링크로 이동할 경우 해당 제3자의 개인정보 처리방침이 적용됩니다."
+              ]
+            },
+            {
+              id: "transparency",
+              title: "데이터 보안 및 오픈소스 감사 가능성",
+              paragraphs: [
+                "Unbloat는 원격 서버를 운영하지 않고 사용자 데이터를 수집하지 않으므로 원격 서버 유출 위험이 없습니다. 데스크톱 앱과 웹사이트의 전체 소스 코드는 공개된 [GitHub 저장소](https://github.com/ljinkai/unbloat)에서 누구나 감사할 수 있습니다."
+              ],
+              callout: "**소스 코드로 직접 검증:** GitHub의 `src/hooks/useUpdateChecker.ts`, `src-tauri/src/scanner.rs`, `src-tauri/src/cleaner.rs`, `site/index.html`에서 위에서 설명한 모든 로컬 및 네트워크 동작을 직접 확인할 수 있습니다."
+            },
+            {
+              id: "rights",
+              title: "사용자의 권리 및 제어",
+              paragraphs: [
+                "개발자가 개인정보를 수집하거나 보관하지 않으므로 사용자는 기기 내 모든 정보를 직접 제어할 수 있습니다:"
+              ],
+              bullets: [
+                "**완전 오프라인 사용:** macOS 방화벽 도구로 Unbloat의 외부 네트워크 접근을 차단하더라도 모든 스캔 및 정리 기능이 오프라인으로 정상 동작합니다.",
+                "**macOS 권한 철회:** macOS **시스템 설정 → 개인정보 보호 및 보안 → 전체 디스크 접근 권한**에서 언제든 권한을 해제할 수 있습니다.",
+                "**로컬 설정 삭제:** 브라우저 설정에서 웹사이트 `localStorage`를 삭제하거나 Mac에서 Unbloat 앱과 로컬 WebView 저장소를 제거할 수 있습니다.",
+                "**GitHub 인프라 로그:** GitHub Pages 또는 GitHub API가 처리하는 표준 서버 로그에 대해서는 [GitHub 개인정보 보호정책](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)을 참조하세요."
+              ]
+            },
+            {
+              id: "children",
+              title: "아동의 개인정보 보호",
+              paragraphs: [
+                "Unbloat는 개발자용 시스템 유틸리티로 만 13세 미만 아동(또는 해당 지역 법령상 최소 디지털 동의 연령 미만)을 대상으로 하지 않으며, 어떠한 개인정보도 의도적으로 수집하지 않습니다."
+              ]
+            },
+            {
+              id: "changes",
+              title: "방침의 변경",
+              paragraphs: [
+                "향후 버전에서 데이터 처리 방식이 변경되는 경우 본 페이지와 상단의 최종 업데이트 날짜를 갱신하고 공개 [GitHub 저장소](https://github.com/ljinkai/unbloat)에 전체 변경 이력을 투명하게 게시합니다."
+              ]
+            },
+            {
+              id: "contact",
+              title: "문의처",
+              paragraphs: [
+                "Unbloat는 별도의 고객지원 이메일을 운영하지 않는 오픈소스 프로젝트입니다. 본 개인정보 처리방침에 대한 질문, 보안 제보 또는 의견이 있으시면 [GitHub Issues](https://github.com/ljinkai/unbloat/issues)를 통해 문의해 주세요."
+              ]
+            }
+          ]
+        }
+      }
+    });
+  </script>
+</body>
+</html>

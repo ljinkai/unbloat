@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service — Unbloat</title>
+  <meta name="description" content="Terms of Service for Unbloat: MIT open-source license, Trash-first safety boundaries, user responsibilities, disclaimer of warranties, and limitation of liability." />
+  <link rel="icon" type="image/png" href="./assets/app-icon.png" />
+
+  <!-- Open Graph / Social Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Terms of Service — Unbloat" />
+  <meta property="og:description" content="Read Unbloat's Terms of Service covering the MIT License, local cleanup responsibilities, and warranty disclaimers." />
+  <meta property="og:image" content="https://ljinkai.github.io/unbloat/assets/social-preview.png" />
+  <meta property="og:url" content="https://ljinkai.github.io/unbloat/terms.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="stylesheet" href="./legal.css" />
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/app-icon.png" alt="Unbloat" />
+        <span>Unbloat</span>
+      </a>
+      <div class="nav-links">
+        <a href="./index.html" data-i18n="navHome">Home</a>
+        <a href="./index.html#features" data-i18n="navFeatures">Features</a>
+        <a href="./privacy.html" data-i18n="privacyPolicy">Privacy Policy</a>
+        <a href="./terms.html" class="active" aria-current="page" data-i18n="termsOfService">Terms of Service</a>
+      </div>
+      <div class="nav-actions">
+        <label class="btn-ghost" aria-label="Language">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--muted); flex-shrink: 0;">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+            <path d="M2 12h20"/>
+          </svg>
+          <select id="lang-select" class="lang-select">
+            <option value="en">English</option>
+            <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+          </select>
+        </label>
+        <a href="https://github.com/ljinkai/unbloat" target="_blank" rel="noopener" class="btn-ghost">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color: var(--muted); flex-shrink: 0;">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="legal-hero">
+    <div class="hero-glow"></div>
+    <div class="container">
+      <div class="hero-top-row">
+        <a href="./index.html" class="back-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+          <span data-i18n="backHome">Back to Home</span>
+        </a>
+        <div class="doc-switcher" role="navigation" aria-label="Legal documents">
+          <a href="./privacy.html" data-i18n="privacyPolicy">Privacy Policy</a>
+          <a href="./terms.html" class="active" aria-current="page" data-i18n="termsOfService">Terms of Service</a>
+        </div>
+      </div>
+
+      <div class="pill">
+        <span class="pill-dot"></span>
+        <span id="legal-badge">Terms of Service · Last updated December 23, 2026</span>
+      </div>
+
+      <h1 id="legal-title">Terms of Service</h1>
+      <p id="legal-lead" class="legal-lead">
+        These Terms govern your access to the Unbloat website and use of the Unbloat open-source desktop software. Please review them carefully before scanning or removing files on your machine.
+      </p>
+
+      <div id="summary-grid" class="summary-grid">
+        <div class="summary-card">
+          <div class="summary-card-head">
+            <span class="summary-dot dot-emerald"></span>
+            <h2>MIT Open-Source License</h2>
+          </div>
+          <p>Free to use, inspect, modify, and redistribute under the terms of the MIT License.</p>
+        </div>
+        <div class="summary-card">
+          <div class="summary-card-head">
+            <span class="summary-dot dot-amber"></span>
+            <h2>User-Reviewed Local Actions</h2>
+          </div>
+          <p>Unbloat moves files to Trash by default, but you remain responsible for reviewing paths and backing up important data.</p>
+        </div>
+        <div class="summary-card">
+          <div class="summary-card-head">
+            <span class="summary-dot dot-violet"></span>
+            <h2>Provided "As Is"</h2>
+          </div>
+          <p>Open-source utility provided without express or implied warranties to the extent permitted by law.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal-main">
+    <div class="container legal-layout">
+      <aside class="toc" aria-label="Table of contents">
+        <div class="toc-title" data-i18n="tocTitle">On This Page</div>
+        <ol id="toc-list" class="toc-list">
+          <li><a href="#acceptance">01. Acceptance of Terms</a></li>
+          <li><a href="#license">02. Open-Source License &amp; Trademarks</a></li>
+          <li><a href="#software-safety">03. Software Scope &amp; Safety Boundaries</a></li>
+          <li><a href="#responsibilities">04. User Responsibilities &amp; Acceptable Use</a></li>
+          <li><a href="#third-party">05. Third-Party Software &amp; Links</a></li>
+          <li><a href="#warranty">06. Disclaimer of Warranties</a></li>
+          <li><a href="#liability">07. Limitation of Liability</a></li>
+          <li><a href="#changes">08. Changes to Software &amp; Terms</a></li>
+          <li><a href="#contact">09. Contact &amp; Feedback</a></li>
+        </ol>
+      </aside>
+
+      <article id="legal-article" class="legal-article">
+        <section class="legal-section" id="acceptance">
+          <h2><span class="section-num">01</span>Acceptance of Terms</h2>
+          <p>By visiting the Unbloat website (<code>https://ljinkai.github.io/unbloat/</code>) or downloading, installing, or using the <strong>Unbloat</strong> desktop application, you agree to these Terms of Service. If you do not agree to these Terms, do not download or use the software or website.</p>
+          <p>For details on how Unbloat handles data and local privacy, please review our <a href="./privacy.html">Privacy Policy</a>.</p>
+        </section>
+
+        <section class="legal-section" id="license">
+          <h2><span class="section-num">02</span>Open-Source License &amp; Trademarks</h2>
+          <p>Unbloat is open-source software licensed under the <a href="https://github.com/ljinkai/unbloat/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> (Copyright © 2026 ljinkai). Your right to use, copy, modify, merge, publish, and distribute the source code and binaries is governed by the MIT License. If any conflict arises between these Terms and the MIT License with respect to source code rights, the MIT License controls.</p>
+          <p>All third-party product names, icons, and trademarks mentioned on the website or inside Unbloat (including Apple, macOS, Cursor, Claude, ChatGPT, VS Code, Ollama, LM Studio, HuggingFace, Docker, Homebrew, and GitHub) belong to their respective owners. Unbloat is an independent project and is not affiliated with, sponsored by, or endorsed by any of those third parties.</p>
+        </section>
+
+        <section class="legal-section" id="software-safety">
+          <h2><span class="section-num">03</span>Software Scope &amp; Safety Boundaries</h2>
+          <p>Unbloat is a local macOS disk space analysis and cleanup utility built to help developers inspect and reclaim storage used by AI clients, local models, developer caches, and stale code workspace artifacts. Unbloat implements the following built-in safety mechanisms:</p>
+          <ul>
+            <li><strong>Trash-first deletion:</strong> Standard cleanup actions move selected paths to the native macOS Finder Trash rather than permanently deleting them with <code>rm -rf</code>.</li>
+            <li><strong>Home-directory &amp; protected-zone checks:</strong> Backend safeguards restrict standard Trash operations to paths inside your user home directory, refuse system/home root directories, and block auto-trashing of paths classified as <code>protected</code> (read-only audit).</li>
+            <li><strong>Whitelisted Terminal commands:</strong> Built-in CLI cleanup actions (such as Docker, Ollama, or Xcode Simulators) are restricted to the built-in rules whitelist and open in macOS Terminal with an interactive confirmation prompt before running.</li>
+            <li><strong>Unsigned open-source macOS builds:</strong> Until Apple Developer ID notarization is configured, macOS Gatekeeper may block unsigned release builds on first launch. Installing via Homebrew (<code>--no-quarantine</code>) or clearing quarantine attributes (<code>xattr -cr</code>) is entirely voluntary and should only be performed on official downloads verified from <a href="https://github.com/ljinkai/unbloat/releases" target="_blank" rel="noopener">GitHub Releases</a>.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="responsibilities">
+          <h2><span class="section-num">04</span>User Responsibilities &amp; Acceptable Use</h2>
+          <p>File cleanup tools modify your local filesystem. You are solely responsible for all actions you confirm inside Unbloat or macOS Terminal:</p>
+          <ul>
+            <li><strong>Review before cleaning:</strong> Inspect each selected directory, risk tier, impact explanation, and stale-workspace status (including uncommitted Git changes) before confirming cleanup or emptying macOS Trash.</li>
+            <li><strong>Maintain backups:</strong> Always keep independent backups of important code, local models, datasets, and configuration files before performing disk maintenance.</li>
+            <li><strong>Close active applications:</strong> Close running AI clients or development tools when warned by Unbloat to avoid cache lock errors or unexpected app state.</li>
+            <li><strong>Honest redistribution:</strong> If you redistribute modified versions of Unbloat under the MIT License, you must preserve the copyright and license notice and must not misrepresent modified binaries as official releases from <code>ljinkai/unbloat</code>.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="third-party">
+          <h2><span class="section-num">05</span>Third-Party Software &amp; Links</h2>
+          <p>Unbloat references cache paths and cleanup commands for third-party applications, and links to external services such as GitHub Releases, GitHub Issues, and Homebrew. Third-party applications may change their storage layouts or behavior at any time without notice. We do not control and are not responsible for third-party software, websites, or services.</p>
+        </section>
+
+        <section class="legal-section" id="warranty">
+          <h2><span class="section-num">06</span>Disclaimer of Warranties</h2>
+          <p>Consistent with the MIT License, the Unbloat software and this website are provided <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong>, without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, accuracy of disk size estimates, compatibility with future macOS or third-party app updates, and non-infringement.</p>
+        </section>
+
+        <section class="legal-section" id="liability">
+          <h2><span class="section-num">07</span>Limitation of Liability</h2>
+          <p>To the maximum extent permitted by applicable law, in no event shall the authors, maintainers, or copyright holders of Unbloat be liable for any claim, damages, or other liability — whether in an action of contract, tort, or otherwise — arising from, out of, or in connection with the software, this website, or the use or inability to use them, including accidental file deletion, data loss, re-download costs for local models or packages, or system interruption.</p>
+        </section>
+
+        <section class="legal-section" id="changes">
+          <h2><span class="section-num">08</span>Changes to Software &amp; Terms</h2>
+          <p>We may update, modify, or discontinue features, built-in cleanup rules, or this website at any time. We may also revise these Terms from time to time by updating this page and the "Last updated" date above, with full revision history tracked in our public <a href="https://github.com/ljinkai/unbloat" target="_blank" rel="noopener">GitHub repository</a>. Continued use after updates constitutes acceptance of the revised Terms.</p>
+        </section>
+
+        <section class="legal-section" id="contact">
+          <h2><span class="section-num">09</span>Contact &amp; Feedback</h2>
+          <p>If you have questions about these Terms, want to report a bug, or want to suggest a cleanup rule, please reach out via <a href="https://github.com/ljinkai/unbloat/issues" target="_blank" rel="noopener">GitHub Issues</a>.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Unbloat · MIT License</div>
+      <div class="footer-links">
+        <a href="https://github.com/ljinkai/unbloat" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/ljinkai/unbloat/releases" target="_blank" rel="noopener" data-i18n="navReleases">Releases</a>
+        <a href="https://github.com/ljinkai/unbloat/issues/new?template=bug_report.yml" target="_blank" rel="noopener" data-i18n="reportBug">Report Bug</a>
+        <a href="https://github.com/ljinkai/unbloat/issues/new?template=rule_request.yml" target="_blank" rel="noopener" data-i18n="requestRule">Request Rule</a>
+        <a href="./privacy.html" data-i18n="privacyPolicy">Privacy Policy</a>
+        <a href="./terms.html" class="active" aria-current="page" data-i18n="termsOfService">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./legal.js"></script>
+  <script>
+    window.initUnbloatLegalPage({
+      locales: {
+        en: {
+          metaTitle: "Terms of Service — Unbloat",
+          metaDescription: "Terms of Service for Unbloat: MIT open-source license, Trash-first safety boundaries, user responsibilities, disclaimer of warranties, and limitation of liability.",
+          badge: "Terms of Service · Last updated December 23, 2026",
+          title: "Terms of Service",
+          lead: "These Terms govern your access to the Unbloat website and use of the Unbloat open-source desktop software. Please review them carefully before scanning or removing files on your machine.",
+          highlights: [
+            {
+              dot: "dot-emerald",
+              title: "MIT Open-Source License",
+              desc: "Free to use, inspect, modify, and redistribute under the terms of the MIT License."
+            },
+            {
+              dot: "dot-amber",
+              title: "User-Reviewed Local Actions",
+              desc: "Unbloat moves files to Trash by default, but you remain responsible for reviewing paths and backing up important data."
+            },
+            {
+              dot: "dot-violet",
+              title: "Provided \"As Is\"",
+              desc: "Open-source utility provided without express or implied warranties to the extent permitted by law."
+            }
+          ],
+          sections: [
+            {
+              id: "acceptance",
+              title: "Acceptance of Terms",
+              paragraphs: [
+                "By visiting the Unbloat website (`https://ljinkai.github.io/unbloat/`) or downloading, installing, or using the **Unbloat** desktop application, you agree to these Terms of Service. If you do not agree to these Terms, do not download or use the software or website.",
+                "For details on how Unbloat handles data and local privacy, please review our [Privacy Policy](./privacy.html)."
+              ]
+            },
+            {
+              id: "license",
+              title: "Open-Source License & Trademarks",
+              paragraphs: [
+                "Unbloat is open-source software licensed under the [MIT License](https://github.com/ljinkai/unbloat/blob/main/LICENSE) (Copyright © 2026 ljinkai). Your right to use, copy, modify, merge, publish, and distribute the source code and binaries is governed by the MIT License. If any conflict arises between these Terms and the MIT License with respect to source code rights, the MIT License controls.",
+                "All third-party product names, icons, and trademarks mentioned on the website or inside Unbloat (including Apple, macOS, Cursor, Claude, ChatGPT, VS Code, Ollama, LM Studio, HuggingFace, Docker, Homebrew, and GitHub) belong to their respective owners. Unbloat is an independent project and is not affiliated with, sponsored by, or endorsed by any of those third parties."
+              ]
+            },
+            {
+              id: "software-safety",
+              title: "Software Scope & Safety Boundaries",
+              paragraphs: [
+                "Unbloat is a local macOS disk space analysis and cleanup utility built to help developers inspect and reclaim storage used by AI clients, local models, developer caches, and stale code workspace artifacts. Unbloat implements the following built-in safety mechanisms:"
+              ],
+              bullets: [
+                "**Trash-first deletion:** Standard cleanup actions move selected paths to the native macOS Finder Trash rather than permanently deleting them with `rm -rf`.",
+                "**Home-directory & protected-zone checks:** Backend safeguards restrict standard Trash operations to paths inside your user home directory, refuse system/home root directories, and block auto-trashing of paths classified as `protected` (read-only audit).",
+                "**Whitelisted Terminal commands:** Built-in CLI cleanup actions (such as Docker, Ollama, or Xcode Simulators) are restricted to the built-in rules whitelist and open in macOS Terminal with an interactive confirmation prompt before running.",
+                "**Unsigned open-source macOS builds:** Until Apple Developer ID notarization is configured, macOS Gatekeeper may block unsigned release builds on first launch. Installing via Homebrew (`--no-quarantine`) or clearing quarantine attributes (`xattr -cr`) is entirely voluntary and should only be performed on official downloads verified from [GitHub Releases](https://github.com/ljinkai/unbloat/releases)."
+              ],
+              calloutTone: "amber",
+              callout: "**Important reminder:** CLI cleanup commands executed inside macOS Terminal (such as `docker system prune` or `ollama rm`) are carried out directly by those third-party tools and may permanently remove data without using macOS Finder Trash."
+            },
+            {
+              id: "responsibilities",
+              title: "User Responsibilities & Acceptable Use",
+              paragraphs: [
+                "File cleanup tools modify your local filesystem. You are solely responsible for all actions you confirm inside Unbloat or macOS Terminal:"
+              ],
+              bullets: [
+                "**Review before cleaning:** Inspect each selected directory, risk tier, impact explanation, and stale-workspace status (including uncommitted Git changes) before confirming cleanup or emptying macOS Trash.",
+                "**Maintain backups:** Always keep independent backups of important code, local models, datasets, and configuration files before performing disk maintenance.",
+                "**Close active applications:** Close running AI clients or development tools when warned by Unbloat to avoid cache lock errors or unexpected app state.",
+                "**Lawful use & honest redistribution:** Use Unbloat only on devices you own or are authorized to manage. If you redistribute modified versions under the MIT License, preserve the copyright and license notice and do not misrepresent modified binaries as official releases from `ljinkai/unbloat`."
+              ]
+            },
+            {
+              id: "third-party",
+              title: "Third-Party Software & Links",
+              paragraphs: [
+                "Unbloat references cache paths and cleanup commands for third-party applications, and links to external services such as GitHub Releases, GitHub Issues, and Homebrew. Third-party applications may change their storage layouts or behavior at any time without notice. We do not control and are not responsible for third-party software, websites, or services."
+              ]
+            },
+            {
+              id: "warranty",
+              title: "Disclaimer of Warranties",
+              paragraphs: [
+                "Consistent with the MIT License, the Unbloat software and this website are provided **\"AS IS\"** and **\"AS AVAILABLE\"**, without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, accuracy of disk size estimates, compatibility with future macOS or third-party app updates, and non-infringement."
+              ]
+            },
+            {
+              id: "liability",
+              title: "Limitation of Liability",
+              paragraphs: [
+                "To the maximum extent permitted by applicable law, in no event shall the authors, maintainers, or copyright holders of Unbloat be liable for any claim, damages, or other liability — whether in an action of contract, tort, or otherwise — arising from, out of, or in connection with the software, this website, or the use or inability to use them, including accidental file deletion, data loss, re-download costs for local models or packages, or system interruption."
+              ]
+            },
+            {
+              id: "changes",
+              title: "Changes to Software & Terms",
+              paragraphs: [
+                "We may update, modify, or discontinue features, built-in cleanup rules, or this website at any time. We may also revise these Terms from time to time by updating this page and the \"Last updated\" date at the top, with full revision history tracked in our public [GitHub repository](https://github.com/ljinkai/unbloat). Continued use after updates constitutes acceptance of the revised Terms."
+              ]
+            },
+            {
+              id: "contact",
+              title: "Contact & Feedback",
+              paragraphs: [
+                "If you have questions about these Terms, want to report a bug, or want to suggest a cleanup rule, please reach out via [GitHub Issues](https://github.com/ljinkai/unbloat/issues)."
+              ]
+            }
+          ]
+        },
+
+        "zh-CN": {
+          metaTitle: "服务条款 — Unbloat",
+          metaDescription: "Unbloat 服务条款与使用说明：MIT 开源许可、废纸篓优先安全边界、用户责任、免责声明与责任限制。",
+          badge: "服务条款 · 最后更新：2026 年 12 月 23 日",
+          title: "服务条款",
+          lead: "本服务条款适用于你访问 Unbloat 官方网站以及下载、安装和使用 Unbloat 开源桌面软件。在扫描或清理本地磁盘文件前，请仔细阅读以下条款。",
+          highlights: [
+            {
+              dot: "dot-emerald",
+              title: "MIT 开源许可",
+              desc: "遵循 MIT 许可证免费使用、查阅源码、修改及再分发。"
+            },
+            {
+              dot: "dot-amber",
+              title: "由你确认的本地操作",
+              desc: "常规清理默认移入系统废纸篓，但你仍需核对所选路径并做好重要数据备份。"
+            },
+            {
+              dot: "dot-violet",
+              title: "按「现状」提供",
+              desc: "作为开源工具在法律允许范围内按「现状」提供，不附带任何明示或默示担保。"
+            }
+          ],
+          sections: [
+            {
+              id: "acceptance",
+              title: "条款接受",
+              paragraphs: [
+                "当你访问 Unbloat 官方网站（`https://ljinkai.github.io/unbloat/`），或下载、安装、运行 **Unbloat** 桌面应用程序时，即表示你已阅读并同意遵守本服务条款。如果你不同意本条款的任何内容，请勿下载或使用本软件及网站。",
+                "关于 Unbloat 的数据处理与本地隐私保护说明，请参阅我们的[隐私政策](./privacy.html)。"
+              ]
+            },
+            {
+              id: "license",
+              title: "开源许可与第三方商标",
+              paragraphs: [
+                "Unbloat 是基于 [MIT 许可证](https://github.com/ljinkai/unbloat/blob/main/LICENSE) 发布的开源软件（Copyright © 2026 ljinkai）。你使用、复制、修改、合并、发布和分发本软件源代码及二进制文件的权利受 MIT 许可证约束；如本条款与 MIT 许可证就源代码授权存在冲突，以 MIT 许可证为准。",
+                "本网站或应用内提及的所有第三方产品名称、图标及商标（包括但不限于 Apple、macOS、Cursor、Claude、ChatGPT、VS Code、Ollama、LM Studio、HuggingFace、Docker、Homebrew 与 GitHub）均归其各自权利人所有。Unbloat 为独立开源项目，与上述任何第三方均无隶属、赞助或背书关系。"
+              ]
+            },
+            {
+              id: "software-safety",
+              title: "软件范围与安全边界",
+              paragraphs: [
+                "Unbloat 是一款本地运行的 macOS 磁盘空间分析与清理工具，用于帮助开发者查看并回收 AI 客户端、本地大模型、开发缓存及闲置代码工作区产物占用的空间。软件内置以下安全机制："
+              ],
+              bullets: [
+                "**废纸篓优先：** 常规清理均将你勾选的路径移入 macOS 原生废纸篓，而非使用 `rm -rf` 直接永久删除。",
+                "**用户目录与受保护区校验：** 后端安全校验将常规废纸篓操作限制在当前用户主目录（`~`）以内，拒绝清理系统或主目录根路径，并严格阻止自动清理标记为 `protected`（只读审计）的受保护目录。",
+                "**白名单终端命令：** Docker、Ollama、Xcode 模拟器等内置命令行清理仅允许执行内置规则白名单中的命令，并会在 macOS「终端」中弹出交互式确认提示后由你亲自按回车执行。",
+                "**未签名 macOS 开源构建说明：** 在配置 Apple Developer ID 公证前，macOS Gatekeeper 可能会拦截首次启动。通过 Homebrew（`--no-quarantine`）安装或手动执行 `xattr -cr` 解除隔离属性完全由用户自愿决定，请仅对来自官方 [GitHub Releases](https://github.com/ljinkai/unbloat/releases) 的安装包执行该操作。"
+              ],
+              calloutTone: "amber",
+              callout: "**特别提示：** 在 macOS 终端中由你确认执行的第三方 CLI 清理命令（例如 `docker system prune` 或 `ollama rm`）由对应命令行工具直接执行，可能会绕过废纸篓并永久移除相关镜像或模型，请务必先确认命令内容。"
+            },
+            {
+              id: "responsibilities",
+              title: "用户责任与合理使用",
+              paragraphs: [
+                "磁盘清理工具会直接操作你的本地文件系统，你应对在 Unbloat 或终端中确认执行的每一项操作自行承担责任："
+              ],
+              bullets: [
+                "**清理前仔细核对：** 在点击清理或清倒 macOS 废纸篓之前，请确认每条选中路径、风险分级、删后影响说明及代码工作区状态（包括是否存在未提交的 Git 变更）。",
+                "**保持数据备份：** 在执行任何磁盘维护前，请对重要代码、本地模型权重、数据集和配置文件保留独立备份。",
+                "**关闭运行中的目标应用：** 当 Unbloat 提示目标 AI 客户端或开发工具正在运行时，建议先退出对应应用再进行清理，以避免缓存锁冲突或应用状态异常。",
+                "**合法使用与如实分发：** 请仅在你拥有或获授权管理的设备上使用 Unbloat。若你依据 MIT 许可证分发修改版，须保留版权与许可声明，不得将修改后的构建冒充为 `ljinkai/unbloat` 官方发布版本。"
+              ]
+            },
+            {
+              id: "third-party",
+              title: "第三方软件与外部链接",
+              paragraphs: [
+                "Unbloat 针对第三方软件的缓存目录与命令行工具提供规则说明，并包含指向 GitHub Releases、GitHub Issues 和 Homebrew 等外部资源的链接。第三方软件可能随时调整其目录结构或缓存行为而恕不另行通知，我们对第三方软件、网站或服务的可用性与变更不承担责任。"
+              ]
+            },
+            {
+              id: "warranty",
+              title: "免责声明",
+              paragraphs: [
+                "与 MIT 许可证一致，Unbloat 软件及本网站均按 **「现状」（AS IS）** 和 **「现有可用状态」（AS AVAILABLE）** 提供，不附带任何形式的明示或默示担保，包括但不限于适销性、特定用途适用性、磁盘体积估算绝对准确性、对未来 macOS 或第三方应用更新的兼容性以及不侵权担保。"
+              ]
+            },
+            {
+              id: "liability",
+              title: "责任限制",
+              paragraphs: [
+                "在适用法律允许的最大范围内，无论基于合同、侵权或其他法律理论，Unbloat 的作者、维护者及版权持有人均不对因使用或无法使用本软件或本网站而导致的任何索赔、损害或其他责任承担赔偿义务，包括但不限于误删文件、数据丢失、重新下载本地模型或依赖包产生的成本、业务中断或系统故障。"
+              ]
+            },
+            {
+              id: "changes",
+              title: "软件与条款的变更",
+              paragraphs: [
+                "我们可能随时更新、调整或停止提供部分功能、内置规则或本网站内容，也可能不时修订本服务条款。条款更新后将在本页公布并更新顶部「最后更新」日期，完整变更历史可在公开的 [GitHub 仓库](https://github.com/ljinkai/unbloat) 中查阅。你在更新后继续使用即视为接受修订后的条款。"
+              ]
+            },
+            {
+              id: "contact",
+              title: "联系与反馈",
+              paragraphs: [
+                "如果你对本服务条款有任何疑问，或希望反馈 Bug、提交新规则建议，请通过 [GitHub Issues](https://github.com/ljinkai/unbloat/issues) 联系我们。"
+              ]
+            }
+          ]
+        },
+
+        "zh-TW": {
+          metaTitle: "服務條款 — Unbloat",
+          metaDescription: "Unbloat 服務條款：MIT 開源授權、垃圾桶優先安全邊界、使用者責任、免責聲明與責任限制。",
+          badge: "服務條款 · 最後更新：2026 年 12 月 23 日",
+          title: "服務條款",
+          lead: "本服務條款規範你造訪 Unbloat 官方網站以及下載、安裝與使用 Unbloat 開源桌面軟體的相關權利與義務。在掃描或清理本機檔案前，請詳閱以下內容。",
+          highlights: [
+            {
+              dot: "dot-emerald",
+              title: "MIT 開源授權",
+              desc: "依 MIT 授權條款免費使用、檢視原始碼、修改及再散佈。"
+            },
+            {
+              dot: "dot-amber",
+              title: "由你確認的本機操作",
+              desc: "一般清理預設移至系統垃圾桶，但你仍須審視所選路徑並做好重要資料備份。"
+            },
+            {
+              dot: "dot-violet",
+              title: "依「現狀」提供",
+              desc: "於適用法律允許範圍內按「現狀」提供開源工具，不提供任何明示或默示保證。"
+            }
+          ],
+          sections: [
+            {
+              id: "acceptance",
+              title: "條款同意",
+              paragraphs: [
+                "當你造訪 Unbloat 官方網站（`https://ljinkai.github.io/unbloat/`），或下載、安裝、使用 **Unbloat** 桌面應用程式時，即表示同意本服務條款。若你不同意本條款之任何內容，請勿下載或使用本軟體與網站。",
+                "關於 Unbloat 的資料處理與本機隱私保護，請參閱[隱私權政策](./privacy.html)。"
+              ]
+            },
+            {
+              id: "license",
+              title: "開源授權與第三方商標",
+              paragraphs: [
+                "Unbloat 係依 [MIT 授權條款](https://github.com/ljinkai/unbloat/blob/main/LICENSE) 釋出之開源軟體（Copyright © 2026 ljinkai）。你使用、複製、修改、合併、發布及散佈原始碼與執行檔的權利均受 MIT 授權條款規範；若本條款與 MIT 授權條款就原始碼權利有所牴觸，以 MIT 授權條款為準。",
+                "本網站或應用程式中提及的所有第三方產品名稱、圖示及商標（包括 Apple、macOS、Cursor、Claude、ChatGPT、VS Code、Ollama、LM Studio、HuggingFace、Docker、Homebrew 與 GitHub）皆屬各原權利人所有。Unbloat 為獨立開源專案，與上述第三方無任何關聯或背書關係。"
+              ]
+            },
+            {
+              id: "software-safety",
+              title: "軟體範圍與安全邊界",
+              paragraphs: [
+                "Unbloat 為本機運行的 macOS 磁碟空間分析與清理工具，協助開發者檢視並釋放 AI 用戶端、本機模型、開發快取及閒置程式碼工作區佔用的空間，並內建下列安全機制："
+              ],
+              bullets: [
+                "**垃圾桶優先：** 一般清理會將選取路徑移至 macOS 原生垃圾桶，而非以 `rm -rf` 直接永久刪除。",
+                "**使用者目錄與受保護區檢核：** 後端保護機制將一般移至垃圾桶操作限制在使用者家目錄（`~`）內，拒絕清理系統或家目錄根路徑，並封鎖自動清理標記為 `protected`（唯讀檢視）的受保護目錄。",
+                "**白名單終端機指令：** Docker、Ollama、Xcode 模擬器等內建 CLI 清理指令僅限於內建規則白名單，並會於 macOS「終端機」顯示互動式確認提示，待你按 Enter 後才執行。",
+                "**未簽章 macOS 開源版本說明：** 在完成 Apple Developer ID 公證前，macOS Gatekeeper 可能會阻擋首次開啟。透過 Homebrew（`--no-quarantine`）安裝或執行 `xattr -cr` 解除隔離屬性完全出於自願，請僅針對官方 [GitHub Releases](https://github.com/ljinkai/unbloat/releases) 下載的檔案執行。"
+              ],
+              calloutTone: "amber",
+              callout: "**重要提醒：** 於 macOS 終端機中由你確認執行的第三方 CLI 指令（如 `docker system prune` 或 `ollama rm`）係由該工具直接執行，可能不經由垃圾桶而永久移除資料，請務必於執行前仔細確認。"
+            },
+            {
+              id: "responsibilities",
+              title: "使用者責任與合理使用",
+              paragraphs: [
+                "磁碟清理工具會修改本機檔案系統，你應對在 Unbloat 或終端機中確認執行的所有操作自負全責："
+              ],
+              bullets: [
+                "**清理前仔細檢查：** 確認清理或清空 macOS 垃圾桶前，請逐一檢視所選路徑、風險分級、影響說明及工作區狀態（包含未提交的 Git 變更）。",
+                "**維持獨立備份：** 進行磁碟清理前，請務必為重要程式碼、本機模型、資料集與設定檔保留獨立備份。",
+                "**關閉執行中應用程式：** 當 Unbloat 提醒目標應用程式正在執行時，請先關閉該程式再行清理，以避免快取鎖定衝突。",
+                "**合法使用與誠實散佈：** 請僅於你擁有或獲授權管理的裝置上使用 Unbloat。若依 MIT 授權散佈修改版本，須保留著作權與授權聲明，且不得冒稱為 `ljinkai/unbloat` 官方發行版。"
+              ]
+            },
+            {
+              id: "third-party",
+              title: "第三方軟體與外部連結",
+              paragraphs: [
+                "Unbloat 提供第三方軟體快取路徑與 CLI 規則參考，並連結至 GitHub Releases、GitHub Issues 與 Homebrew 等外部服務。第三方軟體可能隨時變更其目錄結構或行為，我們無法控制亦不對第三方軟體、網站或服務負責。"
+              ]
+            },
+            {
+              id: "warranty",
+              title: "免責聲明",
+              paragraphs: [
+                "與 MIT 授權條款一致，Unbloat 軟體與本網站皆按 **「現狀」（AS IS）** 及 **「現有可用狀態」（AS AVAILABLE）** 提供，不提供任何明示或默示擔保，包括但不限於適售性、特定用途適用性、磁碟空間估算精確性、與未來 macOS 或第三方軟體更新之相容性及未侵權擔保。"
+              ]
+            },
+            {
+              id: "liability",
+              title: "責任限制",
+              paragraphs: [
+                "於適用法律允許的最大範圍內，無論係基於契約、侵權或其他法律事由，Unbloat 之作者、維護者及著作權持有人概不就因使用或無法使用本軟體或本網站所生之任何請求、損害或責任負賠償之責，包括誤刪檔案、資料遺失、重新下載模型或套件之成本，或系統中斷。"
+              ]
+            },
+            {
+              id: "changes",
+              title: "軟體與條款之變更",
+              paragraphs: [
+                "我們得隨時更新、修改或停止部分功能、內建規則或本網站內容，亦得不定期修訂本服務條款，並於本頁更新「最後更新」日期，完整歷史紀錄保存於公開的 [GitHub 儲存庫](https://github.com/ljinkai/unbloat)。於條款更新後繼續使用即表示接受修訂內容。"
+              ]
+            },
+            {
+              id: "contact",
+              title: "聯絡與回饋",
+              paragraphs: [
+                "若你對本服務條款有任何疑問，或欲回報錯誤、提出新規則建議，請透過 [GitHub Issues](https://github.com/ljinkai/unbloat/issues) 與我們聯繫。"
+              ]
+            }
+          ]
+        },
+
+        ja: {
+          metaTitle: "利用規約 — Unbloat",
+          metaDescription: "Unbloat の利用規約：MIT オープンソースライセンス、ゴミ箱優先の安全設計、ユーザーの責任、無保証および責任制限について。",
+          badge: "利用規約 · 最終更新：2026年12月23日",
+          title: "利用規約",
+          lead: "本利用規約は、Unbloat ウェブサイトへのアクセスおよびオープンソースデスクトップソフトウェア Unbloat の利用条件を定めるものです。スキャンやファイル削除を行う前に必ずお読みください。",
+          highlights: [
+            {
+              dot: "dot-emerald",
+              title: "MIT オープンソースライセンス",
+              desc: "MIT ライセンスの条件に従い、無料で利用・閲覧・改変・再配布が可能です。"
+            },
+            {
+              dot: "dot-amber",
+              title: "ユーザー確認によるローカル操作",
+              desc: "標準ではゴミ箱へ移動しますが、対象パスの確認および重要データのバックアップはユーザーの責任となります。"
+            },
+            {
+              dot: "dot-violet",
+              title: "「現状有姿」での提供",
+              desc: "法令の許す範囲において、明示または黙示を問わず一切の保証なく提供されます。"
+            }
+          ],
+          sections: [
+            {
+              id: "acceptance",
+              title: "規約への同意",
+              paragraphs: [
+                "Unbloat ウェブサイト（`https://ljinkai.github.io/unbloat/`）を閲覧するか、デスクトップアプリ **Unbloat** をダウンロード・インストール・使用することにより、お客様は本利用規約に同意したものとみなされます。同意いただけない場合は、本ソフトウェアおよびウェブサイトを利用しないでください。",
+                "データの取り扱いおよびプライバシー保護については、[プライバシーポリシー](./privacy.html)をご確認ください。"
+              ]
+            },
+            {
+              id: "license",
+              title: "オープンソースライセンスと商標",
+              paragraphs: [
+                "Unbloat は [MIT ライセンス](https://github.com/ljinkai/unbloat/blob/main/LICENSE)（Copyright © 2026 ljinkai）のもとで公開されるオープンソースソフトウェアです。ソースコードおよびバイナリの使用・複製・改変・頒布に関する権利は MIT ライセンスに準拠します。ソースコードの権利に関して本規約と MIT ライセンスが矛盾する場合は、MIT ライセンスが優先されます。",
+                "本サイトおよびアプリ内に記載される第三者の製品名、ロゴ、商標（Apple、macOS、Cursor、Claude、ChatGPT、VS Code、Ollama、LM Studio、HuggingFace、Docker、Homebrew、GitHub 等）は各権利者に帰属します。Unbloat は独立したプロジェクトであり、これら第三者との提携や推奨関係はありません。"
+              ]
+            },
+            {
+              id: "software-safety",
+              title: "ソフトウェアの範囲と安全境界",
+              paragraphs: [
+                "Unbloat は、AI クライアント、ローカル LLM、開発キャッシュ、古いコードワークスペース生成物によって占有されたディスク容量を確認・解放するためのローカル macOS ユーティリティです。以下の安全機構を備えています。"
+              ],
+              bullets: [
+                "**ゴミ箱優先の削除：** 通常のクリーンアップは `rm -rf` で直接消去せず、選択されたパスを macOS の標準ゴミ箱へ移動します。",
+                "**ホームディレクトリおよび保護領域の検証：** バックエンド制御により、ゴミ箱移動はユーザーのホームディレクトリ（`~`）配下に限定され、システム／ホームルートは拒否され、`protected`（閲覧専用）に分類された保護領域の自動削除は厳格にブロックされます。",
+                "**ホワイトリスト制のターミナルコマンド：** Docker、Ollama、Xcode シミュレータ等の CLI クリーンアップは内蔵ルールのホワイトリストに含まれるコマンドのみ許可され、macOS ターミナル上で実行前に対話的な確認プロンプトを表示します。",
+                "**未署名オープンソースビルドについて：** Apple Developer ID による公証が整備されるまでの間、初回起動時に macOS Gatekeeper によりブロックされる場合があります。Homebrew（`--no-quarantine`）での導入や `xattr -cr` による隔離属性の解除はユーザーの任意判断とし、公式 [GitHub Releases](https://github.com/ljinkai/unbloat/releases) から取得したビルドに対してのみ行ってください。"
+              ],
+              calloutTone: "amber",
+              callout: "**ご注意：** macOS ターミナルで実行を確認したサードパーティ CLI コマンド（例：`docker system prune`、`ollama rm`）は各ツールによって直接実行され、ゴミ箱を経由せずデータを恒久的に削除する場合があります。Enter を押す前に必ずコマンド内容を確認してください。"
+            },
+            {
+              id: "responsibilities",
+              title: "ユーザーの責任と適切な利用",
+              paragraphs: [
+                "クリーンアップツールはローカルファイルシステムを変更します。Unbloat またはターミナル上で確認・実行したすべての操作はお客様自身の責任となります。"
+              ],
+              bullets: [
+                "**実行前の確認：** クリーンアップ実行やゴミ箱を空にする前に、選択されたパス、安全レベル、影響説明、未コミットの Git 変更を含むワークスペース状態を必ず確認してください。",
+                "**バックアップの維持：** ディスク整理を行う前に、重要なコード、ローカルモデル、データセット、設定ファイルのバックアップを必ず別途保持してください。",
+                "**稼働中アプリの終了：** Unbloat から実行中アプリの警告が表示された場合は、キャッシュのロックや予期せぬ状態を防ぐため対象アプリを終了してからクリーンアップを行ってください。",
+                "**適法な利用と誠実な再配布：** ご自身が所有または管理権限を有するデバイスでのみ使用してください。MIT ライセンスに基づき改変版を再配布する場合は、著作権表示とライセンス表示を保持し、`ljinkai/unbloat` の公式ビルドと誤認させないでください。"
+              ]
+            },
+            {
+              id: "third-party",
+              title: "サードパーティ製ソフトウェアおよび外部リンク",
+              paragraphs: [
+                "Unbloat はサードパーティ製アプリのキャッシュパスや CLI コマンドを参照し、GitHub Releases、GitHub Issues、Homebrew 等の外部サービスへリンクします。サードパーティ製アプリの保存構造や仕様は予告なく変更される場合があり、当プロジェクトは外部ソフトウェアやサービスについて責任を負いません。"
+              ]
+            },
+            {
+              id: "warranty",
+              title: "無保証（免責事項）",
+              paragraphs: [
+                "MIT ライセンスに従い、Unbloat ソフトウェアおよび本ウェブサイトは **「現状有姿」（AS IS）** かつ **「提供可能な範囲」（AS AVAILABLE）** で提供され、商品性、特定目的への適合性、容量計測の完全な正確性、将来の macOS やサードパーティ更新との互換性、非侵害を含め、明示・黙示を問わず一切の保証を行いません。"
+              ]
+            },
+            {
+              id: "liability",
+              title: "責任の制限",
+              paragraphs: [
+                "適用法令で認められる最大限の範囲において、契約・不法行為その他いかなる法理に基づく場合であっても、Unbloat の作者、メンテナー、著作権者は、誤削除、データ損失、モデルやパッケージの再ダウンロード費用、業務中断など、本ソフトウェアまたは本ウェブサイトの利用または利用不能に起因して生じたいかなる請求、損害、責任についても一切の責任を負いません。"
+              ]
+            },
+            {
+              id: "changes",
+              title: "ソフトウェアおよび規約の変更",
+              paragraphs: [
+                "機能、内蔵ルール、本ウェブサイトの内容は予告なく変更または終了する場合があります。また本規約も随時改定されることがあり、更新時は本ページと上部の最終更新日を改定し、公開 [GitHub リポジトリ](https://github.com/ljinkai/unbloat) に変更履歴を残します。改定後の継続利用をもって改定規約に同意したものとみなします。"
+              ]
+            },
+            {
+              id: "contact",
+              title: "お問い合わせ・フィードバック",
+              paragraphs: [
+                "本規約に関するご質問、不具合の報告、新しいクリーンアップルールの提案は、[GitHub Issues](https://github.com/ljinkai/unbloat/issues) よりお寄せください。"
+              ]
+            }
+          ]
+        },
+
+        ko: {
+          metaTitle: "이용약관 — Unbloat",
+          metaDescription: "Unbloat 이용약관: MIT 오픈소스 라이선스, 휴지통 우선 안전 경계, 사용자 책임, 보증 부인 및 책임 제한 안내.",
+          badge: "이용약관 · 최종 업데이트: 2026년 12월 23일",
+          title: "이용약관",
+          lead: "본 이용약관은 Unbloat 웹사이트 접속 및 오픈소스 데스크톱 소프트웨어 Unbloat의 사용 조건을 규정합니다. 기기에서 파일을 스캔하거나 정리하기 전에 주의 깊게 읽어 주세요.",
+          highlights: [
+            {
+              dot: "dot-emerald",
+              title: "MIT 오픈소스 라이선스",
+              desc: "MIT 라이선스 조건에 따라 무료로 사용, 소스 검토, 수정 및 재배포할 수 있습니다."
+            },
+            {
+              dot: "dot-amber",
+              title: "사용자 확인 기반 로컬 작업",
+              desc: "기본적으로 휴지통으로 이동하지만, 선택한 경로 검토 및 중요 데이터 백업 책임은 사용자에게 있습니다."
+            },
+            {
+              dot: "dot-violet",
+              title: "\"있는 그대로(AS IS)\" 제공",
+              desc: "관련 법령이 허용하는 범위 내에서 명시적·묵시적 보증 없이 제공되는 오픈소스 유틸리티입니다."
+            }
+          ],
+          sections: [
+            {
+              id: "acceptance",
+              title: "약관 동의",
+              paragraphs: [
+                "Unbloat 웹사이트(`https://ljinkai.github.io/unbloat/`)를 방문하거나 **Unbloat** 데스크톱 애플리케이션을 다운로드·설치·사용함으로써 본 이용약관에 동의하는 것으로 간주됩니다. 약관에 동의하지 않으시면 소프트웨어 및 웹사이트를 이용하지 마세요.",
+                "데이터 처리 및 로컬 개인정보 보호에 관한 자세한 내용은 [개인정보 처리방침](./privacy.html)을 참고하시기 바랍니다."
+              ]
+            },
+            {
+              id: "license",
+              title: "오픈소스 라이선스 및 제3자 상표",
+              paragraphs: [
+                "Unbloat는 [MIT 라이선스](https://github.com/ljinkai/unbloat/blob/main/LICENSE)(Copyright © 2026 ljinkai)로 배포되는 오픈소스 소프트웨어입니다. 소스 코드 및 바이너리의 사용·복제·수정·병합·배포 권리는 MIT 라이선스를 따르며, 소스 코드 권리에 관해 본 약관과 MIT 라이선스가 충돌하는 경우 MIT 라이선스가 우선합니다.",
+                "웹사이트 또는 앱 내에 언급된 모든 제3자 제품명, 아이콘 및 상표(Apple, macOS, Cursor, Claude, ChatGPT, VS Code, Ollama, LM Studio, HuggingFace, Docker, Homebrew, GitHub 등)는 각 소유자의 자산입니다. Unbloat는 독립 프로젝트이며 해당 제3자와 제휴·후원·보증 관계가 없습니다."
+              ]
+            },
+            {
+              id: "software-safety",
+              title: "소프트웨어 범위 및 안전 경계",
+              paragraphs: [
+                "Unbloat는 AI 클라이언트, 로컬 모델, 개발 캐시 및 미사용 코드 워크스페이스 산출물이 차지하는 저장 공간을 확인하고 회수할 수 있도록 돕는 로컬 macOS 유틸리티이며, 다음과 같은 안전 장치를 포함합니다:"
+              ],
+              bullets: [
+                "**휴지통 우선 삭제:** 기본 정리 작업은 `rm -rf`로 영구 삭제하지 않고 선택한 경로를 macOS 기본 휴지통으로 이동합니다.",
+                "**홈 디렉터리 및 보호 영역 검증:** 백엔드 안전 검사를 통해 기본 휴지통 이동을 사용자 홈 디렉터리(`~`) 내부 경로로 제한하고 시스템/홈 루트를 거부하며, `protected`(읽기 전용)로 분류된 보호 영역의 자동 삭제를 엄격히 차단합니다.",
+                "**화이트리스트 터미널 명령:** Docker, Ollama, Xcode 시뮬레이터 등 내장 CLI 정리 작업은 내장 규칙 화이트리스트의 명령만 허용하며, 실행 전 macOS 터미널에서 사용자 확인 프롬프트를 표시합니다.",
+                "**미서명 macOS 오픈소스 빌드 안내:** Apple Developer ID 공증이 적용되기 전까지 첫 실행 시 macOS Gatekeeper가 차단할 수 있습니다. Homebrew(`--no-quarantine`) 설치나 `xattr -cr` 실행은 전적으로 사용자 선택이며, 반드시 공식 [GitHub Releases](https://github.com/ljinkai/unbloat/releases)에서 검증된 파일에만 수행하세요."
+              ],
+              calloutTone: "amber",
+              callout: "**중요 안내:** macOS 터미널에서 사용자가 확인 후 실행하는 제3자 CLI 명령(예: `docker system prune`, `ollama rm`)은 해당 도구가 직접 실행하며 휴지통을 거치지 않고 데이터를 영구 삭제할 수 있습니다. 실행 전 명령을 반드시 확인하세요."
+            },
+            {
+              id: "responsibilities",
+              title: "사용자 책임 및 적정한 이용",
+              paragraphs: [
+                "파일 정리 도구는 로컬 파일시스템을 변경합니다. Unbloat 또는 터미널에서 확인·실행하는 모든 작업에 대한 책임은 전적으로 사용자에게 있습니다:"
+              ],
+              bullets: [
+                "**정리 전 검토:** 정리 실행 또는 macOS 휴지통 비우기 전에 각 선택 경로, 위험 등급, 영향 설명 및 커밋되지 않은 Git 변경 사항을 포함한 워크스페이스 상태를 확인하세요.",
+                "**백업 유지:** 디스크 정리 전 중요한 코드, 로컬 모델, 데이터셋 및 설정 파일의 별도 백업을 항상 유지하세요.",
+                "**실행 중인 앱 종료:** Unbloat가 실행 중인 대상 앱을 경고할 경우 캐시 잠금 충돌이나 비정상 상태를 방지하기 위해 해당 앱을 먼저 종료하세요.",
+                "**적법한 사용 및 정직한 재배포:** 본인이 소유하거나 관리 권한이 있는 기기에서만 사용하세요. MIT 라이선스에 따라 수정본을 재배포할 때는 저작권 및 라이선스 고지를 유지하고 `ljinkai/unbloat` 공식 배포본으로 오인되지 않도록 해야 합니다."
+              ]
+            },
+            {
+              id: "third-party",
+              title: "제3자 소프트웨어 및 외부 링크",
+              paragraphs: [
+                "Unbloat는 제3자 애플리케이션의 캐시 경로와 CLI 명령을 참조하며 GitHub Releases, GitHub Issues, Homebrew 등 외부 서비스로 연결되는 링크를 제공합니다. 제3자 앱은 사전 고지 없이 저장 구조나 동작을 변경할 수 있으며, 당사는 제3자 소프트웨어·웹사이트·서비스에 대해 통제권이나 책임을 지지 않습니다."
+              ]
+            },
+            {
+              id: "warranty",
+              title: "보증의 부인",
+              paragraphs: [
+                "MIT 라이선스에 따라 Unbloat 소프트웨어 및 본 웹사이트는 **\"있는 그대로(AS IS)\"** 및 **\"이용 가능한 상태(AS AVAILABLE)\"**로 제공되며, 상품성, 특정 목적 적합성, 디스크 크기 추정의 완전한 정확성, 향후 macOS 또는 제3자 앱 업데이트와의 호환성, 비침해를 포함하여 명시적·묵시적 어떠한 보증도 제공하지 않습니다."
+              ]
+            },
+            {
+              id: "liability",
+              title: "책임의 제한",
+              paragraphs: [
+                "관련 법령이 허용하는 최대 범위 내에서 계약·불법행위 기타 어떠한 법적 근거에 의한 경우라도, Unbloat의 작성자·유지 관리자 및 저작권자는 실수로 인한 파일 삭제, 데이터 손실, 로컬 모델 또는 패키지 재다운로드 비용, 시스템 중단 등 본 소프트웨어 또는 웹사이트의 사용 또는 사용 불가로 인해 발생하는 어떠한 청구, 손해 또는 책임에 대해서도 책임을 지지 않습니다."
+              ]
+            },
+            {
+              id: "changes",
+              title: "소프트웨어 및 약관의 변경",
+              paragraphs: [
+                "기능, 내장 정리 규칙 또는 본 웹사이트 내용은 언제든지 변경·수정·중단될 수 있습니다. 본 이용약관 역시 수시로 개정될 수 있으며, 변경 시 본 페이지와 상단의 최종 업데이트 날짜를 갱신하고 공개 [GitHub 저장소](https://github.com/ljinkai/unbloat)에 전체 변경 이력을 기록합니다. 변경 후 계속 이용하는 경우 개정된 약관에 동의한 것으로 간주됩니다."
+              ]
+            },
+            {
+              id: "contact",
+              title: "문의 및 피드백",
+              paragraphs: [
+                "본 이용약관에 관한 문의, 버그 제보 또는 새 정리 규칙 제안은 [GitHub Issues](https://github.com/ljinkai/unbloat/issues)를 통해 남겨 주세요."
+              ]
+            }
+          ]
+        }
+      }
+    });
+  </script>
+</body>
+</html>
