@@ -76,6 +76,12 @@ export const en: LocaleBundle = {
     feedbackBug: "Report Bug",
     feedbackRule: "Request Rule",
     feedbackGithub: "GitHub",
+    updateAvailable: (v) => `Update ${v}`,
+    updateModalTitle: (v) => `Unbloat ${v} is available`,
+    updateVersionLine: (cur, next) => `Current: v${cur} → Latest: ${next}`,
+    updateBrewHint: "Upgrade via Homebrew:",
+    updateDownloadBtn: "Download on GitHub Releases",
+    close: "Close",
   },
   // English rule strings live directly in src-tauri/rules/macos_rules.json
   rules: {},

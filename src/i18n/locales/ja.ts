@@ -76,6 +76,12 @@ export const ja: LocaleBundle = {
     feedbackBug: "バグ報告",
     feedbackRule: "ルール提案",
     feedbackGithub: "GitHub",
+    updateAvailable: (v) => `更新 ${v}`,
+    updateModalTitle: (v) => `新しいバージョン Unbloat ${v}`,
+    updateVersionLine: (cur, next) => `現在: v${cur} → 最新: ${next}`,
+    updateBrewHint: "Homebrew でアップグレード:",
+    updateDownloadBtn: "GitHub Releases からダウンロード",
+    close: "閉じる",
   },
   rules: {
     cursor_cache: {

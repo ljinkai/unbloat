@@ -76,6 +76,12 @@ export const ko: LocaleBundle = {
     feedbackBug: "버그 제보",
     feedbackRule: "규칙 제안",
     feedbackGithub: "GitHub",
+    updateAvailable: (v) => `업데이트 ${v}`,
+    updateModalTitle: (v) => `새 버전 Unbloat ${v} 출시`,
+    updateVersionLine: (cur, next) => `현재: v${cur} → 최신: ${next}`,
+    updateBrewHint: "Homebrew로 업그레이드:",
+    updateDownloadBtn: "GitHub Releases에서 다운로드",
+    close: "닫기",
   },
   rules: {
     cursor_cache: {

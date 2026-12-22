@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import {
   AlertTriangle,
+  ArrowUpCircle,
   Bug,
   Check,
   CheckCircle2,
@@ -23,6 +24,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useTheme } from "./hooks/useTheme";
+import { useUpdateChecker } from "./hooks/useUpdateChecker";
 import { LOCALE_OPTIONS, localizeItem, useI18n, type Locale } from "./i18n";
 import type { CleanResult, ScanItem, ScanReport } from "./types";
 
@@ -72,6 +74,7 @@ function RiskBadge({
 export default function App() {
   const { locale, t, setLocale } = useI18n();
   const { theme, cycleTheme } = useTheme();
+  const { currentVersion, updateInfo } = useUpdateChecker();
 
   const [report, setReport] = useState<ScanReport | null>(null);
   const [scanning, setScanning] = useState(false);
@@ -87,6 +90,8 @@ export default function App() {
   const detailRef = useRef<HTMLElement | null>(null);
 
   const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [showUpdateModal, setShowUpdateModal] = useState(false);
+  const [copiedBrew, setCopiedBrew] = useState(false);
   const [toast, setToast] = useState<{ type: "success" | "warn"; text: string } | null>(null);
   const [copiedCmd, setCopiedCmd] = useState(false);
 
@@ -343,6 +348,12 @@ export default function App() {
     setTimeout(() => setCopiedCmd(false), 1500);
   };
 
+  const handleCopyBrewUpgrade = () => {
+    navigator.clipboard?.writeText("brew upgrade --cask unbloat");
+    setCopiedBrew(true);
+    setTimeout(() => setCopiedBrew(false), 1500);
+  };
+
   const disk = report?.disk;
   const totalBytes = disk?.total_bytes || 1;
   const usedBytes = disk?.used_bytes || 0;
@@ -459,6 +470,15 @@ export default function App() {
             <span className="pointer-events-none mr-1 text-xs text-neutral-500 tabular-nums dark:text-neutral-400">
               {t.scanStats((report.elapsed_ms / 1000).toFixed(2), report.matched_count, report.total_rules)}
             </span>
+          )}
+          {updateInfo && (
+            <button
+              onClick={() => setShowUpdateModal(true)}
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-emerald-500/35 bg-emerald-500/12 px-2 py-0.5 text-[11px] font-medium text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-300"
+            >
+              <ArrowUpCircle className="h-3 w-3 shrink-0" />
+              {t.updateAvailable(updateInfo.version)}
+            </button>
           )}
           {report && !report.has_full_disk_access && (
             <button
@@ -1074,6 +1094,69 @@ export default function App() {
                     {t.confirmTrash}
                   </>
                 )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Update Available Modal */}
+      {showUpdateModal && updateInfo && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs dark:bg-black/65">
+          <div className="w-full max-w-md rounded-xl border border-neutral-200 bg-white p-5 shadow-2xl dark:border-neutral-700 dark:bg-neutral-900">
+            <div className="flex items-center gap-2">
+              <ArrowUpCircle className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+              <h3 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+                {t.updateModalTitle(updateInfo.version)}
+              </h3>
+            </div>
+            <p className="mt-1 text-xs text-neutral-500 tabular-nums dark:text-neutral-400">
+              {t.updateVersionLine(currentVersion, updateInfo.version)}
+            </p>
+
+            {updateInfo.notes && (
+              <div className="mt-3 max-h-40 overflow-y-auto whitespace-pre-wrap rounded-lg border border-neutral-200 bg-neutral-50 p-3 text-xs leading-relaxed text-neutral-700 dark:border-neutral-800 dark:bg-neutral-950/80 dark:text-neutral-300">
+                {updateInfo.notes}
+              </div>
+            )}
+
+            <div className="mt-3 space-y-1.5 text-xs">
+              <div className="font-medium text-neutral-500 dark:text-neutral-400">
+                {t.updateBrewHint}
+              </div>
+              <div className="flex items-center justify-between gap-2 rounded-lg border border-neutral-200 bg-neutral-100 px-2.5 py-2 dark:border-neutral-800 dark:bg-neutral-950">
+                <code className="select-text truncate font-mono text-[11px] text-emerald-700 dark:text-emerald-300">
+                  brew upgrade --cask unbloat
+                </code>
+                <button
+                  onClick={handleCopyBrewUpgrade}
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded border border-neutral-300 bg-white px-2 py-1 text-[11px] text-neutral-700 hover:bg-neutral-50 dark:border-transparent dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700"
+                >
+                  {copiedBrew ? (
+                    <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+                  ) : (
+                    <Copy className="h-3 w-3" />
+                  )}
+                  {copiedBrew ? t.copied : t.copy}
+                </button>
+              </div>
+            </div>
+
+            <div className="mt-4 flex items-center justify-end gap-2">
+              <button
+                onClick={() => setShowUpdateModal(false)}
+                className="cursor-pointer rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs text-neutral-700 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700"
+              >
+                {t.close}
+              </button>
+              <button
+                onClick={() => {
+                  handleOpenUrl(updateInfo.url);
+                  setShowUpdateModal(false);
+                }}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:text-neutral-950 dark:hover:bg-emerald-400"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                {t.updateDownloadBtn}
               </button>
             </div>
           </div>

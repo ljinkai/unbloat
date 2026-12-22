@@ -76,6 +76,12 @@ export const zhTW: LocaleBundle = {
     feedbackBug: "回報 Bug",
     feedbackRule: "提新規則",
     feedbackGithub: "GitHub",
+    updateAvailable: (v) => `新版本 ${v}`,
+    updateModalTitle: (v) => `發現新版本 Unbloat ${v}`,
+    updateVersionLine: (cur, next) => `目前版本：v${cur} → 最新版本：${next}`,
+    updateBrewHint: "Homebrew 一行升級：",
+    updateDownloadBtn: "前往 GitHub Releases 下載",
+    close: "關閉",
   },
   rules: {
     cursor_cache: {

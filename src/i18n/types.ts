@@ -76,6 +76,12 @@ export interface UiMessages {
   feedbackBug: string;
   feedbackRule: string;
   feedbackGithub: string;
+  updateAvailable: (v: string) => string;
+  updateModalTitle: (v: string) => string;
+  updateVersionLine: (cur: string, next: string) => string;
+  updateBrewHint: string;
+  updateDownloadBtn: string;
+  close: string;
 }
 
 export interface LocaleBundle {
