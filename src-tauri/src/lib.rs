@@ -33,6 +33,11 @@ fn open_in_terminal(command: String) -> Result<(), String> {
     cleaner::open_command_in_terminal(&command)
 }
 
+#[tauri::command]
+fn open_external_url(url: String) -> Result<(), String> {
+    cleaner::open_external_url(&url)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -41,7 +46,8 @@ pub fn run() {
             trash_paths,
             reveal_in_finder,
             open_full_disk_access,
-            open_in_terminal
+            open_in_terminal,
+            open_external_url
         ])
         .run(tauri::generate_context!())
         .expect("error while running Unbloat");

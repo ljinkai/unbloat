@@ -73,6 +73,9 @@ export const ko: LocaleBundle = {
     toastSuccess: (size, ok) =>
       `${size} 휴지통으로 안전하게 이동됨 (${ok}개 경로 · 휴지통에서 복원 가능)`,
     cleanErrorPrefix: "정리 오류: ",
+    feedbackBug: "버그 제보",
+    feedbackRule: "규칙 제안",
+    feedbackGithub: "GitHub",
   },
   rules: {
     cursor_cache: {

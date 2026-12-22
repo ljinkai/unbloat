@@ -2,15 +2,18 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import {
   AlertTriangle,
+  Bug,
   Check,
   CheckCircle2,
   Copy,
+  ExternalLink,
   FolderOpen,
   Globe,
   HardDrive,
   Lock,
   Monitor,
   Moon,
+  PlusCircle,
   RefreshCw,
   Search,
   ShieldAlert,
@@ -305,6 +308,14 @@ export default function App() {
   const handleOpenInTerminal = async (command: string) => {
     try {
       await invoke("open_in_terminal", { command });
+    } catch (err) {
+      showToast("warn", String(err));
+    }
+  };
+
+  const handleOpenUrl = async (url: string) => {
+    try {
+      await invoke("open_external_url", { url });
     } catch (err) {
       showToast("warn", String(err));
     }
@@ -707,6 +718,38 @@ export default function App() {
             >
               {t.clearSelection}
             </button>
+
+            <div className="flex flex-wrap items-center justify-between gap-1 pt-2 text-[11px] text-neutral-500 dark:text-neutral-400">
+              <button
+                onClick={() =>
+                  handleOpenUrl(
+                    "https://github.com/ljinkai/unbloat/issues/new?template=bug_report.yml"
+                  )
+                }
+                className="inline-flex cursor-pointer items-center gap-1 rounded px-1.5 py-1 transition hover:bg-neutral-200/60 hover:text-neutral-900 dark:hover:bg-neutral-800 dark:hover:text-neutral-100"
+              >
+                <Bug className="h-3 w-3" />
+                {t.feedbackBug}
+              </button>
+              <button
+                onClick={() =>
+                  handleOpenUrl(
+                    "https://github.com/ljinkai/unbloat/issues/new?template=rule_request.yml"
+                  )
+                }
+                className="inline-flex cursor-pointer items-center gap-1 rounded px-1.5 py-1 transition hover:bg-neutral-200/60 hover:text-neutral-900 dark:hover:bg-neutral-800 dark:hover:text-neutral-100"
+              >
+                <PlusCircle className="h-3 w-3" />
+                {t.feedbackRule}
+              </button>
+              <button
+                onClick={() => handleOpenUrl("https://github.com/ljinkai/unbloat")}
+                className="inline-flex cursor-pointer items-center gap-1 rounded px-1.5 py-1 transition hover:bg-neutral-200/60 hover:text-neutral-900 dark:hover:bg-neutral-800 dark:hover:text-neutral-100"
+              >
+                <ExternalLink className="h-3 w-3" />
+                {t.feedbackGithub}
+              </button>
+            </div>
           </div>
         </aside>
 

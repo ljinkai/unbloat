@@ -1,0 +1,33 @@
+name: Request a Cleanup Rule
+description: Suggest an AI client, model cache, or dev tool for Unbloat to support
+title: "[Rule]: "
+labels: ["enhancement", "rules"]
+body:
+  - type: input
+    id: app_name
+    attributes:
+      label: App / Tool Name
+      placeholder: "e.g., ComfyUI, JetBrains IDE, Jan AI, Warp"
+    validations:
+      required: true
+  - type: textarea
+    id: paths
+    attributes:
+      label: Known Cache / Data Paths (optional)
+      description: Where does this tool store caches or large files on macOS / Windows?
+      placeholder: |
+        ~/Library/Caches/...
+        ~/.cache/...
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Suggested Safety Level
+      options:
+        - Safe to clean (caches / logs / auto-updater leftovers)
+        - Review needed (models / downloaded binaries / build artifacts)
+        - Protected (read-only audit only, e.g. chat history / state DB)
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional Context
+      description: Approximate disk size on your machine, or what happens after deleting it.

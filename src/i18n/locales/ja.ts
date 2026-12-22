@@ -73,6 +73,9 @@ export const ja: LocaleBundle = {
     toastSuccess: (size, ok) =>
       `${size} をゴミ箱へ移動しました（${ok} パス・ゴミ箱から復元可能）`,
     cleanErrorPrefix: "クリーンアップエラー: ",
+    feedbackBug: "バグ報告",
+    feedbackRule: "ルール提案",
+    feedbackGithub: "GitHub",
   },
   rules: {
     cursor_cache: {

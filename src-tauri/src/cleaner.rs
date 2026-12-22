@@ -120,3 +120,14 @@ pub fn open_command_in_terminal(command: &str) -> Result<(), String> {
         .map_err(|e| format!("Failed to open Terminal: {}", e))?;
     Ok(())
 }
+
+pub fn open_external_url(url: &str) -> Result<(), String> {
+    if !url.starts_with("https://github.com/ljinkai/unbloat") {
+        return Err("URL is not allowed".to_string());
+    }
+    Command::new("open")
+        .arg(url)
+        .spawn()
+        .map_err(|e| format!("Failed to open URL: {}", e))?;
+    Ok(())
+}

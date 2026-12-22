@@ -73,6 +73,9 @@ export const en: LocaleBundle = {
     toastSuccess: (size, ok) =>
       `Moved ${size} to Trash (${ok} path${ok === 1 ? "" : "s"} — restorable from Finder Trash)`,
     cleanErrorPrefix: "Cleanup failed: ",
+    feedbackBug: "Report Bug",
+    feedbackRule: "Request Rule",
+    feedbackGithub: "GitHub",
   },
   // English rule strings live directly in src-tauri/rules/macos_rules.json
   rules: {},

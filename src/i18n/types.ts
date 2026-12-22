@@ -73,6 +73,9 @@ export interface UiMessages {
   toastPartial: (size: string, ok: number, fail: number) => string;
   toastSuccess: (size: string, ok: number) => string;
   cleanErrorPrefix: string;
+  feedbackBug: string;
+  feedbackRule: string;
+  feedbackGithub: string;
 }
 
 export interface LocaleBundle {

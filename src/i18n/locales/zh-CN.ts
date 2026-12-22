@@ -73,6 +73,9 @@ export const zhCN: LocaleBundle = {
     toastSuccess: (size, ok) =>
       `已安全移入废纸篓：释放 ${size}（共 ${ok} 个路径，可在废纸篓中恢复）`,
     cleanErrorPrefix: "清理出错: ",
+    feedbackBug: "反馈 Bug",
+    feedbackRule: "提新规则",
+    feedbackGithub: "GitHub",
   },
   rules: {
     cursor_cache: {

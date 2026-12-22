@@ -73,6 +73,9 @@ export const zhTW: LocaleBundle = {
     toastSuccess: (size, ok) =>
       `已安全移至垃圾桶：釋放 ${size}（共 ${ok} 個路徑，可在垃圾桶中還原）`,
     cleanErrorPrefix: "清理發生錯誤: ",
+    feedbackBug: "回報 Bug",
+    feedbackRule: "提新規則",
+    feedbackGithub: "GitHub",
   },
   rules: {
     cursor_cache: {
