@@ -67,6 +67,19 @@ Traditional disk cleaners either blindly treat everything as "system junk" or fa
 
 ---
 
+## Download & Install
+
+Download the latest macOS `.dmg` from [GitHub Releases](https://github.com/ljinkai/unbloat/releases):
+- **Apple Silicon (M1 / M2 / M3 / M4)**: `Unbloat_*_aarch64.dmg`
+- **Intel Mac**: `Unbloat_*_x64.dmg`
+
+> **Unsigned Build Note:** Until Apple Developer ID notarization is set up, macOS Gatekeeper may block the first launch. After dragging `Unbloat.app` into `/Applications`, run:
+> ```bash
+> xattr -cr /Applications/Unbloat.app
+> ```
+
+---
+
 ## Getting Started (Development)
 
 ### Prerequisites

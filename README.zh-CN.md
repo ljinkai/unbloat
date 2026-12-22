@@ -59,6 +59,19 @@
 
 ---
 
+## 下载安装
+
+前往 [GitHub Releases](https://github.com/ljinkai/unbloat/releases) 下载对应芯片的 macOS `.dmg` 安装包：
+- **Apple Silicon（M1 / M2 / M3 / M4）**：`Unbloat_*_aarch64.dmg`
+- **Intel Mac**：`Unbloat_*_x64.dmg`
+
+> **首次打开提示（未签名构建）**：由于开源初期尚未配置 Apple Developer ID 公证，将 `Unbloat.app` 拖入「应用程序」后如遇系统拦截，请在终端执行一次：
+> ```bash
+> xattr -cr /Applications/Unbloat.app
+> ```
+
+---
+
 ## 本地开发
 
 ### 环境要求
