@@ -1,0 +1,117 @@
+<p align="center">
+  <img src="./app-icon.png" width="96" height="96" alt="Unbloat Icon" />
+</p>
+
+<h1 align="center">Unbloat</h1>
+
+<p align="center">
+  <strong>Reclaim gigabytes from AI clients, local LLMs, and dev caches — fast, safe, Trash-first.</strong>
+</p>
+
+<p align="center">
+  <a href="./README.md">English</a> ·
+  <a href="./README.zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Tauri-2.x-24C8DB?logo=tauri&logoColor=white" alt="Tauri 2" />
+  <img src="https://img.shields.io/badge/Rust-1.85+-000000?logo=rust&logoColor=white" alt="Rust" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/Platform-macOS%20(Windows%20Planned)-10B981" alt="Platform" />
+  <img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT License" />
+</p>
+
+<p align="center">
+  <img src="./docs/preview.jpg" alt="Unbloat Screenshot" width="920" />
+</p>
+
+---
+
+## Why Unbloat?
+
+Modern AI-assisted development quietly eats tens of gigabytes of disk space:
+- **AI desktop clients** (Cursor, Claude Desktop, Antigravity, Windsurf, ChatGPT, VS Code) accumulate Chromium render caches and hundreds of MB of `.ShipIt` auto-updater leftovers.
+- **Local models** (Ollama, LM Studio, HuggingFace, ModelScope) sit idle on disk for months or years.
+- **Dev toolchains** (`npm`, `pnpm`, `uv`, `pip`, `conda`, `go`, `cargo`, `Homebrew`, `Playwright`, `Xcode`, `Docker`) balloon silently in hidden directories.
+
+Traditional disk cleaners either blindly treat everything as "system junk" or fail to tell you **what is safe to remove without losing your chats, API keys, or local state**.
+
+**Unbloat** scans your machine in seconds using Rust, explains every finding in plain language, classifies risk clearly, and moves only what you explicitly select to the **native OS Trash**.
+
+---
+
+## Features
+
+- **Fast APFS Physical Block Scanner (Rust + Rayon)**: Calculates true physical disk usage (`st_blocks * 512`) with hard-link inode deduplication — accurate on APFS and fast enough to scan in ~2 seconds.
+- **3-Tier Safety Classification**:
+  - **Safe to Clean**: Render caches, `.ShipIt` updater leftovers, package caches (`npm`, `uv`, `pip`, `conda`, `Homebrew`, `Xcode DerivedData`).
+  - **Review Needed**: Local LLM weights, browser automation binaries, Go/Cargo caches, Docker images.
+  - **Protected (Read-Only Audit)**: Chat histories & state databases (`Cursor globalStorage`, `~/.claude`, `~/.codex`, `~/.gemini/antigravity/brain`) — visible for transparency, **strictly blocked from auto-deletion**.
+- **Trash-First & Whitelisted CLI Safety**:
+  - Never runs `rm -rf`. All deletions move files to the native macOS Finder Trash via the `trash` crate.
+  - Granular **per-path checkboxes** so you can clean `~/miniconda3/pkgs` while keeping `~/.cache/uv`.
+  - Running-process detection warns you before cleaning active apps.
+  - Built-in CLI rules (Docker, Ollama, Xcode Simulators) support **1-click "Run in Terminal"** with interactive Enter-to-confirm safety.
+- **Stale Data Insights**: Highlights caches and models untouched for 30+ days, with **Recommended / Largest / Most Stale** sorting.
+- **Native Look & Multi-Language**:
+  - Auto-follows macOS **Light / Dark** appearance with manual toggle.
+  - Built-in **5 languages**: English, 简体中文, 繁體中文, 日本語, 한국어.
+
+---
+
+## Tech Stack
+
+- **Desktop Shell & Backend**: [Tauri 2](https://v2.tauri.app/) + Rust (`rayon`, `trash`, `glob`, `libc`)
+- **Frontend**: React 19 + TypeScript + Tailwind CSS v4 + Lucide Icons
+- **Rule Engine**: Declarative JSON rule catalog (`src-tauri/rules/macos_rules.json`)
+
+---
+
+## Getting Started (Development)
+
+### Prerequisites
+- macOS 13+ (Apple Silicon or Intel)
+- Node.js 20+ & `pnpm`
+- Rust 1.85+ (`rustc` & `cargo`)
+
+### Run Locally
+
+```bash
+git clone https://github.com/ljinkai/unbloat.git
+cd unbloat
+pnpm install
+pnpm tauri dev
+```
+
+### Build Production Bundle
+
+```bash
+pnpm tauri build
+```
+
+> **Note on macOS Full Disk Access**: To inspect protected app directories (such as `~/Library/Application Support` or Safari/Mail probes), grant Full Disk Access via the top-bar **Full Disk Access** pill in Unbloat.
+
+---
+
+## Contributing
+
+Contributions are welcome!
+
+- **Add a new cleanup rule**: Edit [`src-tauri/rules/macos_rules.json`](./src-tauri/rules/macos_rules.json) (English canonical descriptions).
+- **Add or improve translations**: Add or update a locale file in [`src/i18n/locales/`](./src/i18n/locales/).
+
+---
+
+## Roadmap
+
+- [x] macOS MVP: Fast Rust APFS scanner, 23 AI & dev rules, Trash-first cleanup, per-path selection, 5 languages, Light/Dark theme
+- [ ] Per-model breakdown for Ollama, LM Studio, and HuggingFace
+- [ ] Code workspace scanner for stale `node_modules`, `.venv`, Rust `target`, and orphan Git worktrees
+- [ ] Windows support & Windows rule library (`%LOCALAPPDATA%`, `%APPDATA%`)
+- [ ] GitHub Actions CI for signed macOS `.dmg` & Homebrew Cask distribution
+
+---
+
+## License
+
+[MIT](./LICENSE) © 2026 [ljinkai](https://github.com/ljinkai)

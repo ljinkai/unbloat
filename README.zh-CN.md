@@ -1,0 +1,98 @@
+<p align="center">
+  <img src="./app-icon.png" width="96" height="96" alt="Unbloat Icon" />
+</p>
+
+<h1 align="center">Unbloat</h1>
+
+<p align="center">
+  <strong>专为 AI 时代打造的桌面端磁盘管家 — 快速、安全、优先移入废纸篓，轻松回收被 AI 客户端、本地大模型与开发缓存吃掉的几十 GB 空间。</strong>
+</p>
+
+<p align="center">
+  <a href="./README.md">English</a> ·
+  <a href="./README.zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Tauri-2.x-24C8DB?logo=tauri&logoColor=white" alt="Tauri 2" />
+  <img src="https://img.shields.io/badge/Rust-1.85+-000000?logo=rust&logoColor=white" alt="Rust" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/Platform-macOS%20(Windows%20规划中)-10B981" alt="Platform" />
+  <img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT License" />
+</p>
+
+<p align="center">
+  <img src="./docs/preview.jpg" alt="Unbloat 产品截图" width="920" />
+</p>
+
+---
+
+## 为什么做 Unbloat？
+
+在日常使用 AI 编程与本地大模型时，电脑硬盘经常莫名其妙被吃掉几十上百 GB：
+- **AI 桌面客户端**（Cursor、Claude Desktop、Antigravity、Windsurf、ChatGPT、VS Code）会不断堆积 Chromium 渲染缓存与动辄数百 MB 的 `.ShipIt` 自动更新残留包。
+- **本地大模型**（Ollama、LM Studio、HuggingFace、ModelScope）下载后吃灰数月甚至数年。
+- **开发工具链缓存**（`npm`、`pnpm`、`uv`、`pip`、`conda`、`go`、`cargo`、`Homebrew`、`Playwright`、`Xcode`、`Docker`）藏在各种隐藏目录中悄悄膨胀。
+
+传统清理软件不懂 AI 工具的目录结构，也不敢告诉你**删了会不会丢聊天记录和本地配置**。
+
+**Unbloat** 基于 Rust 极速扫描，用人话解释每一项占用的来源与删后影响，按风险分级呈现，并坚持**只移入系统原生废纸篓**，绝不盲目物理删除。
+
+---
+
+## 核心特性
+
+- **极速 APFS 物理块扫描（Rust + Rayon）**：基于 `st_blocks * 512` 计算真实物理占用并去重硬链接 inode，兼顾 APFS 准确性与 ~2 秒级扫描体验。
+- **三层安全分级体系**：
+  - **🟢 安全可清理**：客户端渲染缓存、`.ShipIt` 更新残留、包管理器缓存（`npm`、`uv`、`pip`、`conda`、`Homebrew`、`Xcode DerivedData`）。
+  - **🟡 按需评估**：本地大模型权重、自动化浏览器二进制、Go/Cargo 缓存、Docker 镜像等。
+  - **🟣 受保护（只读审计）**：对话历史与状态库（`Cursor globalStorage`、`~/.claude`、`~/.codex`、`~/.gemini/antigravity/brain`）——透明展示体积，**严格禁止一键删除**。
+- **安全优先的清理机制**：
+  - 绝不执行 `rm -rf`，全部通过原生接口安全移入 macOS 废纸篓，随时可放回原处。
+  - 支持**单条路径精细勾选**（例如只清 `~/miniconda3/pkgs` 而保留 `~/.cache/uv`）。
+  - 自动检测目标客户端是否正在运行，避免缓存锁冲突。
+  - Docker、Ollama、Xcode 模拟器等命令行清理项支持 **「终端中打开」**（白名单校验 + 回车二次确认）。
+- **冷数据洞察与智能排序**：自动标出超过 30 天未变动的冷缓存/模型，支持 **推荐排序 / 体积最大 / 最久未用** 一键切换。
+- **原生质感与多语言**：
+  - 支持 **跟随系统 / 浅色 / 深色** 外观切换，磁盘占用条随健康度自动变色预警。
+  - 内置 **5 种语言**：English、简体中文、繁體中文、日本語、한국어。
+
+---
+
+## 本地开发
+
+### 环境要求
+- macOS 13+（Apple Silicon / Intel）
+- Node.js 20+ 与 `pnpm`
+- Rust 1.85+（`rustc` 与 `cargo`）
+
+### 启动开发模式
+
+```bash
+git clone https://github.com/ljinkai/unbloat.git
+cd unbloat
+pnpm install
+pnpm tauri dev
+```
+
+### 打包正式版
+
+```bash
+pnpm tauri build
+```
+
+---
+
+## 路线图
+
+- [x] macOS MVP：Rust APFS 多线程扫描、23 条 AI/开发规则、废纸篓安全清理、单路径勾选、5 语言、浅/深色主题
+- [ ] 按单个模型粒度拆解 Ollama / LM Studio / HuggingFace 缓存
+- [ ] 代码工作区专项扫描：闲置 `node_modules`、`.venv`、Rust `target` 与孤儿 Git Worktree
+- [ ] Windows 平台与规则库支持（`%LOCALAPPDATA%`、`%APPDATA%`）
+- [ ] GitHub Actions 自动构建 `.dmg` 与 Homebrew Cask 分发
+
+---
+
+## 开源协议
+
+[MIT](./LICENSE) © 2026 [ljinkai](https://github.com/ljinkai)

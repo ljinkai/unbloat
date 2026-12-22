@@ -1,0 +1,24 @@
+[package]
+name = "unbloat"
+version = "0.1.0"
+description = "Smart macOS disk cleaner for AI clients, local models, and developer caches"
+authors = ["unbloat"]
+edition = "2021"
+rust-version = "1.85"
+resolver = "3"
+
+[lib]
+name = "unbloat_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rayon = "1.10"
+glob = "0.3"
+trash = "5"
+libc = "0.2"
