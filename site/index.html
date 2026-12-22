@@ -11,7 +11,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Unbloat — Smart Disk Cleaner for the AI Era" />
   <meta property="og:description" content="Reclaim gigabytes from Cursor, Antigravity, Ollama, HuggingFace, npm, uv & Docker. Trash-first, open source, 3.5 MB." />
-  <meta property="og:image" content="https://ljinkai.github.io/unbloat/assets/preview-dark.png" />
+  <meta property="og:image" content="https://ljinkai.github.io/unbloat/assets/social-preview.png" />
   <meta property="og:url" content="https://ljinkai.github.io/unbloat/" />
   <meta name="twitter:card" content="summary_large_image" />
 
@@ -490,6 +490,13 @@
         </a>
       </div>
 
+      <div class="install-tip" style="margin-bottom: 12px;">
+        <span>Homebrew:</span>
+        <button id="copy-brew" class="cmd-chip" title="Copy Homebrew command">
+          <span>brew install --cask --no-quarantine ljinkai/tap/unbloat</span>
+          <span id="copy-brew-label" style="color: var(--emerald-bright);">Copy</span>
+        </button>
+      </div>
       <div class="install-tip">
         <span data-i18n="unsignedTip">If macOS says the app is damaged, open Terminal and paste:</span>
         <button id="copy-xattr" class="cmd-chip" title="Copy command">
@@ -890,6 +897,7 @@
         if (typeof t[key] === "string") el.textContent = t[key];
       });
       document.getElementById("copy-label").textContent = t.copy;
+      document.getElementById("copy-brew-label").textContent = t.copy;
       updateDownloadUI();
     }
 
@@ -897,6 +905,13 @@
       lang = e.target.value;
       try { localStorage.setItem(STORAGE_KEY, lang); } catch {}
       applyLang();
+    });
+
+    document.getElementById("copy-brew").addEventListener("click", () => {
+      navigator.clipboard?.writeText("brew install --cask --no-quarantine ljinkai/tap/unbloat");
+      const label = document.getElementById("copy-brew-label");
+      label.textContent = DICT[lang].copied;
+      setTimeout(() => { label.textContent = DICT[lang].copy; }, 1500);
     });
 
     document.getElementById("copy-xattr").addEventListener("click", () => {

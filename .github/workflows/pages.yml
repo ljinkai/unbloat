@@ -34,6 +34,7 @@ jobs:
           mkdir -p site/assets
           cp app-icon.png site/assets/app-icon.png
           cp docs/preview-dark.png site/assets/preview-dark.png
+          cp docs/social-preview.png site/assets/social-preview.png
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

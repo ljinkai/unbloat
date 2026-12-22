@@ -71,9 +71,17 @@ Traditional disk cleaners either blindly treat everything as "system junk" or fa
 
 ## Download & Install
 
+### Homebrew (Recommended)
+
+```bash
+brew install --cask --no-quarantine ljinkai/tap/unbloat
+```
+
+### Manual DMG Download
+
 Download the latest macOS `.dmg` from [GitHub Releases](https://github.com/ljinkai/unbloat/releases):
-- **Apple Silicon (M1 / M2 / M3 / M4)**: `Unbloat_*_aarch64.dmg`
-- **Intel Mac**: `Unbloat_*_x64.dmg`
+- **Apple Silicon (M1 / M2 / M3 / M4)**: `Unbloat_*_aarch64.dmg` (3.3 MB)
+- **Intel Mac**: `Unbloat_*_x64.dmg` (3.4 MB)
 
 > **Unsigned Build Note:** Until Apple Developer ID notarization is set up, macOS Gatekeeper may block the first launch. After dragging `Unbloat.app` into `/Applications`, run:
 > ```bash
