@@ -11,16 +11,8 @@ permissions:
 
 jobs:
   release-macos:
-    name: Build macOS (${{ matrix.arch }})
+    name: Build macOS DMG (Apple Silicon + Intel)
     runs-on: macos-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - arch: apple-silicon
-            target: aarch64-apple-darwin
-          - arch: intel
-            target: x86_64-apple-darwin
 
     steps:
       - name: Checkout repository
@@ -37,10 +29,10 @@ jobs:
           node-version: 22
           cache: pnpm
 
-      - name: Setup Rust toolchain
+      - name: Setup Rust toolchain (arm64 + x86_64)
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ matrix.target }}
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
 
       - name: Cache Rust dependencies
         uses: swatinem/rust-cache@v2
@@ -50,7 +42,7 @@ jobs:
       - name: Install frontend dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build Tauri DMG & Upload to GitHub Release
+      - name: Build & Upload Apple Silicon DMG
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -70,4 +62,15 @@ jobs:
             > ```
           releaseDraft: true
           prerelease: false
-          args: --target ${{ matrix.target }} --bundles dmg
+          args: --target aarch64-apple-darwin --bundles dmg
+
+      - name: Build & Upload Intel DMG
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_type == 'tag' && github.ref_name || 'v__VERSION__' }}
+          releaseName: "Unbloat ${{ github.ref_type == 'tag' && github.ref_name || 'v__VERSION__' }}"
+          releaseDraft: true
+          prerelease: false
+          args: --target x86_64-apple-darwin --bundles dmg
