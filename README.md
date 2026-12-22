@@ -9,6 +9,8 @@
 </p>
 
 <p align="center">
+  <a href="https://ljinkai.github.io/unbloat/">Website</a> ·
+  <a href="https://github.com/ljinkai/unbloat/releases">Download</a> ·
   <a href="./README.md">English</a> ·
   <a href="./README.zh-CN.md">简体中文</a>
 </p>

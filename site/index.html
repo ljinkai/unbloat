@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unbloat — Reclaim Gigabytes from AI Clients &amp; Dev Caches</title>
+  <meta name="description" content="Fast, safe, Trash-first desktop disk cleaner for AI clients, local LLMs, and developer caches. Built with Tauri 2 & Rust. Only 3.5 MB." />
+  <link rel="icon" type="image/png" href="./assets/app-icon.png" />
+
+  <!-- Open Graph / Social Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Unbloat — Smart Disk Cleaner for the AI Era" />
+  <meta property="og:description" content="Reclaim gigabytes from Cursor, Antigravity, Ollama, HuggingFace, npm, uv & Docker. Trash-first, open source, 3.5 MB." />
+  <meta property="og:image" content="https://ljinkai.github.io/unbloat/assets/preview-dark.png" />
+  <meta property="og:url" content="https://ljinkai.github.io/unbloat/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <style>
+    :root {
+      --bg: #070709;
+      --surface: #111114;
+      --surface-2: #17171b;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f5f5f7;
+      --muted: #9898a6;
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --amber: #f59e0b;
+      --violet: #a78bfa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Ambient top glow */
+    .hero-glow {
+      position: absolute;
+      top: -140px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 820px;
+      height: 460px;
+      background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.15) 0%, rgba(16, 185, 129, 0.03) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(7, 7, 9, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-ghost:hover {
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 72px 0 56px;
+      text-align: center;
+    }
+    .hero > .container { position: relative; z-index: 1; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      background: rgba(16, 185, 129, 0.08);
+      color: var(--emerald-bright);
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+    }
+    h1 {
+      font-size: clamp(32px, 5.4vw, 56px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      max-width: 820px;
+      margin: 0 auto 18px;
+      background: linear-gradient(180deg, #ffffff 20%, #a1a1aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: clamp(15px, 2vw, 18px);
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 30px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      background: var(--emerald);
+      color: #04130c;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .btn-primary:hover {
+      background: var(--emerald-bright);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-secondary:hover {
+      background: var(--surface-2);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .install-tip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 44px;
+    }
+    .cmd-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: #d4d4d8;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .cmd-chip:hover { border-color: var(--border-strong); }
+
+    /* Screenshot Showcase */
+    .showcase {
+      position: relative;
+      max-width: 960px;
+      margin: 0 auto;
+      border-radius: 16px;
+      padding: 6px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.03));
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75);
+    }
+    .showcase img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 11px;
+    }
+
+    /* Sections */
+    section.block {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+    .section-head {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 40px;
+    }
+    .section-head h2 {
+      font-size: clamp(24px, 3.2vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+    .section-head p {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* Features Grid */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      padding: 22px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-bottom: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Supported Tools Wall */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .tool-group {
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .tool-group-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot-emerald { background: var(--emerald); }
+    .dot-amber { background: var(--amber); }
+    .dot-violet { background: var(--violet); }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 12px;
+      color: #d4d4d8;
+    }
+    .tools-cta {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .tools-cta a {
+      color: var(--emerald-bright);
+      font-weight: 500;
+    }
+    .tools-cta a:hover { text-decoration: underline; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 44px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding: 48px 0 36px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="./assets/app-icon.png" alt="Unbloat" />
+        <span>Unbloat</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#tools" data-i18n="navTools">Supported Tools</a>
+        <a href="https://github.com/ljinkai/unbloat/releases" target="_blank" rel="noopener" data-i18n="navReleases">Releases</a>
+      </div>
+      <div class="nav-actions">
+        <button id="lang-toggle" class="btn-ghost">中文</button>
+        <a href="https://github.com/ljinkai/unbloat" target="_blank" rel="noopener" class="btn-ghost">
+          GitHub ↗
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-glow"></div>
+    <div class="container">
+      <div class="pill">
+        <span class="pill-dot"></span>
+        <span id="version-badge" data-i18n="pill">v0.1.0 · Open Source · Only 3.5 MB</span>
+      </div>
+
+      <h1 data-i18n="heroTitle">Reclaim gigabytes from AI clients &amp; dev caches.</h1>
+      <p class="hero-sub" data-i18n="heroSub">
+        Fast Rust APFS scanner with plain-language explanations and Trash-first safety. Built for macOS (Windows coming soon).
+      </p>
+
+      <div class="cta-row">
+        <a id="download-btn" href="https://github.com/ljinkai/unbloat/releases/latest" class="btn-primary">
+          <span data-i18n="downloadBtn">Download for macOS (.dmg)</span>
+        </a>
+        <a href="https://github.com/ljinkai/unbloat" target="_blank" rel="noopener" class="btn-secondary">
+          <span data-i18n="starBtn">Star on GitHub</span>
+        </a>
+      </div>
+
+      <div class="install-tip">
+        <span data-i18n="unsignedTip">First launch (unsigned build):</span>
+        <button id="copy-xattr" class="cmd-chip" title="Copy command">
+          <span>xattr -cr /Applications/Unbloat.app</span>
+          <span id="copy-label" style="color: var(--emerald-bright);">Copy</span>
+        </button>
+      </div>
+
+      <div class="showcase">
+        <img src="./assets/preview-dark.png" alt="Unbloat macOS desktop app screenshot" />
+      </div>
+    </div>
+  </header>
+
+  <section id="features" class="block">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="featHeading">Built for AI-era machines</h2>
+        <p data-i18n="featSub">Understand what is eating your storage before you delete a single byte.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 data-i18n="f1Title">~2s Rust APFS Scanner</h3>
+          <p data-i18n="f1Desc">Multi-threaded Rayon engine computes true APFS physical blocks with hard-link deduplication — accurate and instant.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛡️</div>
+          <h3 data-i18n="f2Title">Trash-First, Never rm -rf</h3>
+          <p data-i18n="f2Desc">Every deletion goes safely to macOS Finder Trash. Chat databases and API configs are strictly read-only protected.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <h3 data-i18n="f3Title">Per-Path Control &amp; Stale Alerts</h3>
+          <p data-i18n="f3Desc">Check individual cache folders, spot 30+ day untouched AI models, and launch whitelisted CLI cleanups in Terminal.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🪶</div>
+          <h3 data-i18n="f4Title">3.5 MB Native Lightweight</h3>
+          <p data-i18n="f4Desc">Powered by Tauri 2 &amp; Rust with zero Electron bloat. Supports Light/Dark appearance and 5 languages out of the box.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools" class="block">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="toolsHeading">23+ Built-in AI &amp; Dev Rules</h2>
+        <p data-i18n="toolsSub">Every rule includes a clear safety tier and plain-language impact explanation.</p>
+      </div>
+
+      <div class="tools-grid">
+        <div class="tool-group">
+          <div class="tool-group-title">
+            <span class="dot dot-emerald"></span>
+            <span data-i18n="g1Title">AI Client Caches (Safe)</span>
+          </div>
+          <div class="tags">
+            <span class="tag">Cursor</span>
+            <span class="tag">Antigravity</span>
+            <span class="tag">Claude Desktop</span>
+            <span class="tag">Windsurf</span>
+            <span class="tag">ChatGPT</span>
+            <span class="tag">VS Code</span>
+            <span class="tag">Cherry Studio</span>
+            <span class="tag">Trae / Kiro</span>
+            <span class="tag">.ShipIt Updaters</span>
+          </div>
+        </div>
+
+        <div class="tool-group">
+          <div class="tool-group-title">
+            <span class="dot dot-amber"></span>
+            <span data-i18n="g2Title">Local Models &amp; Heavy Runtimes</span>
+          </div>
+          <div class="tags">
+            <span class="tag">Ollama</span>
+            <span class="tag">LM Studio</span>
+            <span class="tag">HuggingFace</span>
+            <span class="tag">ModelScope</span>
+            <span class="tag">Playwright</span>
+            <span class="tag">Puppeteer</span>
+            <span class="tag">Docker / OrbStack</span>
+            <span class="tag">Xcode Simulators</span>
+          </div>
+        </div>
+
+        <div class="tool-group">
+          <div class="tool-group-title">
+            <span class="dot dot-emerald"></span>
+            <span data-i18n="g3Title">Dev &amp; Package Caches</span>
+          </div>
+          <div class="tags">
+            <span class="tag">npm / pnpm</span>
+            <span class="tag">yarn / bun</span>
+            <span class="tag">uv / pip</span>
+            <span class="tag">conda</span>
+            <span class="tag">Homebrew</span>
+            <span class="tag">Go / Cargo</span>
+            <span class="tag">Gradle / Maven</span>
+            <span class="tag">Xcode DerivedData</span>
+          </div>
+        </div>
+
+        <div class="tool-group">
+          <div class="tool-group-title">
+            <span class="dot dot-violet"></span>
+            <span data-i18n="g4Title">Protected (Read-Only Audit)</span>
+          </div>
+          <div class="tags">
+            <span class="tag">Cursor Chats (state.vscdb)</span>
+            <span class="tag">Claude Code (~/.claude)</span>
+            <span class="tag">Codex CLI (~/.codex)</span>
+            <span class="tag">Antigravity Brain</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tools-cta">
+        <span data-i18n="missingTool">Missing an AI client or tool?</span>
+        <a href="https://github.com/ljinkai/unbloat/issues/new?template=rule_request.yml" target="_blank" rel="noopener" data-i18n="requestRuleLink">
+          Request a new rule →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Unbloat · MIT License</div>
+      <div class="footer-links">
+        <a href="https://github.com/ljinkai/unbloat" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/ljinkai/unbloat/releases" target="_blank" rel="noopener" data-i18n="navReleases">Releases</a>
+        <a href="https://github.com/ljinkai/unbloat/issues/new?template=bug_report.yml" target="_blank" rel="noopener" data-i18n="reportBug">Report Bug</a>
+        <a href="https://github.com/ljinkai/unbloat/issues/new?template=rule_request.yml" target="_blank" rel="noopener" data-i18n="requestRule">Request Rule</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const DICT = {
+      en: {
+        navFeatures: "Features",
+        navTools: "Supported Tools",
+        navReleases: "Releases",
+        pill: "v0.1.0 · Open Source · Only 3.5 MB",
+        heroTitle: "Reclaim gigabytes from AI clients & dev caches.",
+        heroSub: "Fast Rust APFS scanner with plain-language explanations and Trash-first safety. Built for macOS (Windows coming soon).",
+        downloadBtn: "Download for macOS (.dmg)",
+        starBtn: "Star on GitHub",
+        unsignedTip: "First launch (unsigned build):",
+        featHeading: "Built for AI-era machines",
+        featSub: "Understand what is eating your storage before you delete a single byte.",
+        f1Title: "~2s Rust APFS Scanner",
+        f1Desc: "Multi-threaded Rayon engine computes true APFS physical blocks with hard-link deduplication — accurate and instant.",
+        f2Title: "Trash-First, Never rm -rf",
+        f2Desc: "Every deletion goes safely to macOS Finder Trash. Chat databases and API configs are strictly read-only protected.",
+        f3Title: "Per-Path Control & Stale Alerts",
+        f3Desc: "Check individual cache folders, spot 30+ day untouched AI models, and launch whitelisted CLI cleanups in Terminal.",
+        f4Title: "3.5 MB Native Lightweight",
+        f4Desc: "Powered by Tauri 2 & Rust with zero Electron bloat. Supports Light/Dark appearance and 5 languages out of the box.",
+        toolsHeading: "23+ Built-in AI & Dev Rules",
+        toolsSub: "Every rule includes a clear safety tier and plain-language impact explanation.",
+        g1Title: "AI Client Caches (Safe)",
+        g2Title: "Local Models & Heavy Runtimes",
+        g3Title: "Dev & Package Caches",
+        g4Title: "Protected (Read-Only Audit)",
+        missingTool: "Missing an AI client or tool?",
+        requestRuleLink: "Request a new rule →",
+        reportBug: "Report Bug",
+        requestRule: "Request Rule",
+        copy: "Copy",
+        copied: "Copied",
+        toggleLabel: "中文"
+      },
+      zh: {
+        navFeatures: "核心特性",
+        navTools: "支持工具",
+        navReleases: "版本下载",
+        pill: "v0.1.0 · MIT 开源 · 安装包仅 3.5 MB",
+        heroTitle: "回收被 AI 客户端与开发缓存吃掉的几十 GB 空间。",
+        heroSub: "基于 Rust 极速 APFS 扫描，人话解释每项占用与影响，坚持移入废纸篓绝不盲删。支持 macOS（Windows 规划中）。",
+        downloadBtn: "下载 macOS 版 (.dmg)",
+        starBtn: "前往 GitHub 点 Star",
+        unsignedTip: "首次打开（未签名构建）执行：",
+        featHeading: "专为 AI 时代的开发机打造",
+        featSub: "在删除任何一个字节之前，先让你彻底看清是什么占了空间、删了会怎样。",
+        f1Title: "~2 秒 Rust APFS 扫描",
+        f1Desc: "多线程 Rayon 引擎按真实物理块（st_blocks）统计并去重硬链接，既准又快。",
+        f2Title: "只进废纸篓，绝不 rm -rf",
+        f2Desc: "所有清理均移入 macOS 原生废纸篓随时可还原；聊天记录与配置库默认只读受保护。",
+        f3Title: "单路径精细勾选与冷数据预警",
+        f3Desc: "支持逐条路径勾选、标出超过 30 天未用的吃灰大模型，并支持白名单命令一键在终端执行。",
+        f4Title: "仅 3.5 MB 极致轻量",
+        f4Desc: "Tauri 2 + Rust 打造，告别 Electron 臃肿；开箱支持浅/深色外观与 5 种语言。",
+        toolsHeading: "内置 23+ 条 AI 与开发工具规则",
+        toolsSub: "每条规则都附带清晰的风险分级与删后影响说明。",
+        g1Title: "AI 客户端缓存（安全可删）",
+        g2Title: "本地大模型与重型运行环境",
+        g3Title: "开发与包管理器缓存",
+        g4Title: "受保护数据（仅只读审计）",
+        missingTool: "没有找到你常用的 AI 工具？",
+        requestRuleLink: "提交新规则申请 →",
+        reportBug: "反馈 Bug",
+        requestRule: "提新规则",
+        copy: "复制",
+        copied: "已复制",
+        toggleLabel: "EN"
+      }
+    };
+
+    let lang = (navigator.language || "en").toLowerCase().startsWith("zh") ? "zh" : "en";
+
+    function applyLang() {
+      const t = DICT[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+      document.getElementById("lang-toggle").textContent = t.toggleLabel;
+      document.getElementById("copy-label").textContent = t.copy;
+    }
+
+    document.getElementById("lang-toggle").addEventListener("click", () => {
+      lang = lang === "zh" ? "en" : "zh";
+      applyLang();
+    });
+
+    document.getElementById("copy-xattr").addEventListener("click", () => {
+      navigator.clipboard?.writeText("xattr -cr /Applications/Unbloat.app");
+      const label = document.getElementById("copy-label");
+      label.textContent = DICT[lang].copied;
+      setTimeout(() => { label.textContent = DICT[lang].copy; }, 1500);
+    });
+
+    // Dynamically resolve latest GitHub Release .dmg link
+    fetch("https://api.github.com/repos/ljinkai/unbloat/releases/latest")
+      .then(r => r.ok ? r.json() : null)
+      .then(rel => {
+        if (!rel || !rel.assets) return;
+        const dmg = rel.assets.find(a => a.name.endsWith("_aarch64.dmg")) || rel.assets.find(a => a.name.endsWith(".dmg"));
+        if (dmg && dmg.browser_download_url) {
+          document.getElementById("download-btn").href = dmg.browser_download_url;
+        }
+      })
+      .catch(() => {});
+
+    applyLang();
+  </script>
+</body>
+</html>
