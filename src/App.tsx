@@ -460,8 +460,8 @@ export default function App() {
             <Sparkles className="h-3.5 w-3.5" />
           </div>
           <span className="text-sm font-semibold tracking-tight">Unbloat</span>
-          <span className="rounded bg-neutral-200/80 px-1.5 py-0.5 text-[10px] font-medium text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400">
-            {t.appTag}
+          <span className="rounded bg-neutral-200/80 px-1.5 py-0.5 font-mono text-[10px] font-medium text-neutral-600 tabular-nums dark:bg-neutral-800 dark:text-neutral-400">
+            v{currentVersion}
           </span>
         </div>
 
