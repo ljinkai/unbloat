@@ -67,6 +67,79 @@
       "impact": "Protected data — read-only audit. Open in Finder to manually prune older recordings or large artifacts."
     },
     {
+      "id": "codex_desktop_cache",
+      "name": "Codex Desktop Cache & Updater Files",
+      "category": "ai_client",
+      "risk": "safe",
+      "paths": [
+        "~/Library/Caches/Codex",
+        "~/Library/Caches/com.openai.codex*",
+        "~/Library/Application Support/Codex/Cache",
+        "~/Library/Application Support/Codex/Code Cache",
+        "~/Library/Application Support/Codex/GPUCache",
+        "~/Library/Application Support/Codex/GraphiteDawnCache",
+        "~/Library/Application Support/Codex/component_crx_cache",
+        "~/Library/Application Support/Codex/logs"
+      ],
+      "cleanup_method": "trash",
+      "process_names": ["Codex"],
+      "summary": "Chromium render caches, component caches, and updater files created by the OpenAI Codex desktop app.",
+      "impact": "Safe to remove. Does not affect your ~/.codex sessions, history, or login."
+    },
+    {
+      "id": "orca_cache",
+      "name": "Orca Desktop Cache & Logs",
+      "category": "ai_client",
+      "risk": "safe",
+      "paths": [
+        "~/Library/Caches/com.stablyai.orca*",
+        "~/Library/Application Support/orca/Cache",
+        "~/Library/Application Support/orca/Code Cache",
+        "~/Library/Application Support/orca/GPUCache",
+        "~/Library/Application Support/orca/GraphiteDawnCache",
+        "~/Library/Application Support/orca/logs"
+      ],
+      "cleanup_method": "trash",
+      "process_names": ["Orca"],
+      "summary": "Electron render caches, GPU caches, and runtime logs from the Orca multi-agent desktop IDE.",
+      "impact": "Safe to remove. Agent sessions, worktrees, and settings are untouched."
+    },
+    {
+      "id": "orca_speech_models",
+      "name": "Orca Local Speech Models",
+      "category": "ai_model",
+      "risk": "caution",
+      "paths": [
+        "~/Library/Application Support/orca/speech-models"
+      ],
+      "cleanup_method": "trash",
+      "process_names": ["Orca"],
+      "summary": "Local voice dictation / speech recognition models downloaded by Orca.",
+      "impact": "Review before removing. Safe to delete if you don't use voice dictation; Orca will re-download if enabled again."
+    },
+    {
+      "id": "t3code_cache",
+      "name": "T3 Code Cache & Auto-Updater Leftovers",
+      "category": "ai_client",
+      "risk": "safe",
+      "paths": [
+        "~/Library/Caches/t3code-updater",
+        "~/Library/Caches/com.t3tools.t3code*",
+        "~/Library/Application Support/t3code/Cache",
+        "~/Library/Application Support/t3code/Code Cache",
+        "~/Library/Application Support/t3code/GPUCache",
+        "~/Library/Application Support/t3code/logs",
+        "~/Library/Application Support/t3code-v2/Cache",
+        "~/Library/Application Support/t3code-v2/Code Cache",
+        "~/Library/Application Support/t3code-v2/GPUCache",
+        "~/Library/Application Support/t3code-v2/logs"
+      ],
+      "cleanup_method": "trash",
+      "process_names": ["T3 Code", "t3code"],
+      "summary": "Auto-updater installers (t3code-updater / ShipIt) and Electron render caches from T3 Code.",
+      "impact": "Safe to remove. Rebuilds automatically without affecting sessions or settings."
+    },
+    {
       "id": "claude_desktop_cache",
       "name": "Claude Desktop Client Cache",
       "category": "ai_client",

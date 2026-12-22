@@ -32,7 +32,7 @@
 ## Why Unbloat?
 
 Modern AI-assisted development quietly eats tens of gigabytes of disk space:
-- **AI desktop clients** (Cursor, Claude Desktop, Antigravity, Windsurf, ChatGPT, VS Code) accumulate Chromium render caches and hundreds of MB of `.ShipIt` auto-updater leftovers.
+- **AI desktop clients** (Cursor, Orca, T3 Code, Codex Desktop, Claude Desktop, Antigravity, Windsurf, ChatGPT, VS Code) accumulate Chromium render caches and hundreds of MB of `.ShipIt` / updater leftovers.
 - **Local models** (Ollama, LM Studio, HuggingFace, ModelScope) sit idle on disk for months or years.
 - **Dev toolchains** (`npm`, `pnpm`, `uv`, `pip`, `conda`, `go`, `cargo`, `Homebrew`, `Playwright`, `Xcode`, `Docker`) balloon silently in hidden directories.
 

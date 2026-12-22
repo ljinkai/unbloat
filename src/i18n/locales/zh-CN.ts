@@ -98,6 +98,26 @@ export const zhCN: LocaleBundle = {
       summary: "存放 Antigravity 的历史对话产物、截图、录屏和任务记录。",
       impact: "受保护数据，禁止一键删除。可在 Finder 中按时间清理早期录屏和大产物。",
     },
+    codex_desktop_cache: {
+      name: "Codex 桌面端缓存与更新残留",
+      summary: "OpenAI Codex 桌面客户端产生的浏览器缓存、组件缓存与运行日志。",
+      impact: "安全可删，不影响 ~/.codex 里的会话记录与登录状态。",
+    },
+    orca_cache: {
+      name: "Orca 桌面端缓存与日志",
+      summary: "Orca 多智能体桌面客户端产生的 Electron 渲染缓存、GPU 缓存与日志。",
+      impact: "安全可删，不影响 Agent 会话记录、Worktree 和配置。",
+    },
+    orca_speech_models: {
+      name: "Orca 本地语音识别模型",
+      summary: "Orca 下载用于语音输入的本地语音模型文件。",
+      impact: "按需清理。平时不用语音输入可直接释放空间，需要时 Orca 会自动重新下载。",
+    },
+    t3code_cache: {
+      name: "T3 Code 缓存与更新安装包残留",
+      summary: "T3 Code 产生的自动更新残留包（t3code-updater / ShipIt）与渲染缓存。",
+      impact: "安全可删，重启后自动重建，不影响会话与设置。",
+    },
     claude_desktop_cache: {
       name: "Claude Desktop 客户端缓存",
       summary: "Claude 桌面端（Electron）的网页渲染缓存、自动更新包与运行日志。",

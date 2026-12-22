@@ -32,7 +32,7 @@
 ## 为什么做 Unbloat？
 
 在日常使用 AI 编程与本地大模型时，电脑硬盘经常莫名其妙被吃掉几十上百 GB：
-- **AI 桌面客户端**（Cursor、Claude Desktop、Antigravity、Windsurf、ChatGPT、VS Code）会不断堆积 Chromium 渲染缓存与动辄数百 MB 的 `.ShipIt` 自动更新残留包。
+- **AI 桌面客户端**（Cursor、Orca、T3 Code、Codex 桌面端、Claude Desktop、Antigravity、Windsurf、ChatGPT、VS Code）会不断堆积 Chromium 渲染缓存与动辄数百 MB 的 `.ShipIt` / 更新残留包。
 - **本地大模型**（Ollama、LM Studio、HuggingFace、ModelScope）下载后吃灰数月甚至数年。
 - **开发工具链缓存**（`npm`、`pnpm`、`uv`、`pip`、`conda`、`go`、`cargo`、`Homebrew`、`Playwright`、`Xcode`、`Docker`）藏在各种隐藏目录中悄悄膨胀。
 

@@ -98,6 +98,26 @@ export const ja: LocaleBundle = {
       summary: "Antigravity の生成物、スクリーンショット、録画、タスク記録を保存しています。",
       impact: "保護データのため閲覧のみ対応です。Finder で古い録画などを手動整理してください。",
     },
+    codex_desktop_cache: {
+      name: "Codex デスクトップキャッシュ・更新ファイル",
+      summary: "OpenAI Codex デスクトップアプリの Chromium キャッシュとログです。",
+      impact: "安全に削除可能です。~/.codex の履歴やログイン状態には影響しません。",
+    },
+    orca_cache: {
+      name: "Orca デスクトップキャッシュ・ログ",
+      summary: "Orca マルチエージェント IDE の Electron 描画・GPU キャッシュとログです。",
+      impact: "安全に削除可能で、セッションやワークツリー設定には影響しません。",
+    },
+    orca_speech_models: {
+      name: "Orca ローカル音声認識モデル",
+      summary: "Orca の音声入力用にダウンロードされたローカルモデルです。",
+      impact: "要確認。音声入力を使わない場合は削除でき、必要時に再ダウンロードされます。",
+    },
+    t3code_cache: {
+      name: "T3 Code キャッシュ・アップデータ残骸",
+      summary: "T3 Code の自動更新残骸（t3code-updater / ShipIt）と描画キャッシュです。",
+      impact: "安全に削除可能です。再起動時に自動で再生成されます。",
+    },
     claude_desktop_cache: {
       name: "Claude Desktop キャッシュ",
       summary: "Claude デスクトップ版（Electron）のレンダリングキャッシュと更新ファイルです。",

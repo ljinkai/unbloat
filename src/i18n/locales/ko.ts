@@ -98,6 +98,26 @@ export const ko: LocaleBundle = {
       summary: "Antigravity의 대화 산출물, 스크린샷, 녹화 및 작업 기록이 저장됩니다.",
       impact: "보호된 데이터입니다. Finder에서 오래된 녹화나 대용량 파일만 직접 정리하세요.",
     },
+    codex_desktop_cache: {
+      name: "Codex 데스크톱 캐시 및 업데이트 파일",
+      summary: "OpenAI Codex 데스크톱 앱이 생성한 브라우저·컴포넌트 캐시 및 로그입니다.",
+      impact: "안전하게 삭제 가능하며 ~/.codex 대화 기록과 로그인에는 영향이 없습니다.",
+    },
+    orca_cache: {
+      name: "Orca 데스크톱 캐시 및 로그",
+      summary: "Orca 멀티 에이전트 데스크톱 IDE의 Electron 렌더링·GPU 캐시와 로그입니다.",
+      impact: "안전하게 삭제 가능하며 에이전트 세션과 워크트리 설정은 유지됩니다.",
+    },
+    orca_speech_models: {
+      name: "Orca 로컬 음성 인식 모델",
+      summary: "Orca 음성 입력을 위해 다운로드된 로컬 음성 모델 파일입니다.",
+      impact: "확인 필요. 음성 입력을 쓰지 않으면 삭제해도 되며 필요 시 다시 다운로드됩니다.",
+    },
+    t3code_cache: {
+      name: "T3 Code 캐시 및 업데이터 잔여물",
+      summary: "T3 Code의 자동 업데이트 설치 잔여물(t3code-updater / ShipIt)과 렌더링 캐시입니다.",
+      impact: "안전하게 삭제 가능하며 재실행 시 자동 복구됩니다.",
+    },
     claude_desktop_cache: {
       name: "Claude Desktop 클라이언트 캐시",
       summary: "Claude 데스크톱(Electron)의 웹 렌더링 캐시 및 업데이트 파일입니다.",

@@ -98,6 +98,26 @@ export const zhTW: LocaleBundle = {
       summary: "存放 Antigravity 的歷史產物、截圖、錄影與任務紀錄。",
       impact: "受保護資料，禁止一鍵刪除。可在 Finder 中手動清理早期錄影或大型檔案。",
     },
+    codex_desktop_cache: {
+      name: "Codex 桌面端快取與更新殘留",
+      summary: "OpenAI Codex 桌面應用程式產生的算繪快取、元件快取與執行日誌。",
+      impact: "安全可刪，不影響 ~/.codex 內的對話紀錄與登入狀態。",
+    },
+    orca_cache: {
+      name: "Orca 桌面端快取與日誌",
+      summary: "Orca 多智能體桌面用戶端產生的 Electron 算繪快取、GPU 快取與日誌。",
+      impact: "安全可刪，不影響 Agent 紀錄、Worktree 與設定。",
+    },
+    orca_speech_models: {
+      name: "Orca 本機語音辨識模型",
+      summary: "Orca 下載用於語音輸入的本機語音模型檔。",
+      impact: "按需清理。若平時不使用語音輸入可直接釋放空間，需要時會自動重新下載。",
+    },
+    t3code_cache: {
+      name: "T3 Code 快取與更新安裝包殘留",
+      summary: "T3 Code 產生的自動更新殘留檔（t3code-updater / ShipIt）與算繪快取。",
+      impact: "安全可刪，重啟後自動重建，不影響對話與設定。",
+    },
     claude_desktop_cache: {
       name: "Claude Desktop 用戶端快取",
       summary: "Claude 桌面端（Electron）的網頁算繪快取、自動更新檔與日誌。",
