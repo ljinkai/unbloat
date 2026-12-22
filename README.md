@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <img src="./docs/preview.jpg" alt="Unbloat Screenshot" width="920" />
+  <img src="./docs/preview-dark.jpg" alt="Unbloat Screenshot" width="920" />
 </p>
 
 ---

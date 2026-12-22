@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <img src="./docs/preview.jpg" alt="Unbloat 产品截图" width="920" />
+  <img src="./docs/preview-dark.jpg" alt="Unbloat 产品截图" width="920" />
 </p>
 
 ---
