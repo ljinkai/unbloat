@@ -46,3 +46,23 @@ export interface CleanResult {
   failed_paths: CleanFailure[];
   reclaimed_bytes: number;
 }
+
+export interface WorkspaceItem {
+  id: string;
+  kind: "node_modules" | "python_venv" | "rust_target" | "build_cache" | "git_worktree" | string;
+  project_name: string;
+  path: string;
+  abs_path: string;
+  bytes: number;
+  files: number;
+  days_idle: number;
+  is_orphan: boolean;
+  has_uncommitted: boolean;
+}
+
+export interface WorkspaceReport {
+  elapsed_ms: number;
+  roots: string[];
+  total_bytes: number;
+  items: WorkspaceItem[];
+}

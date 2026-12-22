@@ -1,8 +1,9 @@
 mod cleaner;
 mod models;
 mod scanner;
+mod workspace;
 
-use models::{CleanResult, ScanReport};
+use models::{CleanResult, ScanReport, WorkspaceReport};
 
 #[tauri::command]
 async fn scan_storage() -> Result<ScanReport, String> {
@@ -38,6 +39,25 @@ fn open_external_url(url: String) -> Result<(), String> {
     cleaner::open_external_url(&url)
 }
 
+#[tauri::command]
+fn get_default_workspace_roots() -> Vec<String> {
+    workspace::detect_default_workspace_roots()
+}
+
+#[tauri::command]
+async fn pick_workspace_folder() -> Result<Option<String>, String> {
+    tauri::async_runtime::spawn_blocking(workspace::pick_folder_native)
+        .await
+        .map_err(|e| format!("Folder picker failed: {}", e))?
+}
+
+#[tauri::command]
+async fn scan_workspaces(roots: Vec<String>) -> Result<WorkspaceReport, String> {
+    tauri::async_runtime::spawn_blocking(move || workspace::scan_workspaces(roots))
+        .await
+        .map_err(|e| format!("Workspace scan failed: {}", e))?
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -47,7 +67,10 @@ pub fn run() {
             reveal_in_finder,
             open_full_disk_access,
             open_in_terminal,
-            open_external_url
+            open_external_url,
+            get_default_workspace_roots,
+            pick_workspace_folder,
+            scan_workspaces
         ])
         .run(tauri::generate_context!())
         .expect("error while running Unbloat");

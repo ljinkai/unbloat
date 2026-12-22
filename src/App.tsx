@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   Copy,
   ExternalLink,
+  FolderGit2,
   FolderOpen,
   Globe,
   HardDrive,
@@ -23,6 +24,7 @@ import {
   Terminal,
   Trash2,
 } from "lucide-react";
+import { WorkspaceView } from "./components/WorkspaceView";
 import { useTheme } from "./hooks/useTheme";
 import { useUpdateChecker } from "./hooks/useUpdateChecker";
 import { LOCALE_OPTIONS, localizeItem, useI18n, type Locale } from "./i18n";
@@ -82,6 +84,7 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
 
   const [activeCategory, setActiveCategory] = useState<string>("all");
+  const [workspaceCount, setWorkspaceCount] = useState<number | null>(null);
   const [riskFilter, setRiskFilter] = useState<string>("all");
   const [sortBy, setSortBy] = useState<"recommended" | "size" | "idle">("recommended");
   const [search, setSearch] = useState("");
@@ -723,6 +726,26 @@ export default function App() {
                 </button>
               );
             })}
+
+            <div className="my-2 border-t border-neutral-200/80 dark:border-neutral-800/80" />
+            <button
+              onClick={() => setActiveCategory("workspaces")}
+              className={`flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-xs font-medium transition ${
+                activeCategory === "workspaces"
+                  ? "bg-emerald-500/15 text-emerald-700 ring-1 ring-emerald-500/30 dark:text-emerald-300"
+                  : "text-neutral-700 hover:bg-neutral-200/60 dark:text-neutral-300 dark:hover:bg-neutral-800/70"
+              }`}
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <FolderGit2 className="h-3.5 w-3.5" />
+                {t.navWorkspace}
+              </span>
+              {workspaceCount !== null && (
+                <span className="tabular-nums text-neutral-500 dark:text-neutral-400">
+                  {workspaceCount}
+                </span>
+              )}
+            </button>
           </nav>
 
           <div className="space-y-2 border-t border-neutral-200 pt-3 dark:border-neutral-800">
@@ -773,8 +796,18 @@ export default function App() {
           </div>
         </aside>
 
-        {/* Center List */}
-        <main className="col-span-5 flex min-h-0 flex-col border-r border-neutral-200 bg-white dark:border-neutral-800/80 dark:bg-neutral-950">
+        {activeCategory === "workspaces" ? (
+          <WorkspaceView
+            t={t}
+            onReveal={handleReveal}
+            onShowToast={showToast}
+            onAfterClean={() => runScan(false)}
+            onCountChange={setWorkspaceCount}
+          />
+        ) : (
+          <>
+            {/* Center List */}
+            <main className="col-span-5 flex min-h-0 flex-col border-r border-neutral-200 bg-white dark:border-neutral-800/80 dark:bg-neutral-950">
           <div className="flex shrink-0 items-center gap-2 border-b border-neutral-200 p-2.5 dark:border-neutral-800/80">
             <div className="relative flex-1">
               <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-neutral-400 dark:text-neutral-500" />
@@ -996,6 +1029,8 @@ export default function App() {
             </div>
           )}
         </section>
+          </>
+        )}
       </div>
 
       {/* Toast Notification */}
@@ -1011,7 +1046,8 @@ export default function App() {
         </div>
       )}
 
-      {/* Bottom Action Bar */}
+      {/* Bottom Action Bar (Rules view) */}
+      {activeCategory !== "workspaces" && (
       <footer className="flex shrink-0 items-center justify-between border-t border-neutral-200 bg-neutral-50/95 px-4 py-2.5 dark:border-neutral-800 dark:bg-neutral-900/90">
         <div className="flex items-center gap-4">
           <div>
@@ -1040,6 +1076,7 @@ export default function App() {
           {t.trashBtn}
         </button>
       </footer>
+      )}
 
       {/* Confirm Cleanup Modal */}
       {showConfirmModal && (

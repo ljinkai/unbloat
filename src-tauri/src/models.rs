@@ -76,3 +76,25 @@ pub struct CleanResult {
     pub failed_paths: Vec<CleanFailure>,
     pub reclaimed_bytes: u64,
 }
+
+#[derive(Debug, Clone, Serialize)]
+pub struct WorkspaceItem {
+    pub id: String,
+    pub kind: String, // "node_modules" | "python_venv" | "rust_target" | "build_cache" | "git_worktree"
+    pub project_name: String,
+    pub path: String,
+    pub abs_path: String,
+    pub bytes: u64,
+    pub files: u64,
+    pub days_idle: u64,
+    pub is_orphan: bool,
+    pub has_uncommitted: bool,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct WorkspaceReport {
+    pub elapsed_ms: u64,
+    pub roots: Vec<String>,
+    pub total_bytes: u64,
+    pub items: Vec<WorkspaceItem>,
+}

@@ -82,6 +82,24 @@ export interface UiMessages {
   updateBrewHint: string;
   updateDownloadBtn: string;
   close: string;
+  navWorkspace: string;
+  wsAddFolder: string;
+  wsRescan: string;
+  wsEmptyRoots: string;
+  wsEmptyItems: string;
+  wsScanning: string;
+  wsStaleOnly: string;
+  wsSelectStale: string;
+  wsKindAll: string;
+  wsKindNode: string;
+  wsKindVenv: string;
+  wsKindRust: string;
+  wsKindBuild: string;
+  wsKindWorktree: string;
+  wsOrphanTag: string;
+  wsUncommittedTag: string;
+  wsActiveTag: string;
+  wsTotalFound: (count: number, size: string, sec: string) => string;
 }
 
 export interface LocaleBundle {
