@@ -2,10 +2,10 @@
   <img src="./app-icon.png" width="96" height="96" alt="Unbloat Icon" />
 </p>
 
-<h1 align="center">Unbloat</h1>
+<h1 align="center">How much disk space are your AI tools eating?</h1>
 
 <p align="center">
-  <strong>Reclaim gigabytes from AI clients, local LLMs, and dev caches — fast, safe, Trash-first.</strong>
+  Unbloat is an open-source Mac cleaner that finds hidden caches, forgotten local models and developer leftovers from Cursor, Codex, Claude, Ollama and more.
 </p>
 
 <p align="center">
@@ -16,11 +16,11 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Tauri-2.x-24C8DB?logo=tauri&logoColor=white" alt="Tauri 2" />
-  <img src="https://img.shields.io/badge/Rust-1.85+-000000?logo=rust&logoColor=white" alt="Rust" />
-  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React" />
-  <img src="https://img.shields.io/badge/Platform-macOS%20(Windows%20Planned)-10B981" alt="Platform" />
-  <img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT License" />
+  <a href="https://github.com/ljinkai/unbloat"><img src="https://img.shields.io/badge/Free%20%26%20Open%20Source-10B981" alt="Free &amp; Open Source" /></a>
+  <a href="https://github.com/ljinkai/unbloat/releases/latest"><img src="https://img.shields.io/badge/macOS-222222?logo=apple&amp;logoColor=white" alt="macOS" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/MIT%20License-blue" alt="MIT License" /></a>
+  <a href="https://github.com/ljinkai/unbloat/releases"><img src="https://img.shields.io/github/downloads/ljinkai/unbloat/total?label=GitHub%20Downloads" alt="GitHub Downloads" /></a>
+  <a href="https://github.com/ljinkai/unbloat/releases/latest"><img src="https://img.shields.io/github/v/release/ljinkai/unbloat?label=Latest%20Release" alt="Latest Release" /></a>
 </p>
 
 <p align="center">
@@ -62,6 +62,12 @@ Traditional disk cleaners either blindly treat everything as "system junk" or fa
 ---
 
 ## Tech Stack
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Tauri-2.x-24C8DB?logo=tauri&amp;logoColor=white" alt="Tauri 2" />
+  <img src="https://img.shields.io/badge/Rust-1.85+-000000?logo=rust&amp;logoColor=white" alt="Rust" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&amp;logoColor=black" alt="React" />
+</p>
 
 - **Desktop Shell & Backend**: [Tauri 2](https://v2.tauri.app/) + Rust (`rayon`, `trash`, `glob`, `libc`)
 - **Frontend**: React 19 + TypeScript + Tailwind CSS v4 + Lucide Icons

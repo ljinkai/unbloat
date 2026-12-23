@@ -2,10 +2,10 @@
   <img src="./app-icon.png" width="96" height="96" alt="Unbloat Icon" />
 </p>
 
-<h1 align="center">Unbloat</h1>
+<h1 align="center">你的 AI 编程工具，偷偷吃掉了多少硬盘空间？</h1>
 
 <p align="center">
-  <strong>专为 AI 时代打造的桌面端磁盘管家 — 快速、安全、优先移入废纸篓，轻松回收被 AI 客户端、本地大模型与开发缓存吃掉的几十 GB 空间。</strong>
+  Unbloat 是一款开源的 Mac 磁盘清理工具，帮你找出 Cursor、Codex、Claude、Ollama 等工具留下的缓存、模型文件和开发环境残留。
 </p>
 
 <p align="center">
@@ -16,11 +16,11 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Tauri-2.x-24C8DB?logo=tauri&logoColor=white" alt="Tauri 2" />
-  <img src="https://img.shields.io/badge/Rust-1.85+-000000?logo=rust&logoColor=white" alt="Rust" />
-  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React" />
-  <img src="https://img.shields.io/badge/Platform-macOS%20(Windows%20规划中)-10B981" alt="Platform" />
-  <img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT License" />
+  <a href="https://github.com/ljinkai/unbloat"><img src="https://img.shields.io/badge/Free%20%26%20Open%20Source-10B981" alt="Free &amp; Open Source" /></a>
+  <a href="https://github.com/ljinkai/unbloat/releases/latest"><img src="https://img.shields.io/badge/macOS-222222?logo=apple&amp;logoColor=white" alt="macOS" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/MIT%20License-blue" alt="MIT License" /></a>
+  <a href="https://github.com/ljinkai/unbloat/releases"><img src="https://img.shields.io/github/downloads/ljinkai/unbloat/total?label=GitHub%20Downloads" alt="GitHub Downloads" /></a>
+  <a href="https://github.com/ljinkai/unbloat/releases/latest"><img src="https://img.shields.io/github/v/release/ljinkai/unbloat?label=Latest%20Release" alt="Latest Release" /></a>
 </p>
 
 <p align="center">
@@ -58,6 +58,16 @@
 - **原生质感与多语言**：
   - 支持 **跟随系统 / 浅色 / 深色** 外观切换，磁盘占用条随健康度自动变色预警。
   - 内置 **5 种语言**：English、简体中文、繁體中文、日本語、한국어。
+
+---
+
+## 技术栈
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Tauri-2.x-24C8DB?logo=tauri&amp;logoColor=white" alt="Tauri 2" />
+  <img src="https://img.shields.io/badge/Rust-1.85+-000000?logo=rust&amp;logoColor=white" alt="Rust" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&amp;logoColor=black" alt="React" />
+</p>
 
 ---
 
