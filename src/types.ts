@@ -66,3 +66,26 @@ export interface WorkspaceReport {
   total_bytes: number;
   items: WorkspaceItem[];
 }
+
+export interface CleanedItemSummary {
+  id: string;
+  name: string;
+  category: ScanItem["category"];
+  bytes: number;
+  count: number;
+}
+
+export interface CleanSummary {
+  reclaimedBytes: number;
+  cleanedCount: number;
+  items: CleanedItemSummary[];
+  freeBeforeBytes: number;
+  freeAfterBytes: number;
+  protectedBytes: number;
+  totalDiskBytes: number;
+  usedAfterBytes: number;
+  timestamp: number;
+}
+
+export type ShareCardStyle = "bento" | "radial" | "swiss";
+export type ShareCardMode = "scan" | "clean";

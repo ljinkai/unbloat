@@ -1,6 +1,7 @@
 mod cleaner;
 mod models;
 mod scanner;
+mod share;
 mod workspace;
 
 use models::{CleanResult, ScanReport, WorkspaceReport};
@@ -58,6 +59,20 @@ async fn scan_workspaces(roots: Vec<String>) -> Result<WorkspaceReport, String> 
         .map_err(|e| format!("Workspace scan failed: {}", e))?
 }
 
+#[tauri::command]
+async fn copy_png_to_clipboard(png_base64: String) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || share::copy_png_to_clipboard(&png_base64))
+        .await
+        .map_err(|e| format!("Clipboard task failed: {}", e))?
+}
+
+#[tauri::command]
+async fn save_png_file(png_base64: String, default_name: String) -> Result<Option<String>, String> {
+    tauri::async_runtime::spawn_blocking(move || share::save_png_file(&png_base64, &default_name))
+        .await
+        .map_err(|e| format!("Save task failed: {}", e))?
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -70,7 +85,9 @@ pub fn run() {
             open_external_url,
             get_default_workspace_roots,
             pick_workspace_folder,
-            scan_workspaces
+            scan_workspaces,
+            copy_png_to_clipboard,
+            save_png_file
         ])
         .run(tauri::generate_context!())
         .expect("error while running Unbloat");

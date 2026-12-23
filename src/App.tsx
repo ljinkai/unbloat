@@ -18,17 +18,25 @@ import {
   PlusCircle,
   RefreshCw,
   Search,
+  Share2,
   ShieldAlert,
   Sparkles,
   Sun,
   Terminal,
   Trash2,
 } from "lucide-react";
+import { ShareModal } from "./components/ShareModal";
 import { WorkspaceView } from "./components/WorkspaceView";
 import { useTheme } from "./hooks/useTheme";
 import { useUpdateChecker } from "./hooks/useUpdateChecker";
 import { LOCALE_OPTIONS, localizeItem, useI18n, type Locale } from "./i18n";
-import type { CleanResult, ScanItem, ScanReport } from "./types";
+import type {
+  CleanResult,
+  CleanSummary,
+  ScanItem,
+  ScanReport,
+  ShareCardMode,
+} from "./types";
 
 function formatBytes(bytes: number): string {
   if (!bytes || bytes <= 0) return "0 B";
@@ -94,8 +102,16 @@ export default function App() {
 
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [showUpdateModal, setShowUpdateModal] = useState(false);
+  const [showShareModal, setShowShareModal] = useState(false);
+  const [shareInitialMode, setShareInitialMode] = useState<ShareCardMode>("scan");
+  const [lastCleanSummary, setLastCleanSummary] = useState<CleanSummary | null>(null);
   const [copiedBrew, setCopiedBrew] = useState(false);
-  const [toast, setToast] = useState<{ type: "success" | "warn"; text: string } | null>(null);
+  const [toast, setToast] = useState<{
+    type: "success" | "warn";
+    text: string;
+    action?: { label: string; onClick: () => void };
+  } | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
   const [copiedCmd, setCopiedCmd] = useState(false);
 
   const categories = useMemo(
@@ -160,10 +176,26 @@ export default function App() {
     runScan(true);
   }, [runScan]);
 
-  const showToast = (type: "success" | "warn", text: string) => {
-    setToast({ type, text });
-    setTimeout(() => setToast(null), 5000);
-  };
+  const showToast = useCallback(
+    (
+      type: "success" | "warn",
+      text: string,
+      action?: { label: string; onClick: () => void }
+    ) => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+      setToast({ type, text, action });
+      toastTimerRef.current = window.setTimeout(
+        () => {
+          setToast(null);
+          toastTimerRef.current = null;
+        },
+        action ? 8000 : 5000
+      );
+    },
+    []
+  );
 
   const items = report?.items ?? [];
 
@@ -290,6 +322,54 @@ export default function App() {
     try {
       const res = await invoke<CleanResult>("trash_paths", { paths: targetPaths });
       setShowConfirmModal(false);
+
+      let shareAction: { label: string; onClick: () => void } | undefined;
+      if (res.reclaimed_bytes > 0) {
+        const cleanedSet = new Set(res.cleaned_paths);
+        const itemMap = new Map<
+          string,
+          { id: string; name: string; category: ScanItem["category"]; bytes: number; count: number }
+        >();
+        for (const entry of selectedPathEntries) {
+          if (!cleanedSet.has(entry.absPath)) continue;
+          const existing = itemMap.get(entry.item.id);
+          if (existing) {
+            existing.bytes += entry.bytes;
+            existing.count += 1;
+          } else {
+            itemMap.set(entry.item.id, {
+              id: entry.item.id,
+              name: entry.item.name,
+              category: entry.item.category,
+              bytes: entry.bytes,
+              count: 1,
+            });
+          }
+        }
+        const freeBefore = report?.disk.free_bytes ?? 0;
+        const totalDisk = report?.disk.total_bytes ?? 0;
+        const usedBefore = report?.disk.used_bytes ?? 0;
+        setLastCleanSummary({
+          reclaimedBytes: res.reclaimed_bytes,
+          cleanedCount: res.cleaned_paths.length,
+          items: [...itemMap.values()],
+          freeBeforeBytes: freeBefore,
+          freeAfterBytes: freeBefore + res.reclaimed_bytes,
+          protectedBytes: stats.prot,
+          totalDiskBytes: totalDisk,
+          usedAfterBytes: Math.max(0, usedBefore - res.reclaimed_bytes),
+          timestamp: Date.now(),
+        });
+        shareAction = {
+          label: t.shareToastCta,
+          onClick: () => {
+            setToast(null);
+            setShareInitialMode("clean");
+            setShowShareModal(true);
+          },
+        };
+      }
+
       if (res.failed_paths.length > 0) {
         showToast(
           "warn",
@@ -297,12 +377,14 @@ export default function App() {
             formatBytes(res.reclaimed_bytes),
             res.cleaned_paths.length,
             res.failed_paths.length
-          )
+          ),
+          shareAction
         );
       } else {
         showToast(
           "success",
-          t.toastSuccess(formatBytes(res.reclaimed_bytes), res.cleaned_paths.length)
+          t.toastSuccess(formatBytes(res.reclaimed_bytes), res.cleaned_paths.length),
+          shareAction
         );
       }
       await runScan(false);
@@ -526,6 +608,20 @@ export default function App() {
               ))}
             </select>
           </label>
+          {report && (
+            <button
+              onClick={() => {
+                setShareInitialMode("scan");
+                setShowShareModal(true);
+              }}
+              disabled={scanning}
+              title={t.shareModalTitle}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-neutral-300 bg-white px-2.5 py-1 text-xs font-medium text-neutral-800 transition hover:bg-neutral-100 disabled:opacity-50 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700"
+            >
+              <Share2 className="h-3.5 w-3.5" />
+              {t.shareBtn}
+            </button>
+          )}
           <button
             onClick={() => runScan(false)}
             disabled={scanning}
@@ -1036,13 +1132,23 @@ export default function App() {
       {/* Toast Notification */}
       {toast && (
         <div
-          className={`fixed bottom-16 right-4 z-40 max-w-md rounded-lg border px-3.5 py-2.5 text-xs shadow-lg ${
+          className={`fixed bottom-16 right-4 z-40 flex max-w-lg items-center gap-3 rounded-lg border px-3.5 py-2.5 text-xs shadow-lg ${
             toast.type === "success"
               ? "border-emerald-500/40 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/95 dark:text-emerald-200"
               : "border-amber-500/40 bg-amber-50 text-amber-900 dark:bg-amber-950/95 dark:text-amber-200"
           }`}
         >
-          {toast.text}
+          <span className="leading-snug">{toast.text}</span>
+          {toast.action && (
+            <button
+              type="button"
+              onClick={toast.action.onClick}
+              className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-md bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white transition hover:bg-emerald-500 dark:bg-emerald-500 dark:text-neutral-950 dark:hover:bg-emerald-400"
+            >
+              <Share2 className="h-3 w-3" />
+              {toast.action.label}
+            </button>
+          )}
         </div>
       )}
 
@@ -1136,6 +1242,17 @@ export default function App() {
           </div>
         </div>
       )}
+      {/* Share Report Card Modal */}
+      {showShareModal && report && (
+        <ShareModal
+          report={report}
+          cleanSummary={lastCleanSummary}
+          initialMode={shareInitialMode}
+          t={t}
+          onClose={() => setShowShareModal(false)}
+        />
+      )}
+
       {/* Update Available Modal */}
       {showUpdateModal && updateInfo && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs dark:bg-black/65">
