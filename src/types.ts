@@ -89,3 +89,4 @@ export interface CleanSummary {
 
 export type ShareCardStyle = "bento" | "radial" | "swiss";
 export type ShareCardMode = "scan" | "clean";
+export type ShareCardAspect = "landscape" | "portrait";

@@ -107,6 +107,8 @@ export interface UiMessages {
   shareStyleBento: string;
   shareStyleRadial: string;
   shareStyleSwiss: string;
+  shareAspectLandscape: string;
+  shareAspectPortrait: string;
   shareModeScan: string;
   shareModeClean: string;
   shareSavePng: string;
@@ -130,8 +132,12 @@ export interface UiMessages {
   cardRadialCleanTitle1: string;
   cardRadialCleanTitle2: (size: string) => string;
   cardSwissHeader: string;
+  cardSwissHeaderClean: string;
   cardSwissMetaScan: (pct: number, sec: string) => string;
+  cardSwissMetaScanShort: (pct: number, sec: string) => string;
   cardSwissMetaClean: string;
+  cardSwissMetaCleanShort: string;
+  cardSwissStatColon: string;
   cardSwissRightScanTop: string;
   cardSwissRightCleanTop: string;
   cardSwissRightScanSub: (items: number, protSize: string | null) => string;

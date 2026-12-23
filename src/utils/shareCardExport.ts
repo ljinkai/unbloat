@@ -1,7 +1,12 @@
 import { invoke } from "@tauri-apps/api/core";
-import type { ShareCardMode, ShareCardStyle } from "../types";
+import type {
+  ShareCardAspect,
+  ShareCardMode,
+  ShareCardStyle,
+} from "../types";
 import {
   getShareCardBackground,
+  getShareCardDimensions,
   SHARE_CARD_HEIGHT,
   SHARE_CARD_WIDTH,
 } from "./shareCardSvg";
@@ -9,6 +14,17 @@ import {
 export const EXPORT_SCALE = 2;
 export const EXPORT_PNG_WIDTH = SHARE_CARD_WIDTH * EXPORT_SCALE; // 2400
 export const EXPORT_PNG_HEIGHT = SHARE_CARD_HEIGHT * EXPORT_SCALE; // 1350
+
+export function getExportPngDimensions(aspect: ShareCardAspect = "landscape"): {
+  width: number;
+  height: number;
+} {
+  const { width, height } = getShareCardDimensions(aspect);
+  return {
+    width: width * EXPORT_SCALE,
+    height: height * EXPORT_SCALE,
+  };
+}
 
 function isTauriRuntime(): boolean {
   return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
@@ -36,14 +52,17 @@ function base64ToBlob(base64: string, mimeType: string): Blob {
 }
 
 /**
- * Rasterizes a self-contained 1200×675 SVG string onto an offscreen 2400×1350 canvas
+ * Rasterizes a self-contained SVG string onto an offscreen 2x canvas
+ * (2400×1350 for 16:9 landscape, 1800×2400 for 3:4 portrait)
  * and returns the raw PNG base64 string (without data URL prefix).
  */
 export async function renderSvgToPngBase64(
   svgString: string,
-  style: ShareCardStyle
+  style: ShareCardStyle,
+  aspect: ShareCardAspect = "landscape"
 ): Promise<string> {
   const dataUrl = `data:image/svg+xml;base64,${utf8ToBase64(svgString)}`;
+  const { width, height } = getExportPngDimensions(aspect);
 
   const img = await new Promise<HTMLImageElement>((resolve, reject) => {
     const image = new Image();
@@ -54,8 +73,8 @@ export async function renderSvgToPngBase64(
   });
 
   const canvas = document.createElement("canvas");
-  canvas.width = EXPORT_PNG_WIDTH;
-  canvas.height = EXPORT_PNG_HEIGHT;
+  canvas.width = width;
+  canvas.height = height;
 
   const ctx = canvas.getContext("2d");
   if (!ctx) {
@@ -63,8 +82,8 @@ export async function renderSvgToPngBase64(
   }
 
   ctx.fillStyle = getShareCardBackground(style);
-  ctx.fillRect(0, 0, EXPORT_PNG_WIDTH, EXPORT_PNG_HEIGHT);
-  ctx.drawImage(img, 0, 0, EXPORT_PNG_WIDTH, EXPORT_PNG_HEIGHT);
+  ctx.fillRect(0, 0, width, height);
+  ctx.drawImage(img, 0, 0, width, height);
 
   const pngDataUrl = canvas.toDataURL("image/png");
   const prefix = "data:image/png;base64,";
@@ -74,20 +93,26 @@ export async function renderSvgToPngBase64(
   return pngDataUrl.slice(prefix.length);
 }
 
-export function buildDefaultPngFilename(mode: ShareCardMode, style: ShareCardStyle): string {
+export function buildDefaultPngFilename(
+  mode: ShareCardMode,
+  style: ShareCardStyle,
+  aspect: ShareCardAspect = "landscape"
+): string {
   const now = new Date();
   const yyyy = now.getFullYear();
   const mm = String(now.getMonth() + 1).padStart(2, "0");
   const dd = String(now.getDate()).padStart(2, "0");
   const label = mode === "clean" ? "cleanup" : "scan";
-  return `unbloat-${label}-${style}-${yyyy}${mm}${dd}.png`;
+  const ratioTag = aspect === "portrait" ? "3x4" : "16x9";
+  return `unbloat-${label}-${style}-${ratioTag}-${yyyy}${mm}${dd}.png`;
 }
 
 export async function copyShareCardPng(
   svgString: string,
-  style: ShareCardStyle
+  style: ShareCardStyle,
+  aspect: ShareCardAspect = "landscape"
 ): Promise<void> {
-  const pngBase64 = await renderSvgToPngBase64(svgString, style);
+  const pngBase64 = await renderSvgToPngBase64(svgString, style, aspect);
 
   if (isTauriRuntime()) {
     await invoke("copy_png_to_clipboard", { pngBase64 });
@@ -106,10 +131,11 @@ export async function copyShareCardPng(
 export async function saveShareCardPng(
   svgString: string,
   style: ShareCardStyle,
-  mode: ShareCardMode
+  mode: ShareCardMode,
+  aspect: ShareCardAspect = "landscape"
 ): Promise<string | null> {
-  const pngBase64 = await renderSvgToPngBase64(svgString, style);
-  const defaultName = buildDefaultPngFilename(mode, style);
+  const pngBase64 = await renderSvgToPngBase64(svgString, style, aspect);
+  const defaultName = buildDefaultPngFilename(mode, style, aspect);
 
   if (isTauriRuntime()) {
     return invoke<string | null>("save_png_file", { pngBase64, defaultName });

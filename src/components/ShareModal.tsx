@@ -11,6 +11,7 @@ import type { UiMessages } from "../i18n/types";
 import type {
   CleanSummary,
   ScanReport,
+  ShareCardAspect,
   ShareCardMode,
   ShareCardStyle,
 } from "../types";
@@ -24,6 +25,7 @@ interface ShareModalProps {
   report: ScanReport;
   cleanSummary: CleanSummary | null;
   initialMode: ShareCardMode;
+  initialAspect?: ShareCardAspect;
   t: UiMessages;
   onClose: () => void;
 }
@@ -38,11 +40,13 @@ export function ShareModal({
   report,
   cleanSummary,
   initialMode,
+  initialAspect = "landscape",
   t,
   onClose,
 }: ShareModalProps) {
   const hasCleanSummary = !!cleanSummary && cleanSummary.reclaimedBytes > 0;
   const [style, setStyle] = useState<ShareCardStyle>("bento");
+  const [aspect, setAspect] = useState<ShareCardAspect>(initialAspect);
   const [mode, setMode] = useState<ShareCardMode>(
     initialMode === "clean" && hasCleanSummary ? "clean" : "scan"
   );
@@ -88,11 +92,12 @@ export function ShareModal({
         report,
         style,
         mode,
+        aspect,
         t,
         cleanSummary,
-        idPrefix: `sc-${uid}-${style}-${mode}`,
+        idPrefix: `sc-${uid}-${aspect}-${style}-${mode}`,
       }),
-    [report, style, mode, t, cleanSummary, uid]
+    [report, style, mode, aspect, t, cleanSummary, uid]
   );
 
   const handleCopy = async () => {
@@ -100,7 +105,7 @@ export function ShareModal({
     setBusy("copy");
     setFeedback(null);
     try {
-      await copyShareCardPng(svgMarkup, style);
+      await copyShareCardPng(svgMarkup, style, aspect);
       showFeedback({ kind: "copied" });
     } catch (err) {
       showFeedback(
@@ -117,7 +122,7 @@ export function ShareModal({
     setBusy("save");
     setFeedback(null);
     try {
-      const savedPath = await saveShareCardPng(svgMarkup, style, mode);
+      const savedPath = await saveShareCardPng(svgMarkup, style, mode, aspect);
       if (savedPath) {
         showFeedback({ kind: "saved" });
       }
@@ -137,6 +142,11 @@ export function ShareModal({
     { id: "swiss", label: t.shareStyleSwiss },
   ];
 
+  const aspects: { id: ShareCardAspect; label: string }[] = [
+    { id: "landscape", label: t.shareAspectLandscape },
+    { id: "portrait", label: t.shareAspectPortrait },
+  ];
+
   return (
     <div
       role="dialog"
@@ -147,10 +157,10 @@ export function ShareModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-3xl overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-2xl dark:border-neutral-800 dark:bg-neutral-900"
+        className="flex max-h-[calc(100vh-2rem)] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-2xl dark:border-neutral-800 dark:bg-neutral-900"
       >
         {/* Header */}
-        <div className="flex items-center justify-between gap-3 border-b border-neutral-200/80 px-4 py-3 dark:border-neutral-800">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-neutral-200/80 px-4 py-3 dark:border-neutral-800">
           <div className="flex min-w-0 items-center gap-2.5">
             <h3 className="truncate text-sm font-semibold text-neutral-900 dark:text-neutral-100">
               {t.shareModalTitle}
@@ -169,10 +179,14 @@ export function ShareModal({
           </button>
         </div>
 
-        {/* Main Stage: Crisp 16:9 Live SVG Preview */}
-        <div className="bg-neutral-100/80 p-4 dark:bg-neutral-950/75">
+        {/* Main Stage: Crisp Live SVG Preview (fits viewport in both 16:9 and 3:4) */}
+        <div className="flex min-h-0 flex-1 flex-col items-center justify-center bg-neutral-100/80 p-4 dark:bg-neutral-950/75">
           <div
-            className={`aspect-video w-full overflow-hidden rounded-xl border shadow-lg [&>svg]:block [&>svg]:h-auto [&>svg]:w-full ${
+            className={`w-full overflow-hidden rounded-xl border shadow-lg [&>svg]:block [&>svg]:h-full [&>svg]:w-full ${
+              aspect === "portrait"
+                ? "aspect-[3/4] max-w-[min(370px,calc((100vh-12rem)*3/4))]"
+                : "aspect-video max-w-[min(100%,calc((100vh-12rem)*16/9))]"
+            } ${
               style === "swiss"
                 ? "border-neutral-300/90 bg-[#f5f5f2] dark:border-neutral-700"
                 : "border-neutral-800/70 bg-[#090a0c]"
@@ -180,15 +194,15 @@ export function ShareModal({
             dangerouslySetInnerHTML={{ __html: svgMarkup }}
           />
           {feedback?.kind === "error" && (
-            <p className="mt-2.5 truncate text-right text-[11px] font-medium text-rose-600 dark:text-rose-400">
+            <p className="mt-2.5 w-full truncate text-right text-[11px] font-medium text-rose-600 dark:text-rose-400">
               {feedback.message}
             </p>
           )}
         </div>
 
         {/* Compact Footer Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-neutral-200/80 bg-neutral-50/90 px-4 py-3 dark:border-neutral-800 dark:bg-neutral-900/95">
-          {/* Left: Style Switcher (+ optional Scan/Clean toggle) */}
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-neutral-200/80 bg-neutral-50/90 px-4 py-3 dark:border-neutral-800 dark:bg-neutral-900/95">
+          {/* Left: Style Switcher + Aspect Ratio Switcher (+ optional Scan/Clean toggle) */}
           <div className="flex flex-wrap items-center gap-2">
             <div className="inline-flex items-center gap-0.5 rounded-lg border border-neutral-200/90 bg-neutral-100 p-0.5 dark:border-neutral-800 dark:bg-neutral-950">
               {styles.map((item) => {
@@ -210,12 +224,32 @@ export function ShareModal({
               })}
             </div>
 
+            <div className="inline-flex items-center gap-0.5 rounded-lg border border-neutral-200/90 bg-neutral-100 p-0.5 dark:border-neutral-800 dark:bg-neutral-950">
+              {aspects.map((item) => {
+                const active = aspect === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setAspect(item.id)}
+                    className={`cursor-pointer rounded-md px-2 py-1 text-xs font-medium transition ${
+                      active
+                        ? "bg-white text-neutral-900 shadow-xs dark:bg-neutral-800 dark:text-neutral-100"
+                        : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+
             {hasCleanSummary && (
               <div className="inline-flex items-center gap-0.5 rounded-lg border border-neutral-200/90 bg-neutral-100 p-0.5 dark:border-neutral-800 dark:bg-neutral-950">
                 <button
                   type="button"
                   onClick={() => setMode("scan")}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition ${
+                  className={`cursor-pointer rounded-md px-2 py-1 text-xs font-medium transition ${
                     mode === "scan"
                       ? "bg-white text-neutral-900 shadow-xs dark:bg-neutral-800 dark:text-neutral-100"
                       : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200"
@@ -226,7 +260,7 @@ export function ShareModal({
                 <button
                   type="button"
                   onClick={() => setMode("clean")}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium transition ${
+                  className={`cursor-pointer rounded-md px-2 py-1 text-xs font-medium transition ${
                     mode === "clean"
                       ? "bg-white text-neutral-900 shadow-xs dark:bg-neutral-800 dark:text-neutral-100"
                       : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200"
