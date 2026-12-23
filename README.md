@@ -24,7 +24,8 @@
 </p>
 
 <p align="center">
-  <img src="./docs/preview-dark.png" alt="Unbloat Screenshot" width="920" />
+  <img src="./docs/Unbloat.gif" alt="Unbloat scans disk usage, shows Cursor caches and flags protected Claude files" width="920" /><br />
+  <em>Preview of the main branch using simulated data.</em> · <a href="./docs/preview-dark.png">Static screenshot</a>
 </p>
 
 ---

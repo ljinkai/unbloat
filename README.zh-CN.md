@@ -24,7 +24,8 @@
 </p>
 
 <p align="center">
-  <img src="./docs/preview-dark.png" alt="Unbloat 产品截图" width="920" />
+  <img src="./docs/Unbloat.gif" alt="Unbloat 扫描磁盘占用，展示 Cursor 缓存和受保护的 Claude 文件" width="920" /><br />
+  <em>主线版本预览，使用模拟数据。</em> · <a href="./docs/preview-dark.png">静态截图</a>
 </p>
 
 ---
