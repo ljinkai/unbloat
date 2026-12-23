@@ -63,6 +63,8 @@ export interface UiMessages {
   revealInFinder: string;
   selectedSummaryPrefix: string;
   selectedItemsUnit: string;
+  logicalSizeNote: (logical: string) => string;
+  apfsEstimateTooltip: string;
   safetyNote: string;
   trashBtn: string;
   modalTitle: (n: number) => string;

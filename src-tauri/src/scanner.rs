@@ -79,36 +79,39 @@ fn get_running_process_names() -> Vec<String> {
     }
 }
 
-/// Computes physical disk usage (APFS st_blocks * 512) while deduplicating hard links.
-pub fn scan_path_physical(target: &Path) -> (u64, u64, u64) {
+/// Computes physical disk usage (APFS st_blocks * 512, hard-link deduplicated)
+/// alongside raw logical byte size.
+pub fn scan_path_physical(target: &Path) -> (u64, u64, u64, u64) {
     let mut seen_inodes: HashSet<(u64, u64)> = HashSet::new();
     let mut total_bytes: u64 = 0;
+    let mut logical_bytes: u64 = 0;
     let mut file_count: u64 = 0;
     let mut latest_mtime: u64 = 0;
     let mut dir_latest_mtime: u64 = 0;
 
     let meta = match fs::symlink_metadata(target) {
         Ok(m) => m,
-        Err(_) => return (0, 0, 0),
+        Err(_) => return (0, 0, 0, 0),
     };
 
     let mut record = |m: &fs::Metadata| {
+        logical_bytes = logical_bytes.saturating_add(m.len());
+        file_count = file_count.saturating_add(1);
+        let mtime = m.mtime().max(0) as u64;
+        if mtime > latest_mtime {
+            latest_mtime = mtime;
+        }
         let key = (m.dev(), m.ino());
         if !seen_inodes.insert(key) {
             return;
         }
         let phys = m.blocks().saturating_mul(512);
         total_bytes = total_bytes.saturating_add(if phys > 0 { phys } else { m.len() });
-        file_count = file_count.saturating_add(1);
-        let mtime = m.mtime().max(0) as u64;
-        if mtime > latest_mtime {
-            latest_mtime = mtime;
-        }
     };
 
     if !meta.is_dir() || meta.file_type().is_symlink() {
         record(&meta);
-        return (total_bytes, file_count, latest_mtime);
+        return (total_bytes, logical_bytes, file_count, latest_mtime);
     }
 
     let mut stack = vec![target.to_path_buf()];
@@ -137,7 +140,7 @@ pub fn scan_path_physical(target: &Path) -> (u64, u64, u64) {
         }
     }
 
-    (total_bytes, file_count, latest_mtime.max(dir_latest_mtime))
+    (total_bytes, logical_bytes, file_count, latest_mtime.max(dir_latest_mtime))
 }
 
 fn evaluate_rule(rule: &Rule, home: &Path, now_secs: u64, running_procs: &[String]) -> Option<ScanItem> {
@@ -165,11 +168,12 @@ fn evaluate_rule(rule: &Rule, home: &Path, now_secs: u64, running_procs: &[Strin
 
     let mut matched_paths = Vec::new();
     let mut total_bytes: u64 = 0;
+    let mut total_logical_bytes: u64 = 0;
     let mut total_files: u64 = 0;
     let mut latest_mtime: u64 = 0;
 
     for path in candidate_paths {
-        let (b, f, mt) = scan_path_physical(&path);
+        let (b, lb, f, mt) = scan_path_physical(&path);
         if b > 0 || f > 0 {
             let abs = path.to_string_lossy().to_string();
             let display = if abs.starts_with(&home_str) {
@@ -181,9 +185,11 @@ fn evaluate_rule(rule: &Rule, home: &Path, now_secs: u64, running_procs: &[Strin
                 path: display,
                 abs_path: abs,
                 bytes: b,
+                logical_bytes: lb,
                 files: f,
             });
             total_bytes = total_bytes.saturating_add(b);
+            total_logical_bytes = total_logical_bytes.saturating_add(lb);
             total_files = total_files.saturating_add(f);
             if mt > latest_mtime {
                 latest_mtime = mt;
@@ -219,6 +225,7 @@ fn evaluate_rule(rule: &Rule, home: &Path, now_secs: u64, running_procs: &[Strin
         category: rule.category.clone(),
         risk: rule.risk.clone(),
         bytes: total_bytes,
+        logical_bytes: total_logical_bytes,
         files: total_files,
         days_idle,
         cleanup_method: rule.cleanup_method.clone(),

@@ -60,6 +60,8 @@ export const zhTW: LocaleBundle = {
     revealInFinder: "在 Finder 中顯示",
     selectedSummaryPrefix: "已選擇",
     selectedItemsUnit: "項，預計釋放",
+    logicalSizeNote: (logical) => `邏輯大小 ${logical} · 上方為 APFS 實體區塊預計可釋放值`,
+    apfsEstimateTooltip: "已對硬連結去重；APFS 複製副本（Clone）或本機快照可能導致實際釋放空間小於預估值。",
     safetyNote: "安全保障：移至 macOS 垃圾桶，絕不執行 rm -rf",
     trashBtn: "安全移至垃圾桶",
     modalTitle: (n) => `確定要將以下 ${n} 項移至 macOS 垃圾桶嗎？`,

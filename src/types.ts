@@ -2,6 +2,7 @@ export interface MatchedPath {
   path: string;
   abs_path: string;
   bytes: number;
+  logical_bytes: number;
   files: number;
 }
 
@@ -11,6 +12,7 @@ export interface ScanItem {
   category: "ai_client" | "ai_model" | "ai_agent" | "dev_cache" | "macos_dev" | string;
   risk: "safe" | "caution" | "protected";
   bytes: number;
+  logical_bytes: number;
   files: number;
   days_idle: number;
   cleanup_method: "trash" | "command" | "manual";

@@ -1007,6 +1007,18 @@ export default function App() {
                 <div className="text-2xl font-bold tracking-tight text-neutral-950 tabular-nums dark:text-neutral-50">
                   {formatBytes(activeItem.bytes)}
                 </div>
+                {activeItem.logical_bytes > 0 &&
+                  Math.abs(activeItem.logical_bytes - activeItem.bytes) > 10 * 1024 * 1024 &&
+                  Math.abs(activeItem.logical_bytes - activeItem.bytes) /
+                    Math.max(activeItem.bytes, 1) >
+                    0.1 && (
+                    <div
+                      title={t.apfsEstimateTooltip}
+                      className="text-[11px] text-neutral-500 tabular-nums dark:text-neutral-400"
+                    >
+                      {t.logicalSizeNote(formatBytes(activeItem.logical_bytes))}
+                    </div>
+                  )}
               </div>
 
               {activeItem.running_processes.length > 0 && (
@@ -1156,7 +1168,7 @@ export default function App() {
       {activeCategory !== "workspaces" && (
       <footer className="flex shrink-0 items-center justify-between border-t border-neutral-200 bg-neutral-50/95 px-4 py-2.5 dark:border-neutral-800 dark:bg-neutral-900/90">
         <div className="flex items-center gap-4">
-          <div>
+          <div title={t.apfsEstimateTooltip}>
             <span className="text-xs text-neutral-500 dark:text-neutral-400">
               {t.selectedSummaryPrefix}{" "}
               <b className="text-neutral-900 tabular-nums dark:text-neutral-100">

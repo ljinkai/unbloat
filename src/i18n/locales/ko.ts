@@ -60,6 +60,8 @@ export const ko: LocaleBundle = {
     revealInFinder: "Finder에서 보기",
     selectedSummaryPrefix: "선택됨",
     selectedItemsUnit: "개 · 확보 예상",
+    logicalSizeNote: (logical) => `논리 크기 ${logical} · 위 값은 APFS 물리 블록 기준 추정치`,
+    apfsEstimateTooltip: "하드링크 중복은 제거됩니다. APFS 클론이나 로컬 스냅샷에 따라 실제 확보 용량은 달라질 수 있습니다.",
     safetyNote: "안전 보장: rm -rf 대신 macOS 휴지통으로 이동합니다",
     trashBtn: "휴지통으로 이동",
     modalTitle: (n) => `선택한 ${n}개 항목을 macOS 휴지통으로 이동할까요?`,

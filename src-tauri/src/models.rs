@@ -27,6 +27,7 @@ pub struct MatchedPath {
     pub path: String,
     pub abs_path: String,
     pub bytes: u64,
+    pub logical_bytes: u64,
     pub files: u64,
 }
 
@@ -37,6 +38,7 @@ pub struct ScanItem {
     pub category: String,
     pub risk: String,
     pub bytes: u64,
+    pub logical_bytes: u64,
     pub files: u64,
     pub days_idle: u64,
     pub cleanup_method: String,

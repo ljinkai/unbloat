@@ -60,6 +60,8 @@ export const ja: LocaleBundle = {
     revealInFinder: "Finderで表示",
     selectedSummaryPrefix: "選択中",
     selectedItemsUnit: "件 · 解放予定",
+    logicalSizeNote: (logical) => `論理サイズ ${logical} · 上は APFS 実消費ベースの推定値`,
+    apfsEstimateTooltip: "ハードリンクは重複排除済みです。APFSクローンやスナップショットにより実際の解放容量は変動する場合があります。",
     safetyNote: "安全性：rm -rf ではなく macOS のゴミ箱へ移動します",
     trashBtn: "ゴミ箱へ移動",
     modalTitle: (n) => `選択した ${n} 件を macOS のゴミ箱へ移動しますか？`,

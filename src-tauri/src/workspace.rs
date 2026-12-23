@@ -247,7 +247,7 @@ pub fn scan_workspaces(roots: Vec<String>) -> Result<WorkspaceReport, String> {
     let mut items: Vec<WorkspaceItem> = candidates
         .into_par_iter()
         .filter_map(|c| {
-            let (bytes, files, target_mtime) = scan_path_physical(&c.target_path);
+            let (bytes, _, files, target_mtime) = scan_path_physical(&c.target_path);
             if bytes < MIN_ARTIFACT_BYTES {
                 return None;
             }

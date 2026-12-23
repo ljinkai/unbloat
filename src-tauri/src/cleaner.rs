@@ -50,7 +50,7 @@ pub fn move_paths_to_trash(paths: Vec<String>) -> CleanResult {
             continue;
         }
 
-        let (bytes, _, _) = scan_path_physical(&target);
+        let (bytes, _, _, _) = scan_path_physical(&target);
         match trash::delete(&target) {
             Ok(_) => {
                 cleaned_paths.push(raw);
