@@ -11,6 +11,8 @@
 <p align="center">
   <a href="https://ljinkai.github.io/unbloat/">Website</a> ·
   <a href="https://github.com/ljinkai/unbloat/releases">Download</a> ·
+  <a href="https://discord.gg/zw2nKwFUX7">Discord</a> ·
+  <a href="https://github.com/ljinkai/unbloat/issues">GitHub Issues</a> ·
   <a href="./README.md">English</a> ·
   <a href="./README.zh-CN.md">简体中文</a>
 </p>
@@ -19,6 +21,7 @@
   <a href="https://github.com/ljinkai/unbloat"><img src="https://img.shields.io/badge/Free%20%26%20Open%20Source-10B981" alt="Free &amp; Open Source" /></a>
   <a href="https://github.com/ljinkai/unbloat/releases/latest"><img src="https://img.shields.io/badge/macOS-222222?logo=apple&amp;logoColor=white" alt="macOS" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/MIT%20License-blue" alt="MIT License" /></a>
+  <a href="https://discord.gg/zw2nKwFUX7"><img src="https://img.shields.io/badge/Discord-Join%20Community-5865F2?logo=discord&amp;logoColor=white" alt="Discord Community" /></a>
   <a href="https://github.com/ljinkai/unbloat/releases"><img src="https://img.shields.io/github/downloads/ljinkai/unbloat/total?label=GitHub%20Downloads" alt="GitHub Downloads" /></a>
   <a href="https://github.com/ljinkai/unbloat/releases/latest"><img src="https://img.shields.io/github/v/release/ljinkai/unbloat?label=Latest%20Release" alt="Latest Release" /></a>
 </p>
@@ -92,10 +95,18 @@ Download the latest macOS `.dmg` from [GitHub Releases](https://github.com/ljink
 - **Apple Silicon (M1 / M2 / M3 / M4)**: `Unbloat_*_aarch64.dmg` (3.3 MB)
 - **Intel Mac**: `Unbloat_*_x64.dmg` (3.4 MB)
 
-> **Unsigned Build Note:** Until Apple Developer ID notarization is set up, macOS Gatekeeper may block the first launch. After dragging `Unbloat.app` into `/Applications`, run:
+> **Unsigned Build & Gatekeeper Troubleshooting:** Until Apple Developer ID notarization is set up, macOS Gatekeeper may block the first launch ("Unbloat is damaged and can't be opened" or "unidentified developer"). After dragging `Unbloat.app` into `/Applications`, run:
 > ```bash
 > xattr -cr /Applications/Unbloat.app
 > ```
+> If prompted again, allow it once under **System Settings → Privacy & Security → Open Anyway**. Still having trouble installing? Ask in [Discord (`#help`)](https://discord.gg/zw2nKwFUX7) or open a [GitHub Issue](https://github.com/ljinkai/unbloat/issues).
+
+---
+
+## Community & Support
+
+- **Discord Community**: Join [discord.gg/zw2nKwFUX7](https://discord.gg/zw2nKwFUX7) for macOS installation help (`#help`), quick questions, and product feedback.
+- **GitHub Issues**: Report bugs, request support for a new AI tool or cache rule, or share suggestions on [GitHub Issues](https://github.com/ljinkai/unbloat/issues).
 
 ---
 

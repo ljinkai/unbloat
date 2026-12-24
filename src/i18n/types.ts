@@ -77,6 +77,8 @@ export interface UiMessages {
   cleanErrorPrefix: string;
   feedbackBug: string;
   feedbackRule: string;
+  feedbackDiscord: string;
+  feedbackDiscordTitle: string;
   feedbackGithub: string;
   updateAvailable: (v: string) => string;
   updateModalTitle: (v: string) => string;

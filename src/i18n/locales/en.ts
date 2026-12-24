@@ -77,6 +77,8 @@ export const en: LocaleBundle = {
     cleanErrorPrefix: "Cleanup failed: ",
     feedbackBug: "Report Bug",
     feedbackRule: "Request Rule",
+    feedbackDiscord: "Discord",
+    feedbackDiscordTitle: "Join Discord community (#help & feedback)",
     feedbackGithub: "GitHub",
     updateAvailable: (v) => `Update ${v}`,
     updateModalTitle: (v) => `Unbloat ${v} is available`,

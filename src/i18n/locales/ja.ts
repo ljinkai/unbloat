@@ -77,6 +77,8 @@ export const ja: LocaleBundle = {
     cleanErrorPrefix: "クリーンアップエラー: ",
     feedbackBug: "バグ報告",
     feedbackRule: "ルール提案",
+    feedbackDiscord: "Discord",
+    feedbackDiscordTitle: "Discord コミュニティに参加（#help・フィードバック）",
     feedbackGithub: "GitHub",
     updateAvailable: (v) => `更新 ${v}`,
     updateModalTitle: (v) => `新しいバージョン Unbloat ${v}`,

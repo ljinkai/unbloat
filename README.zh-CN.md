@@ -11,6 +11,8 @@
 <p align="center">
   <a href="https://ljinkai.github.io/unbloat/">官网</a> ·
   <a href="https://github.com/ljinkai/unbloat/releases">下载</a> ·
+  <a href="https://discord.gg/zw2nKwFUX7">Discord 社区</a> ·
+  <a href="https://github.com/ljinkai/unbloat/issues">GitHub Issues</a> ·
   <a href="./README.md">English</a> ·
   <a href="./README.zh-CN.md">简体中文</a>
 </p>
@@ -19,6 +21,7 @@
   <a href="https://github.com/ljinkai/unbloat"><img src="https://img.shields.io/badge/Free%20%26%20Open%20Source-10B981" alt="Free &amp; Open Source" /></a>
   <a href="https://github.com/ljinkai/unbloat/releases/latest"><img src="https://img.shields.io/badge/macOS-222222?logo=apple&amp;logoColor=white" alt="macOS" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/MIT%20License-blue" alt="MIT License" /></a>
+  <a href="https://discord.gg/zw2nKwFUX7"><img src="https://img.shields.io/badge/Discord-Join%20Community-5865F2?logo=discord&amp;logoColor=white" alt="Discord Community" /></a>
   <a href="https://github.com/ljinkai/unbloat/releases"><img src="https://img.shields.io/github/downloads/ljinkai/unbloat/total?label=GitHub%20Downloads" alt="GitHub Downloads" /></a>
   <a href="https://github.com/ljinkai/unbloat/releases/latest"><img src="https://img.shields.io/github/v/release/ljinkai/unbloat?label=Latest%20Release" alt="Latest Release" /></a>
 </p>
@@ -88,10 +91,18 @@ brew install --cask --no-quarantine ljinkai/tap/unbloat
 - **Apple Silicon（M1 / M2 / M3 / M4）**：`Unbloat_*_aarch64.dmg`（3.3 MB）
 - **Intel Mac**：`Unbloat_*_x64.dmg`（3.4 MB）
 
-> **首次打开提示（未签名构建）**：由于开源初期尚未配置 Apple Developer ID 公证，将 `Unbloat.app` 拖入「应用程序」后如遇系统拦截，请在终端执行一次：
+> **首次打开排障（未签名构建）**：由于开源初期尚未配置 Apple Developer ID 公证，将 `Unbloat.app` 拖入「应用程序」后如遇系统提示「已损坏，无法打开」或拦截，请在终端执行一次：
 > ```bash
 > xattr -cr /Applications/Unbloat.app
 > ```
+> 如仍提示拦截，请前往 **系统设置 → 隐私与安全性** 点击 **「仍要打开」**。如仍有安装问题，欢迎前往 [Discord（`#help` 频道）](https://discord.gg/zw2nKwFUX7) 求助，或在 [GitHub Issues](https://github.com/ljinkai/unbloat/issues) 反馈。
+
+---
+
+## 社区与反馈
+
+- **Discord 社区**：加入 [discord.gg/zw2nKwFUX7](https://discord.gg/zw2nKwFUX7)，在 `#help` 获取 macOS 安装帮助、交流使用体验或直接反馈建议。
+- **GitHub Issues**：前往 [GitHub Issues](https://github.com/ljinkai/unbloat/issues) 反馈 Bug、申请新增 AI 客户端或缓存规则。
 
 ---
 

@@ -77,6 +77,8 @@ export const ko: LocaleBundle = {
     cleanErrorPrefix: "정리 오류: ",
     feedbackBug: "버그 제보",
     feedbackRule: "규칙 제안",
+    feedbackDiscord: "Discord",
+    feedbackDiscordTitle: "Discord 커뮤니티 참여 (#help 및 피드백)",
     feedbackGithub: "GitHub",
     updateAvailable: (v) => `업데이트 ${v}`,
     updateModalTitle: (v) => `새 버전 Unbloat ${v} 출시`,

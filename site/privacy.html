@@ -159,7 +159,7 @@
             <li><strong>Desktop app update check:</strong> On startup, Unbloat performs a single read-only HTTPS GET request to <code>https://api.github.com/repos/ljinkai/unbloat/releases/latest</code> to compare your installed version with the latest public release. No user identifiers, hardware identifiers, or scan results are included. If you are offline or block network access, the check fails silently and Unbloat continues to work completely offline.</li>
             <li><strong>Website hosting (GitHub Pages):</strong> This website is hosted on GitHub Pages. When you visit it, GitHub may automatically process standard HTTP connection logs (such as IP address, timestamp, requested URL, and browser user agent) for security and infrastructure reliability under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.</li>
             <li><strong>Website download helper:</strong> The homepage fetches <code>https://api.github.com/repos/ljinkai/unbloat/releases/latest</code> in your browser to display up-to-date release versions, file sizes, and download links. Where supported by Chromium-based browsers, it also reads <code>navigator.userAgentData</code> locally in your browser solely to pre-select Apple Silicon vs. Intel Mac downloads; that value is never transmitted.</li>
-            <li><strong>External links:</strong> Links opened from the desktop app (restricted in backend code to <code>https://github.com/ljinkai/unbloat</code> URLs) or from this website to GitHub or Homebrew are governed by those third parties' privacy policies.</li>
+            <li><strong>External links:</strong> Links opened from the desktop app (restricted in backend code to <code>https://github.com/ljinkai/unbloat</code> and <code>https://discord.gg/zw2nKwFUX7</code> URLs) or from this website to GitHub, Discord, or Homebrew are governed by those third parties' privacy policies.</li>
           </ul>
         </section>
 
@@ -191,7 +191,7 @@
 
         <section class="legal-section" id="contact">
           <h2><span class="section-num">09</span>Contact</h2>
-          <p>If you have questions, security reports, or feedback about this Privacy Policy, please open an issue on <a href="https://github.com/ljinkai/unbloat/issues" target="_blank" rel="noopener">GitHub Issues</a>.</p>
+          <p>Unbloat is an open-source project without a dedicated email helpdesk. If you have questions, security reports, or feedback about this Privacy Policy, please join our <a href="https://discord.gg/zw2nKwFUX7" target="_blank" rel="noopener">Discord community</a> or open an issue on <a href="https://github.com/ljinkai/unbloat/issues" target="_blank" rel="noopener">GitHub Issues</a>.</p>
         </section>
       </article>
     </div>
@@ -201,6 +201,7 @@
     <div class="container footer-inner">
       <div>© 2026 Unbloat · MIT License</div>
       <div class="footer-links">
+        <a href="https://discord.gg/zw2nKwFUX7" target="_blank" rel="noopener">Discord</a>
         <a href="https://github.com/ljinkai/unbloat" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/ljinkai/unbloat/releases" target="_blank" rel="noopener" data-i18n="navReleases">Releases</a>
         <a href="https://github.com/ljinkai/unbloat/issues/new?template=bug_report.yml" target="_blank" rel="noopener" data-i18n="reportBug">Report Bug</a>
@@ -282,7 +283,7 @@
                 "**Desktop app update check:** On startup, Unbloat performs a single read-only HTTPS GET request to `https://api.github.com/repos/ljinkai/unbloat/releases/latest` to compare your installed version with the latest public release. No user identifiers, hardware identifiers, or scan results are included. If you are offline or block network access, the check fails silently and Unbloat continues to work completely offline.",
                 "**Website hosting (GitHub Pages):** This website is hosted on GitHub Pages. When you visit it, GitHub may automatically process standard HTTP connection logs (such as IP address, timestamp, requested URL, and browser user agent) for security and infrastructure reliability under the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).",
                 "**Website download helper:** The homepage fetches `https://api.github.com/repos/ljinkai/unbloat/releases/latest` in your browser to display up-to-date release versions, file sizes, and download links. Where supported by Chromium-based browsers, it also reads `navigator.userAgentData` locally in your browser solely to pre-select Apple Silicon vs. Intel Mac downloads; that value is never transmitted.",
-                "**External links:** Links opened from the desktop app (restricted in backend code to `https://github.com/ljinkai/unbloat` URLs) or from this website to GitHub or Homebrew are governed by those third parties' privacy policies."
+                "**External links:** Links opened from the desktop app (restricted in backend code to `https://github.com/ljinkai/unbloat` and `https://discord.gg/zw2nKwFUX7` URLs) or from this website to GitHub, Discord, or Homebrew are governed by those third parties' privacy policies."
               ]
             },
             {
@@ -324,7 +325,7 @@
               id: "contact",
               title: "Contact",
               paragraphs: [
-                "Unbloat is an open-source project without a dedicated email helpdesk. If you have privacy questions, security concerns, or feedback regarding this policy, please open an issue on [GitHub Issues](https://github.com/ljinkai/unbloat/issues)."
+                "Unbloat is an open-source project without a dedicated email helpdesk. If you have privacy questions, security concerns, or feedback regarding this policy, please join our [Discord community](https://discord.gg/zw2nKwFUX7) or open an issue on [GitHub Issues](https://github.com/ljinkai/unbloat/issues)."
               ]
             }
           ]
@@ -397,7 +398,7 @@
                 "**桌面端版本更新检查：** 应用启动时会向 `https://api.github.com/repos/ljinkai/unbloat/releases/latest` 发起一次只读 HTTPS GET 请求，仅用于比对当前安装版本与最新公开版本。请求不包含任何用户标识、设备信息或扫描结果；若处于离线状态或被防火墙拦截，应用会静默忽略并在完全离线模式下正常运行。",
                 "**官网托管（GitHub Pages）：** 本网站作为静态站点托管于 GitHub Pages。访问本网站时，GitHub 可能会出于安全与基础设施运维需要记录常规 HTTP 访问日志（例如 IP 地址、访问时间、请求路径与浏览器 User-Agent），具体遵循 [GitHub 隐私声明](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)。",
                 "**官网下载辅助：** 官网首页会在浏览器中请求 `https://api.github.com/repos/ljinkai/unbloat/releases/latest` 以展示最新版本号、安装包体积与下载链接；在支持 `navigator.userAgentData` 的 Chromium 内核浏览器中，仅在本地判断芯片架构以预选 Apple Silicon 或 Intel 下载按钮，不会对外发送该信息。",
-                "**外部链接：** 从应用内（后端代码已将允许打开的外链白名单限制在 `https://github.com/ljinkai/unbloat` 路径下）或从本网站跳转至 GitHub、Homebrew 等第三方站点时，适用对应第三方的隐私政策。"
+                "**外部链接：** 从应用内（后端代码已将允许打开的外链白名单限制在 `https://github.com/ljinkai/unbloat` 与 `https://discord.gg/zw2nKwFUX7`）或从本网站跳转至 GitHub、Discord、Homebrew 等第三方站点时，适用对应第三方的隐私政策。"
               ]
             },
             {
@@ -439,7 +440,7 @@
               id: "contact",
               title: "联系渠道",
               paragraphs: [
-                "Unbloat 为开源项目，暂未设立专门的客服邮箱。如果你对本隐私政策有任何疑问、安全建议或反馈，请通过 [GitHub Issues](https://github.com/ljinkai/unbloat/issues) 联系我们。"
+                "Unbloat 为开源项目，暂未设立专门的客服邮箱。如果你对本隐私政策有任何疑问、安全建议或反馈，欢迎加入 [Discord 社区](https://discord.gg/zw2nKwFUX7) 或通过 [GitHub Issues](https://github.com/ljinkai/unbloat/issues) 联系我们。"
               ]
             }
           ]
@@ -512,7 +513,7 @@
                 "**桌面端版本更新檢查：** 啟動時向 `https://api.github.com/repos/ljinkai/unbloat/releases/latest` 發出一次唯讀 HTTPS GET 請求，僅用於比對最新版本。請求不包含任何個人、硬體或掃描資訊；離線或遭阻擋時會靜默略過，不影響完全離線使用。",
                 "**網站託管（GitHub Pages）：** 本網站託管於 GitHub Pages。造訪網站時，GitHub 可能為安全與基礎設施運作處理標準 HTTP 連線日誌（如 IP 位址、時間戳記、請求路徑與 User-Agent），詳見 [GitHub 隱私聲明](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)。",
                 "**官網下載輔助：** 首頁於瀏覽器向 `https://api.github.com/repos/ljinkai/unbloat/releases/latest` 取得最新安裝檔資訊；在支援 `navigator.userAgentData` 的瀏覽器中僅於本機判斷處理器架構以預選 Apple Silicon 或 Intel 下載項目，不對外傳送該值。",
-                "**外部連結：** 從應用程式內（後端已將外連白名單限定為 `https://github.com/ljinkai/unbloat`）或從本網站前往 GitHub、Homebrew 等第三方網站時，受各該第三方隱私權政策規範。"
+                "**外部連結：** 從應用程式內（後端已將外連白名單限定為 `https://github.com/ljinkai/unbloat` 與 `https://discord.gg/zw2nKwFUX7`）或從本網站前往 GitHub、Discord、Homebrew 等第三方網站時，受各該第三方隱私權政策規範。"
               ]
             },
             {
@@ -554,7 +555,7 @@
               id: "contact",
               title: "聯絡管道",
               paragraphs: [
-                "Unbloat 為開源專案，未另設客服電子郵件信箱。若你對本隱私權政策有任何疑問、安全性回報或建議，請至 [GitHub Issues](https://github.com/ljinkai/unbloat/issues) 提出。"
+                "Unbloat 為開源專案，未另設客服電子郵件信箱。若你對本隱私權政策有任何疑問、安全性回報或建議，歡迎加入 [Discord 社群](https://discord.gg/zw2nKwFUX7) 或至 [GitHub Issues](https://github.com/ljinkai/unbloat/issues) 提出。"
               ]
             }
           ]
@@ -627,7 +628,7 @@
                 "**デスクトップアプリの更新確認：** 起動時に `https://api.github.com/repos/ljinkai/unbloat/releases/latest` へ 1 回のみ読み取り専用の HTTPS GET リクエストを送り、最新バージョンを確認します。個人識別子やスキャン結果は一切送信されません。オフライン時や通信遮断時は静かにスキップされ、完全にオフラインで動作します。",
                 "**ウェブサイトホスティング（GitHub Pages）：** 本サイトは GitHub Pages でホストされています。アクセス時に GitHub がセキュリティおよびインフラ運用のため標準的な HTTP アクセスログ（IP アドレス、日時、リクエスト URL、User-Agent 等）を処理する場合があります。詳細は [GitHub プライバシーステートメント](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) をご確認ください。",
                 "**ウェブサイトのダウンロード補助：** トップページはブラウザから `https://api.github.com/repos/ljinkai/unbloat/releases/latest` を取得して最新のダウンロードリンクと容量を表示します。Chromium 系ブラウザでは Apple Silicon / Intel 判定のため `navigator.userAgentData` をブラウザ内でローカル参照しますが、外部へ送信することはありません。",
-                "**外部リンク：** アプリ内（バックエンドで `https://github.com/ljinkai/unbloat` 配下に厳格制限）や本サイトから GitHub・Homebrew 等の外部サイトへ移動した場合、各サードパーティのプライバシーポリシーが適用されます。"
+                "**外部リンク：** アプリ内（バックエンドで `https://github.com/ljinkai/unbloat` および `https://discord.gg/zw2nKwFUX7` に厳格制限）や本サイトから GitHub・Discord・Homebrew 等の外部サイトへ移動した場合、各サードパーティのプライバシーポリシーが適用されます。"
               ]
             },
             {
@@ -669,7 +670,7 @@
               id: "contact",
               title: "お問い合わせ",
               paragraphs: [
-                "Unbloat はオープンソースプロジェクトであり、専用のメールサポート窓口は設けておりません。本ポリシーに関するご質問、セキュリティ報告、ご意見は [GitHub Issues](https://github.com/ljinkai/unbloat/issues) よりご連絡ください。"
+                "Unbloat はオープンソースプロジェクトであり、専用のメールサポート窓口は設けておりません。本ポリシーに関するご質問、セキュリティ報告、ご意見は [Discord コミュニティ](https://discord.gg/zw2nKwFUX7) または [GitHub Issues](https://github.com/ljinkai/unbloat/issues) よりご連絡ください。"
               ]
             }
           ]
@@ -742,7 +743,7 @@
                 "**데스크톱 앱 업데이트 확인:** 앱 실행 시 `https://api.github.com/repos/ljinkai/unbloat/releases/latest`에 읽기 전용 HTTPS GET 요청을 1회 전송해 최신 공개 버전과 비교합니다. 개인 식별자, 기기 정보 또는 스캔 데이터는 포함되지 않습니다. 오프라인이거나 네트워크가 차단된 경우 조용히 건너뛰며 완전히 오프라인으로 동작합니다.",
                 "**웹사이트 호스팅(GitHub Pages):** 본 웹사이트는 GitHub Pages에서 호스팅됩니다. 방문 시 GitHub가 보안 및 인프라 운영을 위해 표준 HTTP 접속 로그(IP 주소, 타임스탬프, 요청 URL, 브라우저 User-Agent 등)를 처리할 수 있으며, 이는 [GitHub 개인정보 보호정책](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)의 적용을 받습니다.",
                 "**웹사이트 다운로드 도우미:** 홈페이지는 브라우저에서 `https://api.github.com/repos/ljinkai/unbloat/releases/latest`를 조회해 최신 버전과 파일 크기, 다운로드 링크를 표시합니다. Chromium 기반 브라우저에서는 Apple Silicon / Intel 다운로드 자동 선택을 위해 `navigator.userAgentData`를 브라우저 로컬에서만 참조하며 외부로 전송하지 않습니다.",
-                "**외부 링크:** 앱 내부(백엔드에서 `https://github.com/ljinkai/unbloat` 경로로 엄격히 제한) 또는 본 웹사이트에서 GitHub, Homebrew 등 외부 링크로 이동할 경우 해당 제3자의 개인정보 처리방침이 적용됩니다."
+                "**외부 링크:** 앱 내부(백엔드에서 `https://github.com/ljinkai/unbloat` 및 `https://discord.gg/zw2nKwFUX7`로 엄격히 제한) 또는 본 웹사이트에서 GitHub, Discord, Homebrew 등 외부 링크로 이동할 경우 해당 제3자의 개인정보 처리방침이 적용됩니다."
               ]
             },
             {
@@ -784,7 +785,7 @@
               id: "contact",
               title: "문의처",
               paragraphs: [
-                "Unbloat는 별도의 고객지원 이메일을 운영하지 않는 오픈소스 프로젝트입니다. 본 개인정보 처리방침에 대한 질문, 보안 제보 또는 의견이 있으시면 [GitHub Issues](https://github.com/ljinkai/unbloat/issues)를 통해 문의해 주세요."
+                "Unbloat는 별도의 고객지원 이메일을 운영하지 않는 오픈소스 프로젝트입니다. 본 개인정보 처리방침에 대한 질문, 보안 제보 또는 의견이 있으시면 [Discord 커뮤니티](https://discord.gg/zw2nKwFUX7) 또는 [GitHub Issues](https://github.com/ljinkai/unbloat/issues)를 통해 문의해 주세요."
               ]
             }
           ]

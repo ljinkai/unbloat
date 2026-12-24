@@ -139,7 +139,7 @@
     /* Hero */
     .hero {
       position: relative;
-      padding: 72px 0 56px;
+      padding: 58px 0 52px;
       text-align: center;
       overflow: hidden;
     }
@@ -155,7 +155,7 @@
       color: var(--emerald-bright);
       font-size: 12px;
       font-weight: 500;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
     .pill-dot {
       width: 6px;
@@ -169,7 +169,7 @@
       letter-spacing: -0.035em;
       line-height: 1.14;
       max-width: 820px;
-      margin: 0 auto 18px;
+      margin: 0 auto 16px;
       background: linear-gradient(180deg, #ffffff 20%, #a1a1aa 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -178,7 +178,7 @@
       font-size: clamp(15px, 2vw, 18px);
       color: var(--muted);
       max-width: 640px;
-      margin: 0 auto 28px;
+      margin: 0 auto 24px;
     }
     .cta-row {
       display: flex;
@@ -186,7 +186,7 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .btn-primary {
       display: inline-flex;
@@ -229,7 +229,7 @@
       gap: 10px;
       font-size: 12.5px;
       color: var(--muted);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .arch-links a {
       color: #d4d4d8;
@@ -243,23 +243,66 @@
     }
     .arch-sep { opacity: 0.35; }
 
-    .install-tip {
+    .hero-help-strip {
       display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 12px;
+      max-width: 100%;
+      padding: 8px 15px;
+      margin: 0 auto 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.025);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .help-strip-label {
+      color: var(--muted);
+    }
+    .help-strip-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .help-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #e4e4e7;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .help-link:hover {
+      color: var(--emerald-bright);
+    }
+    .help-link-discord {
+      color: var(--emerald-bright);
+    }
+    .help-link-discord:hover {
+      color: #6ee7b7;
+    }
+
+    .install-tip {
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: 8px;
       font-size: 12px;
       color: var(--muted);
-      margin-bottom: 42px;
+      margin-bottom: 36px;
     }
     .cmd-chip {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       max-width: 100%;
-      padding: 4px 10px;
-      border-radius: 6px;
+      padding: 5px 10px;
+      border-radius: 7px;
       border: 1px solid var(--border);
       background: var(--surface);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -267,13 +310,23 @@
       color: #d4d4d8;
       text-align: left;
       cursor: pointer;
-      transition: border-color 0.15s;
+      transition: border-color 0.15s, background 0.15s;
     }
-    .cmd-chip:hover { border-color: var(--border-strong); }
+    .cmd-chip:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-2);
+    }
+    .cmd-chip-code {
+      white-space: normal;
+      overflow-wrap: break-word;
+      line-height: 1.45;
+    }
     .cmd-chip-action {
       color: var(--emerald-bright);
       white-space: nowrap;
       flex-shrink: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      font-weight: 500;
     }
 
     /* Screenshot Showcase */
@@ -297,6 +350,7 @@
     section.block {
       padding: 64px 0;
       border-top: 1px solid var(--border);
+      scroll-margin-top: 64px;
     }
     .section-head {
       text-align: center;
@@ -440,6 +494,173 @@
     }
     .tools-cta a:hover { text-decoration: underline; }
 
+    /* Install & Troubleshooting Guide */
+    .install-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .install-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 24px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .install-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .install-card h3 {
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .install-badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: rgba(16, 185, 129, 0.08);
+      color: var(--emerald-bright);
+    }
+    .install-badge-amber {
+      border-color: rgba(245, 158, 11, 0.32);
+      background: rgba(245, 158, 11, 0.08);
+      color: #fbbf24;
+    }
+    .install-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+    .install-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .install-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      margin-top: 1px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cmd-block {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #0b0b0e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #e4e4e7;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .cmd-block:hover {
+      border-color: var(--border-strong);
+      background: #0e0e12;
+    }
+    .cmd-block code {
+      white-space: normal;
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+    .support-banner {
+      margin-top: 18px;
+      padding: 20px 24px;
+      border-radius: 14px;
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.06) 0%, var(--surface) 60%);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .support-banner-copy {
+      max-width: 560px;
+    }
+    .support-banner-copy h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .support-banner-copy p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .support-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-discord {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      background: var(--emerald);
+      color: #04130c;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .btn-discord:hover {
+      background: var(--emerald-bright);
+      transform: translateY(-1px);
+    }
+    .btn-subtle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-subtle:hover {
+      background: var(--surface-2);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
@@ -463,10 +684,13 @@
 
     @media (max-width: 860px) {
       .grid-3 { grid-template-columns: 1fr; }
+      .install-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .nav-links { display: none; }
-      .hero { padding: 48px 0 36px; }
+      .hero { padding: 40px 0 36px; }
+      .hero-help-strip { padding: 9px 12px; font-size: 12px; }
+      .support-banner { padding: 18px; }
     }
   </style>
 </head>
@@ -481,6 +705,7 @@
         <a href="#whats-new" data-i18n="navWhatsNew">What's New</a>
         <a href="#features" data-i18n="navFeatures">Features</a>
         <a href="#tools" data-i18n="navTools">Supported Tools</a>
+        <a href="#install-guide" data-i18n="navInstall">Install Guide</a>
         <a href="https://github.com/ljinkai/unbloat/releases" target="_blank" rel="noopener" data-i18n="navReleases">Releases</a>
       </div>
       <div class="nav-actions">
@@ -544,18 +769,27 @@
         </a>
       </div>
 
-      <div class="install-tip" style="margin-bottom: 12px;">
-        <span>Homebrew:</span>
-        <button id="copy-brew" class="cmd-chip" title="Copy Homebrew command">
-          <span>brew install --cask --no-quarantine ljinkai/tap/unbloat</span>
-          <span id="copy-brew-label" class="cmd-chip-action">Copy</span>
-        </button>
+      <div class="hero-help-strip" role="region" aria-label="Installation help and feedback">
+        <span class="help-strip-label" data-i18n="helpStripPrompt">Having trouble installing Unbloat?</span>
+        <div class="help-strip-links">
+          <a href="#install-guide" class="help-link" data-i18n="helpStripGuide">Installation Guide</a>
+          <span class="arch-sep" aria-hidden="true">·</span>
+          <a href="https://discord.gg/zw2nKwFUX7" target="_blank" rel="noopener" class="help-link help-link-discord">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink: 0;">
+              <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/>
+            </svg>
+            <span data-i18n="helpStripDiscord">Join Discord</span>
+          </a>
+          <span class="arch-sep" aria-hidden="true">·</span>
+          <a href="https://github.com/ljinkai/unbloat/issues" target="_blank" rel="noopener" class="help-link" data-i18n="helpStripIssues">GitHub Issues</a>
+        </div>
       </div>
+
       <div class="install-tip">
-        <span data-i18n="unsignedTip">If macOS says the app is damaged, open Terminal and paste:</span>
-        <button id="copy-xattr" class="cmd-chip" title="Copy command">
-          <span>xattr -cr /Applications/Unbloat.app</span>
-          <span id="copy-label" class="cmd-chip-action">Copy</span>
+        <span>Homebrew:</span>
+        <button id="copy-brew" type="button" class="cmd-chip" title="Copy Homebrew command">
+          <span class="cmd-chip-code">brew install --cask --no-quarantine ljinkai/tap/unbloat</span>
+          <span id="copy-brew-label" class="cmd-chip-action">Copy</span>
         </button>
       </div>
 
@@ -771,10 +1005,78 @@
     </div>
   </section>
 
+  <section id="install-guide" class="block">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="igHeading">macOS Installation &amp; Gatekeeper Guide</h2>
+        <p data-i18n="igSub">Unbloat is an independent open-source app and is not yet Apple Developer ID notarized. Follow either step below for a smooth first launch.</p>
+      </div>
+
+      <div class="install-grid">
+        <div class="install-card">
+          <div class="install-card-head">
+            <h3 data-i18n="igBrewTitle">Option 1 · Install via Homebrew</h3>
+            <span class="install-badge" data-i18n="igBrewBadge">Recommended</span>
+          </div>
+          <p data-i18n="igBrewDesc">Installing with --no-quarantine skips macOS Gatekeeper quarantine prompts automatically and makes future updates one command away.</p>
+          <button id="copy-brew-guide" type="button" class="cmd-block" title="Copy Homebrew command">
+            <code>brew install --cask --no-quarantine ljinkai/tap/unbloat</code>
+            <span id="copy-brew-guide-label" class="cmd-chip-action">Copy</span>
+          </button>
+          <p data-i18n="igBrewUpgrade">Already installed? Upgrade anytime with brew upgrade --cask unbloat.</p>
+        </div>
+
+        <div class="install-card">
+          <div class="install-card-head">
+            <h3 data-i18n="igDmgTitle">Option 2 · Manual .dmg &amp; Gatekeeper Fix</h3>
+            <span class="install-badge install-badge-amber" data-i18n="igDmgBadge">Unsigned build</span>
+          </div>
+          <ol class="install-steps">
+            <li>
+              <span class="step-num">1</span>
+              <span data-i18n="igStep1">Open the downloaded .dmg and drag Unbloat.app into your Applications folder.</span>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <span data-i18n="igStep2">If macOS warns that "Unbloat is damaged and can't be opened" or from an unidentified developer, open Terminal and run:</span>
+            </li>
+          </ol>
+          <button id="copy-xattr" type="button" class="cmd-block" title="Copy Terminal command">
+            <code>xattr -cr /Applications/Unbloat.app</code>
+            <span id="copy-label" class="cmd-chip-action">Copy</span>
+          </button>
+          <ol class="install-steps">
+            <li>
+              <span class="step-num">3</span>
+              <span data-i18n="igStep3">Open Unbloat from Applications. If prompted, click Open Anyway under System Settings → Privacy &amp; Security.</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="support-banner">
+        <div class="support-banner-copy">
+          <h3 data-i18n="igHelpTitle">Still stuck installing or want to share feedback?</h3>
+          <p data-i18n="igHelpDesc">Ask in Discord #help for direct assistance, or report bugs and suggest new rules on GitHub Issues.</p>
+        </div>
+        <div class="support-banner-actions">
+          <a href="https://discord.gg/zw2nKwFUX7" target="_blank" rel="noopener" class="btn-discord">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink: 0;">
+              <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/>
+            </svg>
+            <span data-i18n="igDiscordBtn">Join Discord (#help)</span>
+          </a>
+          <a href="https://github.com/ljinkai/unbloat/issues" target="_blank" rel="noopener" class="btn-subtle" data-i18n="helpStripIssues">GitHub Issues</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <div class="container footer-inner">
       <div>© 2026 Unbloat · MIT License</div>
       <div class="footer-links">
+        <a href="https://discord.gg/zw2nKwFUX7" target="_blank" rel="noopener">Discord</a>
         <a href="https://github.com/ljinkai/unbloat" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/ljinkai/unbloat/releases" target="_blank" rel="noopener" data-i18n="navReleases">Releases</a>
         <a href="https://github.com/ljinkai/unbloat/issues/new?template=bug_report.yml" target="_blank" rel="noopener" data-i18n="reportBug">Report Bug</a>
@@ -791,6 +1093,7 @@
         navWhatsNew: "What's New",
         navFeatures: "Features",
         navTools: "Supported Tools",
+        navInstall: "Install Guide",
         navReleases: "Releases",
         pillTpl: (v, mb) => `${v} · Open Source · Only ${mb}`,
         heroTitle: "Reclaim gigabytes from AI clients & dev caches.",
@@ -799,7 +1102,24 @@
         downloadIntel: "Download for macOS (Intel)",
         starBtn: "Star on GitHub",
         allReleases: "All Releases",
-        unsignedTip: "If macOS says the app is damaged, open Terminal and paste:",
+        helpStripPrompt: "Having trouble installing Unbloat?",
+        helpStripGuide: "Installation Guide",
+        helpStripDiscord: "Join Discord",
+        helpStripIssues: "GitHub Issues",
+        igHeading: "macOS Installation & Gatekeeper Guide",
+        igSub: "Unbloat is an independent open-source app and is not yet Apple Developer ID notarized. Follow either step below for a smooth first launch.",
+        igBrewTitle: "Option 1 · Install via Homebrew",
+        igBrewBadge: "Recommended",
+        igBrewDesc: "Installing with --no-quarantine skips macOS Gatekeeper quarantine prompts automatically and makes future updates one command away.",
+        igBrewUpgrade: "Already installed? Upgrade anytime with brew upgrade --cask unbloat.",
+        igDmgTitle: "Option 2 · Manual .dmg & Gatekeeper Fix",
+        igDmgBadge: "Unsigned build",
+        igStep1: "Open the downloaded .dmg and drag Unbloat.app into your Applications folder.",
+        igStep2: "If macOS warns that \"Unbloat is damaged and can't be opened\" or from an unidentified developer, open Terminal and run:",
+        igStep3: "Open Unbloat from Applications. If prompted, click Open Anyway under System Settings → Privacy & Security.",
+        igHelpTitle: "Still stuck installing or want to share feedback?",
+        igHelpDesc: "Ask in Discord #help for direct assistance, or report bugs and suggest new rules on GitHub Issues.",
+        igDiscordBtn: "Join Discord (#help)",
         wnKicker: "New in v0.1.2",
         wnHeading: "Workspaces, share cards & honest APFS math",
         wnSub: "Deeper visibility into stale project artifacts, local report exports, and transparent storage estimates.",
@@ -840,6 +1160,7 @@
         navWhatsNew: "v0.1.2 新特性",
         navFeatures: "核心特性",
         navTools: "支持工具",
+        navInstall: "安装指南",
         navReleases: "版本下载",
         pillTpl: (v, mb) => `${v} · MIT 开源 · 安装包仅 ${mb}`,
         heroTitle: "回收被 AI 客户端与开发缓存吃掉的几十 GB 空间。",
@@ -848,7 +1169,24 @@
         downloadIntel: "下载 macOS 版 (Intel 芯片)",
         starBtn: "前往 GitHub 点 Star",
         allReleases: "全部版本",
-        unsignedTip: "如遇 macOS 提示已损坏，请打开「终端」粘贴这行命令：",
+        helpStripPrompt: "安装或首次打开遇到问题？",
+        helpStripGuide: "安装排障指南",
+        helpStripDiscord: "加入 Discord",
+        helpStripIssues: "GitHub Issues",
+        igHeading: "macOS 安装与首次打开指南",
+        igSub: "Unbloat 是独立开源应用，暂未配置 Apple Developer ID 公证。任选下方一种方式即可顺利完成安装与首次启动。",
+        igBrewTitle: "方式 1 · 使用 Homebrew 安装",
+        igBrewBadge: "推荐",
+        igBrewDesc: "使用 --no-quarantine 参数可自动跳过 macOS Gatekeeper 隔离拦截，后续升级也只需一行命令。",
+        igBrewUpgrade: "已安装？随时执行 brew upgrade --cask unbloat 升级到最新版。",
+        igDmgTitle: "方式 2 · 手动安装 .dmg 与拦截处理",
+        igDmgBadge: "未签名构建",
+        igStep1: "打开下载好的 .dmg 文件，将 Unbloat.app 拖入「应用程序（Applications）」文件夹。",
+        igStep2: "如 macOS 提示「已损坏，无法打开」或「无法验证开发者」，请打开「终端」粘贴并执行：",
+        igStep3: "从「应用程序」重新打开 Unbloat；如系统仍提示拦截，前往「系统设置 → 隐私与安全性」点击「仍要打开」。",
+        igHelpTitle: "仍有安装问题，或想提建议与反馈？",
+        igHelpDesc: "欢迎在 Discord #help 频道直接求助，或通过 GitHub Issues 反馈 Bug 与申请新规则。",
+        igDiscordBtn: "加入 Discord (#help)",
         wnKicker: "v0.1.2 新特性",
         wnHeading: "代码工作区、可分享卡片与诚实的 APFS 估算",
         wnSub: "深入洞察闲置项目产物，100% 本地导出脱敏报告卡片，并以透明方式呈现预计可释放空间。",
@@ -889,6 +1227,7 @@
         navWhatsNew: "v0.1.2 新功能",
         navFeatures: "核心特色",
         navTools: "支援工具",
+        navInstall: "安裝指南",
         navReleases: "版本下載",
         pillTpl: (v, mb) => `${v} · MIT 開源 · 安裝檔僅 ${mb}`,
         heroTitle: "回收被 AI 用戶端與開發快取吃掉的數十 GB 空間。",
@@ -897,7 +1236,24 @@
         downloadIntel: "下載 macOS 版 (Intel 晶片)",
         starBtn: "前往 GitHub 點 Star",
         allReleases: "全部版本",
-        unsignedTip: "如遇 macOS 提示已損毀，請開啟「終端機」貼上這行指令：",
+        helpStripPrompt: "安裝或首次開啟遇到問題？",
+        helpStripGuide: "安裝排解指南",
+        helpStripDiscord: "加入 Discord",
+        helpStripIssues: "GitHub Issues",
+        igHeading: "macOS 安裝與 Gatekeeper 指南",
+        igSub: "Unbloat 為獨立開源軟體，尚未設定 Apple Developer ID 公證。任選下方任一方式即可順利安裝與啟動。",
+        igBrewTitle: "方式 1 · 透過 Homebrew 安裝",
+        igBrewBadge: "推薦",
+        igBrewDesc: "使用 --no-quarantine 參數可自動略過 macOS Gatekeeper 隔離警示，未來升級也只需一行指令。",
+        igBrewUpgrade: "已安裝？隨時執行 brew upgrade --cask unbloat 即可更新。",
+        igDmgTitle: "方式 2 · 手動安裝 .dmg 與解除攔截",
+        igDmgBadge: "未簽署建置",
+        igStep1: "開啟下載的 .dmg 檔，將 Unbloat.app 拖曳至「應用程式（Applications）」資料夾。",
+        igStep2: "若 macOS 顯示「已損毀，無法開啟」或「無法驗證開發者」，請開啟「終端機」並執行：",
+        igStep3: "從「應用程式」開啟 Unbloat；若仍有提示，請前往「系統設定 → 隱私權與安全性」點擊「強制打開」。",
+        igHelpTitle: "仍有安裝問題，或想分享回饋？",
+        igHelpDesc: "歡迎至 Discord #help 頻道直接求助，或透過 GitHub Issues 回報 Bug 與建議新規則。",
+        igDiscordBtn: "加入 Discord (#help)",
         wnKicker: "v0.1.2 新功能",
         wnHeading: "程式碼工作區、可分享卡片與誠實的 APFS 估算",
         wnSub: "深入檢視閒置專案產物，100% 本機輸出匿名報告卡片，並透明呈現預估可釋放空間。",
@@ -938,6 +1294,7 @@
         navWhatsNew: "v0.1.2 新機能",
         navFeatures: "機能",
         navTools: "対応ツール",
+        navInstall: "インストール手順",
         navReleases: "リリース",
         pillTpl: (v, mb) => `${v} · オープンソース · わずか ${mb}`,
         heroTitle: "AIクライアントと開発キャッシュが占領したGBを解放。",
@@ -946,7 +1303,24 @@
         downloadIntel: "macOS版をダウンロード (Intel)",
         starBtn: "GitHub で Star",
         allReleases: "すべてのリリース",
-        unsignedTip: "macOSで「壊れています」と表示されたら、ターミナルに貼り付けて実行：",
+        helpStripPrompt: "インストールでお困りですか？",
+        helpStripGuide: "インストール手順",
+        helpStripDiscord: "Discord に参加",
+        helpStripIssues: "GitHub Issues",
+        igHeading: "macOS インストール & Gatekeeper ガイド",
+        igSub: "Unbloat は独立系オープンソースアプリであり、Apple Developer ID による公証はまだ行われていません。以下のいずれかの手順でスムーズに起動できます。",
+        igBrewTitle: "方法 1 · Homebrew でインストール",
+        igBrewBadge: "推奨",
+        igBrewDesc: "--no-quarantine を付けてインストールすると Gatekeeper の警告を自動で回避でき、今後のアップデートもコマンド1つで完了します。",
+        igBrewUpgrade: "インストール済みの場合は brew upgrade --cask unbloat で更新できます。",
+        igDmgTitle: "方法 2 · .dmg 手動インストールと警告解除",
+        igDmgBadge: "未署名ビルド",
+        igStep1: "ダウンロードした .dmg を開き、Unbloat.app を「アプリケーション」フォルダへドラッグします。",
+        igStep2: "「壊れているため開けません」や未確認の開発元と表示された場合は、ターミナルで以下を実行します：",
+        igStep3: "アプリケーションから Unbloat を開きます。ブロックされる場合は「システム設定 → プライバシーとセキュリティ」から「このまま開く」を選択してください。",
+        igHelpTitle: "うまく起動できない場合やフィードバックはこちら",
+        igHelpDesc: "Discord の #help チャンネルで直接質問するか、GitHub Issues でバグ報告や新ルールの提案をお寄せください。",
+        igDiscordBtn: "Discord (#help) に参加",
         wnKicker: "v0.1.2 の新機能",
         wnHeading: "ワークスペース診断、共有カード、誠実な APFS 推定",
         wnSub: "放置されたプロジェクト生成物の検出、100%ローカルのレポート出力、透明性の高い容量見積もりを搭載。",
@@ -987,6 +1361,7 @@
         navWhatsNew: "v0.1.2 새 기능",
         navFeatures: "주요 기능",
         navTools: "지원 도구",
+        navInstall: "설치 가이드",
         navReleases: "릴리스",
         pillTpl: (v, mb) => `${v} · 오픈소스 · 단 ${mb}`,
         heroTitle: "AI 클라이언트와 개발 캐시가 차지한 GB를 되찾으세요.",
@@ -995,7 +1370,24 @@
         downloadIntel: "macOS 다운로드 (Intel)",
         starBtn: "GitHub에서 Star",
         allReleases: "모든 릴리스",
-        unsignedTip: "macOS에서 손상되었다고 표시되면 터미널을 열고 아래 명령어를 붙여넣으세요:",
+        helpStripPrompt: "설치나 첫 실행에 문제가 있나요?",
+        helpStripGuide: "설치 가이드",
+        helpStripDiscord: "Discord 참여",
+        helpStripIssues: "GitHub Issues",
+        igHeading: "macOS 설치 및 Gatekeeper 안내",
+        igSub: "Unbloat는 독립 오픈소스 앱으로 아직 Apple Developer ID 공증이 적용되지 않았습니다. 아래 방법 중 하나를 따르면 문제없이 첫 실행을 완료할 수 있습니다.",
+        igBrewTitle: "방법 1 · Homebrew로 설치",
+        igBrewBadge: "권장",
+        igBrewDesc: "--no-quarantine 옵션으로 설치하면 macOS Gatekeeper 경고를 자동으로 건너뛰고 향후 업데이트도 명령어 한 줄로 할 수 있습니다.",
+        igBrewUpgrade: "이미 설치하셨다면 brew upgrade --cask unbloat 명령으로 언제든 업데이트하세요.",
+        igDmgTitle: "방법 2 · 수동 .dmg 설치 및 Gatekeeper 해제",
+        igDmgBadge: "미서명 빌드",
+        igStep1: "다운로드한 .dmg 파일을 열고 Unbloat.app을 응용 프로그램(Applications) 폴더로 드래그하세요.",
+        igStep2: "macOS에서 \"손상되었기 때문에 열 수 없습니다\" 또는 확인되지 않은 개발자 경고가 표시되면 터미널에서 아래 명령어를 실행하세요:",
+        igStep3: "응용 프로그램에서 Unbloat를 실행하세요. 여전히 차단되면 시스템 설정 → 개인정보 보호 및 보안에서 '확인 없이 열기'를 클릭하세요.",
+        igHelpTitle: "계속 문제가 있거나 피드백을 남기고 싶으신가요?",
+        igHelpDesc: "Discord #help 채널에서 직접 도움을 받거나 GitHub Issues에 버그 제보 및 새 규칙을 요청해 주세요.",
+        igDiscordBtn: "Discord (#help) 참여",
         wnKicker: "v0.1.2 새 기능",
         wnHeading: "코드 워크스페이스, 공유 카드 및 정직한 APFS 추정",
         wnSub: "오래된 프로젝트 빌드 산출물 진단, 100% 로컬 리포트 카드 내보내기, 투명한 확보 용량 추정을 제공합니다.",
@@ -1099,6 +1491,7 @@
       });
       document.getElementById("copy-label").textContent = t.copy;
       document.getElementById("copy-brew-label").textContent = t.copy;
+      document.getElementById("copy-brew-guide-label").textContent = t.copy;
       updateDownloadUI();
     }
 
@@ -1108,19 +1501,20 @@
       applyLang();
     });
 
-    document.getElementById("copy-brew").addEventListener("click", () => {
-      navigator.clipboard?.writeText("brew install --cask --no-quarantine ljinkai/tap/unbloat");
-      const label = document.getElementById("copy-brew-label");
-      label.textContent = DICT[lang].copied;
-      setTimeout(() => { label.textContent = DICT[lang].copy; }, 1500);
-    });
+    function bindCopy(btnId, labelId, text) {
+      const btn = document.getElementById(btnId);
+      const label = document.getElementById(labelId);
+      if (!btn || !label) return;
+      btn.addEventListener("click", () => {
+        navigator.clipboard?.writeText(text);
+        label.textContent = DICT[lang].copied;
+        setTimeout(() => { label.textContent = DICT[lang].copy; }, 1500);
+      });
+    }
 
-    document.getElementById("copy-xattr").addEventListener("click", () => {
-      navigator.clipboard?.writeText("xattr -cr /Applications/Unbloat.app");
-      const label = document.getElementById("copy-label");
-      label.textContent = DICT[lang].copied;
-      setTimeout(() => { label.textContent = DICT[lang].copy; }, 1500);
-    });
+    bindCopy("copy-brew", "copy-brew-label", "brew install --cask --no-quarantine ljinkai/tap/unbloat");
+    bindCopy("copy-brew-guide", "copy-brew-guide-label", "brew install --cask --no-quarantine ljinkai/tap/unbloat");
+    bindCopy("copy-xattr", "copy-label", "xattr -cr /Applications/Unbloat.app");
 
     // Detect CPU architecture when supported by Chromium-based browsers
     if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {

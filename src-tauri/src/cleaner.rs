@@ -121,8 +121,14 @@ pub fn open_command_in_terminal(command: &str) -> Result<(), String> {
     Ok(())
 }
 
+pub(crate) fn is_allowed_external_url(url: &str) -> bool {
+    url == "https://github.com/ljinkai/unbloat"
+        || url.starts_with("https://github.com/ljinkai/unbloat/")
+        || url == "https://discord.gg/zw2nKwFUX7"
+}
+
 pub fn open_external_url(url: &str) -> Result<(), String> {
-    if !url.starts_with("https://github.com/ljinkai/unbloat") {
+    if !is_allowed_external_url(url) {
         return Err("URL is not allowed".to_string());
     }
     Command::new("open")
@@ -130,4 +136,37 @@ pub fn open_external_url(url: &str) -> Result<(), String> {
         .spawn()
         .map_err(|e| format!("Failed to open URL: {}", e))?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::is_allowed_external_url;
+
+    #[test]
+    fn allows_official_github_and_discord_urls() {
+        assert!(is_allowed_external_url("https://github.com/ljinkai/unbloat"));
+        assert!(is_allowed_external_url(
+            "https://github.com/ljinkai/unbloat/issues"
+        ));
+        assert!(is_allowed_external_url(
+            "https://github.com/ljinkai/unbloat/issues/new?template=bug_report.yml"
+        ));
+        assert!(is_allowed_external_url(
+            "https://github.com/ljinkai/unbloat/releases/tag/v0.1.3"
+        ));
+        assert!(is_allowed_external_url("https://discord.gg/zw2nKwFUX7"));
+    }
+
+    #[test]
+    fn rejects_unlisted_external_urls() {
+        assert!(!is_allowed_external_url(
+            "https://github.com/ljinkai/unbloat-evil"
+        ));
+        assert!(!is_allowed_external_url("https://discord.gg/other"));
+        assert!(!is_allowed_external_url(
+            "https://discord.gg/zw2nKwFUX7/extra"
+        ));
+        assert!(!is_allowed_external_url("mailto:test@example.com"));
+        assert!(!is_allowed_external_url("https://example.com"));
+    }
 }

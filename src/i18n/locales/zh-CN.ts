@@ -77,6 +77,8 @@ export const zhCN: LocaleBundle = {
     cleanErrorPrefix: "清理出错: ",
     feedbackBug: "反馈 Bug",
     feedbackRule: "提新规则",
+    feedbackDiscord: "Discord 社区",
+    feedbackDiscordTitle: "加入 Discord 社区（安装求助与反馈）",
     feedbackGithub: "GitHub",
     updateAvailable: (v) => `新版本 ${v}`,
     updateModalTitle: (v) => `发现新版本 Unbloat ${v}`,
