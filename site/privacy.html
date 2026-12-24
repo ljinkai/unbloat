@@ -73,7 +73,7 @@
 
       <div class="pill">
         <span class="pill-dot"></span>
-        <span id="legal-badge">Privacy Policy · Last updated December 23, 2026</span>
+        <span id="legal-badge">Privacy Policy · Last updated December 24, 2026</span>
       </div>
 
       <h1 id="legal-title">Privacy Policy</h1>
@@ -138,6 +138,7 @@
             <li><strong>Filesystem metadata scanning:</strong> Unbloat inspects local directory sizes, APFS physical block counts (<code>st_blocks</code>), inode numbers (for hard-link deduplication), and file modification timestamps solely to display storage usage in the app UI.</li>
             <li><strong>Code Workspaces &amp; process checks:</strong> When scanning Code Workspaces, Unbloat checks local artifact folders (such as <code>node_modules</code>, <code>.venv</code>, Rust <code>target</code>, and Git worktrees), reads local <code>.git</code> pointer files, and runs <code>git status --porcelain</code> locally to warn about uncommitted changes. It also runs <code>ps -eo comm</code> locally to warn if a target application is currently running. None of this output leaves your Mac.</li>
             <li><strong>Protected zones &amp; Trash-first safety:</strong> Chat histories and sensitive state folders (such as Cursor <code>state.vscdb</code>, <code>~/.claude</code>, <code>~/.codex</code>, and <code>~/.gemini/antigravity/brain</code>) are displayed strictly read-only and blocked in backend code from auto-trashing. Selected cleanups move items to macOS Finder Trash rather than running <code>rm -rf</code>.</li>
+            <li><strong>Shareable Report Cards:</strong> Disk and cleanup report cards (16:9 &amp; 3:4 portrait, Bento / Radial / Swiss styles) are rendered and exported as 2× PNG images 100% locally on your Mac with file paths and personal details stripped. Cards are only copied to your clipboard or saved to disk when you explicitly choose to export them — nothing is ever uploaded.</li>
             <li><strong>Optional macOS Full Disk Access:</strong> To check whether Full Disk Access has been granted so it can guide you to System Settings, Unbloat only probes directory readability on <code>~/Library/Safari</code>, <code>~/Library/Mail</code>, and <code>~/Library/Messages</code>. It never reads, indexes, copies, uploads, or deletes personal data inside those folders.</li>
           </ul>
         </section>
@@ -217,7 +218,7 @@
         en: {
           metaTitle: "Privacy Policy — Unbloat",
           metaDescription: "How Unbloat protects your privacy: 100% local macOS disk scanning, zero telemetry or analytics, no tracking cookies, and transparent open-source behavior.",
-          badge: "Privacy Policy · Last updated December 23, 2026",
+          badge: "Privacy Policy · Last updated December 24, 2026",
           title: "Privacy Policy",
           lead: "Unbloat is a local-first, open-source macOS disk cleaner. Your file paths, disk usage, and cleanup actions stay on your computer — we do not collect personal data, run analytics, or operate backend servers.",
           highlights: [
@@ -256,6 +257,7 @@
                 "**Filesystem metadata scanning:** Unbloat inspects local directory sizes, APFS physical block counts (`st_blocks`), inode numbers (for hard-link deduplication), and file modification timestamps solely to display storage usage in the app UI.",
                 "**Code Workspaces & process checks:** When scanning Code Workspaces, Unbloat checks local artifact folders (such as `node_modules`, `.venv`, Rust `target`, and Git worktrees), reads local `.git` pointer files, and runs `git status --porcelain` locally to warn about uncommitted changes. It also runs `ps -eo comm` locally to warn if a target application is currently running. None of this output leaves your Mac.",
                 "**Protected zones & Trash-first safety:** Chat histories and sensitive state folders (such as Cursor `state.vscdb`, `~/.claude`, `~/.codex`, and `~/.gemini/antigravity/brain`) are displayed strictly read-only and blocked in backend code from auto-trashing. Selected cleanups move items to macOS Finder Trash rather than running `rm -rf`.",
+                "**Shareable Report Cards:** Disk and cleanup report cards (16:9 & 3:4 portrait, Bento / Radial / Swiss styles) are rendered and exported as 2× PNG images 100% locally on your Mac with file paths and personal details hidden. Cards are only copied to your clipboard or saved locally when you click Copy or Save — zero uploads or telemetry.",
                 "**Optional macOS Full Disk Access:** To check whether Full Disk Access has been granted so it can guide you to System Settings, Unbloat only probes directory readability on `~/Library/Safari`, `~/Library/Mail`, and `~/Library/Messages`. It never reads, indexes, copies, uploads, or deletes personal data inside those folders."
               ]
             },
@@ -289,7 +291,7 @@
               paragraphs: [
                 "Because Unbloat operates no servers and collects no user data, your disk scan data is never exposed to remote breaches. Every filesystem scan, Trash call, and network request in both the desktop app and this website can be independently verified in the public [GitHub repository](https://github.com/ljinkai/unbloat)."
               ],
-              callout: "**Verifiable in source code:** You can inspect `src/hooks/useUpdateChecker.ts`, `src-tauri/src/scanner.rs`, `src-tauri/src/cleaner.rs`, and `site/index.html` directly on GitHub to verify every behavior described above."
+              callout: "**Verifiable in source code:** You can inspect `src/hooks/useUpdateChecker.ts`, `src-tauri/src/scanner.rs`, `src-tauri/src/cleaner.rs`, `src-tauri/src/share.rs`, and `site/index.html` directly on GitHub to verify every behavior described above."
             },
             {
               id: "rights",
@@ -331,7 +333,7 @@
         "zh-CN": {
           metaTitle: "隐私政策 — Unbloat",
           metaDescription: "了解 Unbloat 如何保护你的隐私：100% 本地 macOS 磁盘扫描、零遥测与统计、无追踪 Cookie、全部代码开源可审计。",
-          badge: "隐私政策 · 最后更新：2026 年 12 月 23 日",
+          badge: "隐私政策 · 最后更新：2026 年 12 月 24 日",
           title: "隐私政策",
           lead: "Unbloat 是一款本地优先的开源 macOS 磁盘清理工具。你的文件路径、磁盘占用和清理操作始终留在你的电脑本地——我们不收集个人数据、不接入任何数据分析，也不运营后端服务器。",
           highlights: [
@@ -370,6 +372,7 @@
                 "**文件系统元数据扫描：** Unbloat 仅在本地读取目标目录的大小、APFS 真实物理块（`st_blocks`）、inode 编号（用于硬链接去重）及文件修改时间，用于在界面中展示磁盘空间占用情况。",
                 "**代码工作区与运行进程检测：** 扫描代码工作区（如 `node_modules`、`.venv`、Rust `target` 与 Git worktree）时，Unbloat 仅在本地读取 `.git` 指针文件并运行 `git status --porcelain` 以提示未提交更改；同时在本地调用 `ps -eo comm` 检测目标客户端是否正在运行。上述信息绝不离开你的设备。",
                 "**受保护区域与废纸篓优先机制：** 对话历史与敏感状态库（如 Cursor `state.vscdb`、`~/.claude`、`~/.codex`、`~/.gemini/antigravity/brain`）仅作只读展示，后端代码严格禁止自动清理。用户确认清理的项目均移入 macOS 原生废纸篓，不执行 `rm -rf`。",
+                "**可分享报告卡片：** 磁盘与清理报告卡片（16:9 横版与 3:4 竖版，Bento / Radial / Swiss 风格）100% 在你的 Mac 本地渲染并导出为 2× PNG，自动隐藏文件路径与个人信息；仅在你点击「复制」或「保存」时写入剪贴板或本地磁盘，绝不上传至任何服务器。",
                 "**可选的 macOS 完全磁盘访问权限：** 为判断系统是否已授予「完全磁盘访问权限」并引导你前往系统设置，Unbloat 仅探测 `~/Library/Safari`、`~/Library/Mail` 和 `~/Library/Messages` 目录是否可读，绝不读取、索引、复制、上传或删除其中的任何个人数据。"
               ]
             },
@@ -403,7 +406,7 @@
               paragraphs: [
                 "由于 Unbloat 不运营任何远程服务器且不采集用户数据，你的磁盘扫描结果不存在云端泄露风险。桌面端与官网的全部源代码均已在公开的 [GitHub 仓库](https://github.com/ljinkai/unbloat) 中完整开源，欢迎随时审计。"
               ],
-              callout: "**代码级公开验证：** 你可以直接在 GitHub 查看 `src/hooks/useUpdateChecker.ts`、`src-tauri/src/scanner.rs`、`src-tauri/src/cleaner.rs` 与 `site/index.html`，核实上述每一项本地处理与网络行为。"
+              callout: "**代码级公开验证：** 你可以直接在 GitHub 查看 `src/hooks/useUpdateChecker.ts`、`src-tauri/src/scanner.rs`、`src-tauri/src/cleaner.rs`、`src-tauri/src/share.rs` 与 `site/index.html`，核实上述每一项本地处理与网络行为。"
             },
             {
               id: "rights",
@@ -445,7 +448,7 @@
         "zh-TW": {
           metaTitle: "隱私權政策 — Unbloat",
           metaDescription: "了解 Unbloat 如何保護你的隱私：100% 本機 macOS 磁碟掃描、零遙測與追蹤、無 Cookie，完整開源可供審計。",
-          badge: "隱私權政策 · 最後更新：2026 年 12 月 23 日",
+          badge: "隱私權政策 · 最後更新：2026 年 12 月 24 日",
           title: "隱私權政策",
           lead: "Unbloat 是一款本機優先的開源 macOS 磁碟清理工具。你的檔案路徑、磁碟佔用與清理操作始終留在本機——我們不收集個人資料、不植入分析追蹤，也不營運任何後端伺服器。",
           highlights: [
@@ -484,6 +487,7 @@
                 "**檔案系統中繼資料掃描：** Unbloat 僅於本機讀取目標目錄大小、APFS 實體區塊（`st_blocks`）、inode 編號（供硬連結去重）與修改時間，以於介面顯示空間佔用。",
                 "**程式碼工作區與執行程序檢查：** 掃描程式碼工作區（如 `node_modules`、`.venv`、Rust `target` 與 Git worktree）時，僅於本機讀取 `.git` 指標檔並執行 `git status --porcelain` 提醒未提交變更，同時於本機呼叫 `ps -eo comm` 檢查目標應用程式是否執行中。所有資訊皆不離開本機。",
                 "**受保護區域與垃圾桶優先：** 對話紀錄與敏感狀態資料庫（如 Cursor `state.vscdb`、`~/.claude`、`~/.codex`、`~/.gemini/antigravity/brain`）僅供唯讀檢視，後端程式碼嚴格禁止自動清理；其餘使用者確認清理的項目均移至 macOS 原生垃圾桶，絕不執行 `rm -rf`。",
+                "**可分享報告卡片：** 磁碟與清理報告卡片（16:9 橫版與 3:4 豎版，Bento / Radial / Swiss 風格）100% 在你的 Mac 本機渲染並輸出為 2× PNG，自動隱藏檔案路徑與個人資訊；僅在你點擊複製或儲存時寫入剪貼簿或本機磁碟，絕不上傳。",
                 "**選用 macOS 完全磁碟取用權限：** 為了判斷系統是否已授予完全磁碟取用權限並引導開啟系統設定，Unbloat 僅探測 `~/Library/Safari`、`~/Library/Mail` 與 `~/Library/Messages` 是否可讀，絕不讀取、索引、複製、上傳或刪除其中的個人資料。"
               ]
             },
@@ -517,7 +521,7 @@
               paragraphs: [
                 "因 Unbloat 不營運遠端伺服器且不蒐集使用者資料，你的磁碟掃描資訊不會暴露於雲端外洩風險。應用程式與網站完整原始碼皆公開於 [GitHub 儲存庫](https://github.com/ljinkai/unbloat) 供各界檢視。"
               ],
-              callout: "**原始碼可直接查核：** 你可於 GitHub 檢視 `src/hooks/useUpdateChecker.ts`、`src-tauri/src/scanner.rs`、`src-tauri/src/cleaner.rs` 與 `site/index.html`，驗證上述所有本機與網路行為。"
+              callout: "**原始碼可直接查核：** 你可於 GitHub 檢視 `src/hooks/useUpdateChecker.ts`、`src-tauri/src/scanner.rs`、`src-tauri/src/cleaner.rs`、`src-tauri/src/share.rs` 與 `site/index.html`，驗證上述所有本機與網路行為。"
             },
             {
               id: "rights",
@@ -559,7 +563,7 @@
         ja: {
           metaTitle: "プライバシーポリシー — Unbloat",
           metaDescription: "Unbloat のプライバシー保護方針：100% ローカルでの macOS ディスクスキャン、テレメトリ・分析ゼロ、トラッキング Cookie 不使用、完全オープンソース。",
-          badge: "プライバシーポリシー · 最終更新：2026年12月23日",
+          badge: "プライバシーポリシー · 最終更新：2026年12月24日",
           title: "プライバシーポリシー",
           lead: "Unbloat はローカルファーストのオープンソース macOS ディスククリーナーです。ファイルパス、ディスク使用量、クリーンアップ操作はすべてあなたの Mac 内で完結し、個人データの収集や分析、独自サーバーでの保存は一切行いません。",
           highlights: [
@@ -598,6 +602,7 @@
                 "**ファイルシステムメタデータのスキャン：** ストレージ使用量を表示する目的のみで、ローカルディレクトリのサイズ、APFS 物理ブロック数（`st_blocks`）、ハードリンク重複排除用の inode 番号、更新日時を読み取ります。",
                 "**コードワークスペースとプロセス確認：** `node_modules`、`.venv`、Rust `target`、Git worktree などの検出時にはローカルの `.git` ポインタを読み取り、未コミット変更を警告するためにローカルで `git status --porcelain` を実行します。また実行中アプリへの警告のためローカルで `ps -eo comm` を呼び出します。これらの情報が Mac の外に送信されることはありません。",
                 "**保護領域とゴミ箱優先の安全設計：** チャット履歴や重要な状態ファイル（Cursor `state.vscdb`、`~/.claude`、`~/.codex`、`~/.gemini/antigravity/brain` など）は読み取り専用で表示され、バックエンドコードで自動削除が厳格にブロックされています。選択された削除対象は `rm -rf` ではなく macOS のゴミ箱へ移動されます。",
+                "**共有可能なレポートカード：** ディスクおよびクリーンアップのレポートカード（16:9・3:4、Bento / Radial / Swiss スタイル）はファイルパスや個人情報を伏せた状態で 100% Mac 内でレンダリングされ、コピーまたは保存を選択したときにのみクリップボードやローカルへ出力されます。外部へのアップロードは一切ありません。",
                 "**任意の macOS フルディスクアクセス：** フルディスクアクセスが付与されているかを判定してシステム設定へ案内するため、`~/Library/Safari`、`~/Library/Mail`、`~/Library/Messages` の読み取り可否のみを確認します。これらフォルダ内の個人データを閲覧・索引化・コピー・送信・削除することは一切ありません。"
               ]
             },
@@ -631,7 +636,7 @@
               paragraphs: [
                 "Unbloat は独自サーバーを持たずユーザーデータを収集しないため、スキャン結果が外部サーバーから漏洩するリスクはありません。デスクトップアプリと本サイトの全ソースコードは [GitHub リポジトリ](https://github.com/ljinkai/unbloat) で公開されており、どなたでも検証可能です。"
               ],
-              callout: "**ソースコードで直接確認可能：** GitHub 上の `src/hooks/useUpdateChecker.ts`、`src-tauri/src/scanner.rs`、`src-tauri/src/cleaner.rs`、`site/index.html` をご覧いただくことで、上記の動作を直接監査できます。"
+              callout: "**ソースコードで直接確認可能：** GitHub 上の `src/hooks/useUpdateChecker.ts`、`src-tauri/src/scanner.rs`、`src-tauri/src/cleaner.rs`、`src-tauri/src/share.rs`、`site/index.html` をご覧いただくことで、上記の動作を直接監査できます。"
             },
             {
               id: "rights",
@@ -673,7 +678,7 @@
         ko: {
           metaTitle: "개인정보 처리방침 — Unbloat",
           metaDescription: "Unbloat의 개인정보 보호 원칙: 100% 로컬 macOS 디스크 스캔, 텔레메트리 및 분석 없음, 추적 쿠키 없음, 투명한 오픈소스 코드.",
-          badge: "개인정보 처리방침 · 최종 업데이트: 2026년 12월 23일",
+          badge: "개인정보 처리방침 · 최종 업데이트: 2026년 12월 24일",
           title: "개인정보 처리방침",
           lead: "Unbloat는 로컬 우선(Local-first) 오픈소스 macOS 디스크 정리 도구입니다. 파일 경로, 디스크 사용량, 정리 작업은 모두 사용자의 Mac 내부에서만 처리되며 개인정보를 수집하거나 백엔드 서버를 운영하지 않습니다.",
           highlights: [
@@ -712,6 +717,7 @@
                 "**파일시스템 메타데이터 스캔:** 저장 공간 사용량을 UI에 표시하기 위해서만 로컬 디렉터리 크기, APFS 물리 블록 수(`st_blocks`), 하드링크 중복 제거용 inode 번호, 수정 시각을 확인합니다.",
                 "**코드 워크스페이스 및 프로세스 확인:** 코드 워크스페이스(`node_modules`, `.venv`, Rust `target`, Git worktree) 스캔 시 로컬 `.git` 포인터 파일을 읽고 커밋되지 않은 변경 사항 경고를 위해 로컬에서 `git status --porcelain`을 실행합니다. 또한 실행 중인 앱 경고를 위해 로컬에서 `ps -eo comm`을 실행합니다. 이 출력은 절대 Mac 외부로 전송되지 않습니다.",
                 "**보호 영역 및 휴지통 우선 안전 설계:** 대화 기록 및 중요 상태 폴더(Cursor `state.vscdb`, `~/.claude`, `~/.codex`, `~/.gemini/antigravity/brain` 등)는 읽기 전용으로만 표시되며 백엔드 코드에서 자동 삭제가 엄격히 차단됩니다. 선택한 정리 항목은 `rm -rf` 대신 macOS 휴지통으로 이동됩니다.",
+                "**공유 가능한 리포트 카드:** 디스크 및 정리 리포트 카드(16:9 및 3:4 세로, Bento / Radial / Swiss 스타일)는 파일 경로와 개인정보를 숨긴 채 100% Mac 로컬에서 2× PNG로 렌더링되며, 사용자가 복사 또는 저장을 클릭할 때만 클립보드나 로컬에 저장됩니다. 외부 업로드나 텔레메트리는 전혀 없습니다.",
                 "**선택적 macOS 전체 디스크 접근 권한:** 전체 디스크 접근 권한이 부여되었는지 확인해 시스템 설정 안내를 제공하기 위해 `~/Library/Safari`, `~/Library/Mail`, `~/Library/Messages`의 읽기 가능 여부만 점검합니다. 해당 폴더 내 개인 데이터를 읽거나 인덱싱·복사·업로드·삭제하지 않습니다."
               ]
             },
@@ -745,7 +751,7 @@
               paragraphs: [
                 "Unbloat는 원격 서버를 운영하지 않고 사용자 데이터를 수집하지 않으므로 원격 서버 유출 위험이 없습니다. 데스크톱 앱과 웹사이트의 전체 소스 코드는 공개된 [GitHub 저장소](https://github.com/ljinkai/unbloat)에서 누구나 감사할 수 있습니다."
               ],
-              callout: "**소스 코드로 직접 검증:** GitHub의 `src/hooks/useUpdateChecker.ts`, `src-tauri/src/scanner.rs`, `src-tauri/src/cleaner.rs`, `site/index.html`에서 위에서 설명한 모든 로컬 및 네트워크 동작을 직접 확인할 수 있습니다."
+              callout: "**소스 코드로 직접 검증:** GitHub의 `src/hooks/useUpdateChecker.ts`, `src-tauri/src/scanner.rs`, `src-tauri/src/cleaner.rs`, `src-tauri/src/share.rs`, `site/index.html`에서 위에서 설명한 모든 로컬 및 네트워크 동작을 직접 확인할 수 있습니다."
             },
             {
               id: "rights",
