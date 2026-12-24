@@ -45,7 +45,9 @@ Traditional disk cleaners either blindly treat everything as "system junk" or fa
 
 ## Features
 
-- **Fast APFS Physical Block Scanner (Rust + Rayon)**: Calculates true physical disk usage (`st_blocks * 512`) with hard-link inode deduplication — accurate on APFS and fast enough to scan in ~2 seconds.
+- **Fast APFS Physical Block Scanner (Rust + Rayon)**: Calculates true physical disk usage (`st_blocks * 512`) with hard-link inode deduplication, honest **Est. Reclaim** labels, and conditional APFS logical vs. physical space notes — accurate and fast enough to scan in ~2 seconds.
+- **Code Workspaces Scanner**: Scans your project directories for stale `node_modules`, Python `.venv`, Rust `target`, build caches, and orphan Git worktrees — with uncommitted-changes warnings before cleanup.
+- **Shareable Disk & Cleanup Report Cards**: Exports 100% local, anonymized 2× PNG cards in **16:9** and **3:4** formats across **Bento**, **Radial**, and **Swiss** styles — copy to clipboard or save in one click with zero uploads.
 - **3-Tier Safety Classification**:
   - **Safe to Clean**: Render caches, `.ShipIt` updater leftovers, package caches (`npm`, `uv`, `pip`, `conda`, `Homebrew`, `Xcode DerivedData`).
   - **Review Needed**: Local LLM weights, browser automation binaries, Go/Cargo caches, Docker images.
@@ -135,8 +137,9 @@ Contributions are welcome!
 ## Roadmap
 
 - [x] macOS MVP: Fast Rust APFS scanner, 23 AI & dev rules, Trash-first cleanup, per-path selection, 5 languages, Light/Dark theme
+- [x] Code workspace scanner for stale `node_modules`, `.venv`, Rust `target`, and orphan Git worktrees
+- [x] Shareable local disk & cleanup report cards (16:9 & 3:4 portrait, Bento / Radial / Swiss styles)
 - [ ] Per-model breakdown for Ollama, LM Studio, and HuggingFace
-- [ ] Code workspace scanner for stale `node_modules`, `.venv`, Rust `target`, and orphan Git worktrees
 - [ ] Windows support & Windows rule library (`%LOCALAPPDATA%`, `%APPDATA%`)
 - [ ] GitHub Actions CI for signed macOS `.dmg` & Homebrew Cask distribution
 

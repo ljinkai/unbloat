@@ -1,7 +1,7 @@
 {
   "name": "unbloat",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Smart macOS disk cleaner for AI clients, local models, and developer caches",
   "type": "module",
   "scripts": {

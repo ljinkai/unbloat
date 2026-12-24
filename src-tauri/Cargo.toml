@@ -1,6 +1,6 @@
 [package]
 name = "unbloat"
-version = "0.1.1"
+version = "0.1.2"
 description = "Smart macOS disk cleaner for AI clients, local models, and developer caches"
 authors = ["unbloat"]
 edition = "2021"

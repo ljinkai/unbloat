@@ -22,14 +22,14 @@ function isNewerVersion(latest: string, current: string): boolean {
 }
 
 export function useUpdateChecker() {
-  const [currentVersion, setCurrentVersion] = useState<string>("0.1.1");
+  const [currentVersion, setCurrentVersion] = useState<string>("0.1.2");
   const [updateInfo, setUpdateInfo] = useState<UpdateInfo | null>(null);
 
   useEffect(() => {
     let cancelled = false;
 
     async function check() {
-      let cur = "0.1.1";
+      let cur = "0.1.2";
       try {
         cur = await getVersion();
         if (!cancelled) setCurrentVersion(cur);

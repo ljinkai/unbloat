@@ -45,7 +45,9 @@
 
 ## 核心特性
 
-- **极速 APFS 物理块扫描（Rust + Rayon）**：基于 `st_blocks * 512` 计算真实物理占用并去重硬链接 inode，兼顾 APFS 准确性与 ~2 秒级扫描体验。
+- **极速 APFS 物理块扫描（Rust + Rayon）**：基于 `st_blocks * 512` 计算真实物理占用并去重硬链接 inode，提供诚实的 **预计可释放（Est. Reclaim）** 标注与 APFS 逻辑/物理大小差异说明，兼顾准确性与 ~2 秒级扫描体验。
+- **代码工作区专项扫描**：扫描本地代码目录中的闲置 `node_modules`、Python `.venv`、Rust `target`、构建缓存与孤儿 Git Worktree，并自动提示未提交变更。
+- **可分享磁盘与清理报告卡片**：100% 本地生成并隐藏路径与隐私信息的 2× PNG 卡片，支持 **16:9 横版** 与 **3:4 竖版** 以及 **Bento / Radial / Swiss** 三种风格，一键复制或保存，零上传。
 - **三层安全分级体系**：
   - **🟢 安全可清理**：客户端渲染缓存、`.ShipIt` 更新残留、包管理器缓存（`npm`、`uv`、`pip`、`conda`、`Homebrew`、`Xcode DerivedData`）。
   - **🟡 按需评估**：本地大模型权重、自动化浏览器二进制、Go/Cargo 缓存、Docker 镜像等。
@@ -120,8 +122,9 @@ pnpm tauri build
 ## 路线图
 
 - [x] macOS MVP：Rust APFS 多线程扫描、23 条 AI/开发规则、废纸篓安全清理、单路径勾选、5 语言、浅/深色主题
+- [x] 代码工作区专项扫描：闲置 `node_modules`、`.venv`、Rust `target` 与孤儿 Git Worktree
+- [x] 本地可分享磁盘与清理报告卡片（16:9 横版 & 3:4 竖版，Bento / Radial / Swiss 风格）
 - [ ] 按单个模型粒度拆解 Ollama / LM Studio / HuggingFace 缓存
-- [ ] 代码工作区专项扫描：闲置 `node_modules`、`.venv`、Rust `target` 与孤儿 Git Worktree
 - [ ] Windows 平台与规则库支持（`%LOCALAPPDATA%`、`%APPDATA%`）
 - [ ] GitHub Actions 自动构建 `.dmg` 与 Homebrew Cask 分发
 
