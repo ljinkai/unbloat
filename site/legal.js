@@ -240,6 +240,14 @@
     }
   }
 
+  function trackEvent(eventName, params) {
+    try {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", eventName, params);
+      }
+    } catch {}
+  }
+
   window.initUnbloatLegalPage = function (config) {
     let lang = detectLocale(config.locales);
     renderPage(config, lang);
@@ -247,12 +255,30 @@
     const select = document.getElementById("lang-select");
     if (select) {
       select.addEventListener("change", (e) => {
-        lang = e.target.value;
+        const fromLang = lang;
+        const toLang = e.target.value;
+        lang = toLang;
         try {
           localStorage.setItem(STORAGE_KEY, lang);
         } catch {}
         renderPage(config, lang);
+        if (toLang !== fromLang) {
+          trackEvent("unbloat_language_switch", {
+            from_lang: fromLang,
+            to_lang: toLang
+          });
+        }
       });
     }
+
+    document.querySelectorAll("[data-ga-event]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const eventName = el.getAttribute("data-ga-event");
+        const target = el.getAttribute("data-ga-target");
+        const placement = el.getAttribute("data-ga-placement");
+        if (!eventName || !target || !placement) return;
+        trackEvent(eventName, { target, placement, lang });
+      });
+    });
   };
 })();
